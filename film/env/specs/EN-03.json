@@ -1,0 +1,345 @@
+{
+ "name": "Ridge path into the mist",
+ "tier": "C",
+ "scenes": [
+  "E01-02"
+ ],
+ "states": [
+  "drained"
+ ],
+ "requirements": [
+  "A winding ridge path the defeated gods walk down into mist, Amarāvatī dead on the heights behind them."
+ ],
+ "look": {
+  "mood": "Exile: a long grey procession leaving a dead city.",
+  "light": "Overcast, sourceless; mist fills the valleys, the city a pale silhouette.",
+  "palette": "Slate, wet stone, white mist; the city a faint pale gold gone grey.",
+  "materials": [
+   "Wet rock",
+   "Thin grass",
+   "Mist"
+  ],
+  "key_image": "High wide: a thin line of figures on a ridge descending into a sea of mist; the city silhouette above.",
+  "references": [
+   "Chinese shan shui ink landscapes (mist layers)",
+   "Caspar David Friedrich (figures against mist)"
+  ],
+  "avoid": [
+   "Sunlight",
+   "Bright colour"
+  ]
+ },
+ "palette": {
+  "base": {
+   "ground": "#6f6e6a",
+   "rock": "#5d5c58",
+   "sky": "#b9bdbf",
+   "fog": "#d4d7d8",
+   "mist": "#e3e5e5",
+   "figure": "#8b8680",
+   "city": "#c9c3b6"
+  },
+  "drained": {}
+ },
+ "ground": {
+  "type": "terrain",
+  "size": [
+   2400,
+   2400
+  ],
+  "amp": 160,
+  "scale": 520,
+  "res": 10,
+  "seed": 8,
+  "flat": [
+   {
+    "at": [
+     0,
+     0
+    ],
+    "r": 6,
+    "fall": 60,
+    "z": 60
+   }
+  ]
+ },
+ "elements": [
+  {
+   "type": "figures",
+   "label": "procession",
+   "at": [
+    [
+     0.0,
+     -40.0
+    ],
+    [
+     0.6,
+     -37.8
+    ],
+    [
+     1.2,
+     -35.6
+    ],
+    [
+     1.7999999999999998,
+     -33.4
+    ],
+    [
+     2.4,
+     -31.2
+    ],
+    [
+     3.0,
+     -29.0
+    ],
+    [
+     3.5999999999999996,
+     -26.799999999999997
+    ],
+    [
+     4.2,
+     -24.599999999999998
+    ],
+    [
+     4.8,
+     -22.4
+    ],
+    [
+     5.3999999999999995,
+     -20.2
+    ],
+    [
+     6.0,
+     -18.0
+    ],
+    [
+     6.6,
+     -15.799999999999997
+    ],
+    [
+     7.199999999999999,
+     -13.599999999999998
+    ],
+    [
+     7.8,
+     -11.399999999999999
+    ],
+    [
+     8.4,
+     -9.199999999999996
+    ],
+    [
+     9.0,
+     -7.0
+    ],
+    [
+     9.6,
+     -4.799999999999997
+    ],
+    [
+     10.2,
+     -2.5999999999999943
+    ],
+    [
+     10.799999999999999,
+     -0.3999999999999986
+    ],
+    [
+     11.4,
+     1.8000000000000043
+    ],
+    [
+     12.0,
+     4.0
+    ],
+    [
+     12.6,
+     6.200000000000003
+    ],
+    [
+     13.2,
+     8.400000000000006
+    ],
+    [
+     13.799999999999999,
+     10.600000000000001
+    ],
+    [
+     14.399999999999999,
+     12.800000000000004
+    ],
+    [
+     15.0,
+     15.000000000000007
+    ],
+    [
+     15.6,
+     17.200000000000003
+    ],
+    [
+     16.2,
+     19.400000000000006
+    ],
+    [
+     16.8,
+     21.60000000000001
+    ],
+    [
+     17.4,
+     23.800000000000004
+    ],
+    [
+     18.0,
+     26.0
+    ],
+    [
+     18.599999999999998,
+     28.200000000000003
+    ],
+    [
+     19.2,
+     30.400000000000006
+    ],
+    [
+     19.8,
+     32.60000000000001
+    ],
+    [
+     20.4,
+     34.80000000000001
+    ],
+    [
+     21.0,
+     37.0
+    ],
+    [
+     21.599999999999998,
+     39.2
+    ],
+    [
+     22.2,
+     41.400000000000006
+    ],
+    [
+     22.8,
+     43.60000000000001
+    ],
+    [
+     23.4,
+     45.80000000000001
+    ]
+   ],
+   "z": null,
+   "c": "figure"
+  },
+  {
+   "type": "columns",
+   "label": "Amaravati on the heights",
+   "from": [
+    -60,
+    600,
+    200
+   ],
+   "to": [
+    60,
+    600,
+    200
+   ],
+   "count": 14,
+   "r": 2.5,
+   "h": 45,
+   "c": "city",
+   "abs_z": true
+  },
+  {
+   "type": "box",
+   "label": "Amaravati mass",
+   "at": [
+    0,
+    640,
+    200
+   ],
+   "size": [
+    200,
+    60,
+    30
+   ],
+   "c": "city"
+  },
+  {
+   "type": "clouds",
+   "label": "valley mist",
+   "center": [
+    0,
+    -400,
+    -60
+   ],
+   "size": [
+    2000,
+    600
+   ],
+   "count": 40,
+   "r": 60,
+   "c": "mist"
+  },
+  {
+   "type": "rocks",
+   "label": "path rocks",
+   "center": [
+    10,
+    20
+   ],
+   "size": [
+    120,
+    180
+   ],
+   "count": 80,
+   "r": [
+    0.3,
+    2
+   ],
+   "c": "rock"
+  }
+ ],
+ "light": {
+  "sun_elev": 60,
+  "sun_az": 140,
+  "sun_energy": 1.2,
+  "sky_strength": 1.1,
+  "sun_softness": 40,
+  "fog": 0.0018
+ },
+ "cameras": [
+  {
+   "name": "ridge_wide",
+   "pos": [
+    -420,
+    -900,
+    520
+   ],
+   "aim": [
+    0,
+    80,
+    60
+   ],
+   "lens": 35
+  },
+  {
+   "name": "procession",
+   "pos": [
+    60,
+    -140,
+    45
+   ],
+   "aim": [
+    8,
+    10,
+    2
+   ],
+   "lens": 35,
+   "ground_rel": true,
+   "aim_ground_rel": true
+  }
+ ],
+ "id": "EN-03"
+}

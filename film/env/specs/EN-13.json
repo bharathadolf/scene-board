@@ -1,0 +1,689 @@
+{
+ "name": "Kuṇḍina banquet hall and women's gallery",
+ "tier": "hero",
+ "scenes": [
+  "E01-19"
+ ],
+ "states": [
+  "night"
+ ],
+ "requirements": [
+  "A long torchlit banquet hall with a high table where Śiśupāla, Rukmī and Jarāsandha drink.",
+  "A women's gallery above one side behind a carved wooden jāli; Rukmiṇī watches through it.",
+  "Torchlight is the only key light; the jāli casts its pattern on her face.",
+  "Reused in E06."
+ ],
+ "look": {
+  "mood": "Loud, gilded, drunk: kings celebrating a victory they have already lost, seen from the cool dark above.",
+  "light": "Warm torchlight low in the hall, deep shadow in the ceiling and the gallery; cool moon through high windows.",
+  "palette": "Dark teak, oxblood and gold cloth, brass, torch orange; the gallery in blue-black shadow.",
+  "materials": [
+   "Carved teak ceiling and jāli",
+   "Painted plaster walls",
+   "Brass lamps and goblets",
+   "Silk cushions and carpets"
+  ],
+  "key_image": "Through the jāli from the gallery: the hall below, torches and kings, the lattice framing the view in silhouette.",
+  "references": [
+   "Padmanabhapuram palace woodwork (jāli, teak)",
+   "Mughal banquet miniatures"
+  ],
+  "avoid": [
+   "European banquet tables and chandeliers",
+   "Bright even lighting"
+  ]
+ },
+ "palette": {
+  "base": {
+   "ground": "#3a2a20",
+   "teak": "#4a3020",
+   "plaster": "#8a6a4e",
+   "trim": "#b08a3e",
+   "cloth": "#6e1e1a",
+   "brass_metal": "#b08a3e",
+   "sky": "#0d1220",
+   "sunlight": "#7d8fb8",
+   "fire_glow": "#ffa04a",
+   "torchlight": "#ff9a40",
+   "figure": "#9a6a4a",
+   "rukmini": "#c23a4a"
+  },
+  "night": {}
+ },
+ "ground": {
+  "type": "none"
+ },
+ "elements": [
+  {
+   "type": "floor",
+   "label": "hall floor",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    20,
+    52
+   ],
+   "c": "ground"
+  },
+  {
+   "type": "wall",
+   "label": "left wall",
+   "from": [
+    -10,
+    -26,
+    0
+   ],
+   "to": [
+    -10,
+    26,
+    0
+   ],
+   "h": 12,
+   "thick": 0.6,
+   "c": "plaster",
+   "abs_z": true
+  },
+  {
+   "type": "wall",
+   "label": "right wall",
+   "from": [
+    10,
+    -26,
+    0
+   ],
+   "to": [
+    10,
+    26,
+    0
+   ],
+   "h": 12,
+   "thick": 0.6,
+   "c": "plaster",
+   "abs_z": true
+  },
+  {
+   "type": "wall",
+   "label": "back wall",
+   "from": [
+    -10,
+    26,
+    0
+   ],
+   "to": [
+    10,
+    26,
+    0
+   ],
+   "h": 12,
+   "thick": 0.6,
+   "c": "plaster",
+   "abs_z": true
+  },
+  {
+   "type": "wall",
+   "label": "entrance wall",
+   "from": [
+    -10,
+    -26,
+    0
+   ],
+   "to": [
+    10,
+    -26,
+    0
+   ],
+   "h": 12,
+   "thick": 0.6,
+   "openings": [
+    [
+     0.5,
+     4,
+     5
+    ]
+   ],
+   "c": "plaster",
+   "abs_z": true
+  },
+  {
+   "type": "roof",
+   "label": "teak ceiling",
+   "at": [
+    0,
+    0,
+    12
+   ],
+   "size": [
+    20,
+    52
+   ],
+   "thick": 0.6,
+   "c": "teak"
+  },
+  {
+   "type": "columns",
+   "label": "hall columns left",
+   "from": [
+    -5.5,
+    -20,
+    0
+   ],
+   "to": [
+    -5.5,
+    20,
+    0
+   ],
+   "count": 9,
+   "r": 0.35,
+   "h": 6,
+   "c": "teak",
+   "abs_z": true
+  },
+  {
+   "type": "columns",
+   "label": "hall columns right",
+   "from": [
+    5.5,
+    -20,
+    0
+   ],
+   "to": [
+    5.5,
+    20,
+    0
+   ],
+   "count": 9,
+   "r": 0.35,
+   "h": 6,
+   "c": "teak",
+   "abs_z": true
+  },
+  {
+   "type": "box",
+   "label": "gallery floor",
+   "at": [
+    -8.2,
+    0,
+    6
+   ],
+   "size": [
+    3.6,
+    40,
+    0.4
+   ],
+   "c": "teak"
+  },
+  {
+   "type": "lattice",
+   "label": "jali screen",
+   "at": [
+    -6.5,
+    -4,
+    6.4
+   ],
+   "size": [
+    6,
+    2.4
+   ],
+   "cells": 16,
+   "rot": 90,
+   "c": "teak"
+  },
+  {
+   "type": "lattice",
+   "label": "jali screen 2",
+   "at": [
+    -6.5,
+    4,
+    6.4
+   ],
+   "size": [
+    6,
+    2.4
+   ],
+   "cells": 16,
+   "rot": 90,
+   "c": "teak"
+  },
+  {
+   "type": "box",
+   "label": "dais",
+   "at": [
+    0,
+    21,
+    0
+   ],
+   "size": [
+    16,
+    6,
+    0.6
+   ],
+   "c": "teak"
+  },
+  {
+   "type": "table",
+   "label": "high table",
+   "at": [
+    0,
+    21,
+    0.6
+   ],
+   "size": [
+    10,
+    1.4,
+    0.8
+   ],
+   "seats": true,
+   "c": "brass_metal",
+   "c_seat": "cloth"
+  },
+  {
+   "type": "table",
+   "label": "long table left",
+   "at": [
+    -3,
+    0,
+    0
+   ],
+   "size": [
+    1.2,
+    30,
+    0.45
+   ],
+   "rot": 0,
+   "c": "cloth"
+  },
+  {
+   "type": "table",
+   "label": "long table right",
+   "at": [
+    3,
+    0,
+    0
+   ],
+   "size": [
+    1.2,
+    30,
+    0.45
+   ],
+   "rot": 0,
+   "c": "cloth"
+  },
+  {
+   "type": "figures",
+   "label": "kings at the high table",
+   "at": [
+    [
+     -3,
+     21.8
+    ],
+    [
+     -1,
+     21.8
+    ],
+    [
+     1,
+     21.8
+    ],
+    [
+     3,
+     21.8
+    ]
+   ],
+   "z": 0.6,
+   "c": "figure"
+  },
+  {
+   "type": "figures",
+   "label": "nobles",
+   "at": [
+    [
+     -3.9,
+     -12
+    ],
+    [
+     -3.9,
+     -9
+    ],
+    [
+     -3.9,
+     -6
+    ],
+    [
+     -3.9,
+     -3
+    ],
+    [
+     -3.9,
+     0
+    ],
+    [
+     -3.9,
+     3
+    ],
+    [
+     -3.9,
+     6
+    ],
+    [
+     -3.9,
+     9
+    ],
+    [
+     -3.9,
+     12
+    ],
+    [
+     -2.1,
+     -12
+    ],
+    [
+     -2.1,
+     -9
+    ],
+    [
+     -2.1,
+     -6
+    ],
+    [
+     -2.1,
+     -3
+    ],
+    [
+     -2.1,
+     0
+    ],
+    [
+     -2.1,
+     3
+    ],
+    [
+     -2.1,
+     6
+    ],
+    [
+     -2.1,
+     9
+    ],
+    [
+     -2.1,
+     12
+    ],
+    [
+     2.1,
+     -12
+    ],
+    [
+     2.1,
+     -9
+    ],
+    [
+     2.1,
+     -6
+    ],
+    [
+     2.1,
+     -3
+    ],
+    [
+     2.1,
+     0
+    ],
+    [
+     2.1,
+     3
+    ],
+    [
+     2.1,
+     6
+    ],
+    [
+     2.1,
+     9
+    ],
+    [
+     2.1,
+     12
+    ],
+    [
+     3.9,
+     -12
+    ],
+    [
+     3.9,
+     -9
+    ],
+    [
+     3.9,
+     -6
+    ],
+    [
+     3.9,
+     -3
+    ],
+    [
+     3.9,
+     0
+    ],
+    [
+     3.9,
+     3
+    ],
+    [
+     3.9,
+     6
+    ],
+    [
+     3.9,
+     9
+    ],
+    [
+     3.9,
+     12
+    ]
+   ],
+   "z": 0.0,
+   "h": 1.2,
+   "c": "figure"
+  },
+  {
+   "type": "figures",
+   "label": "bard",
+   "at": [
+    [
+     0,
+     6
+    ]
+   ],
+   "z": 0.0,
+   "c": "figure"
+  },
+  {
+   "type": "figures",
+   "label": "Rukmini",
+   "at": [
+    [
+     -8.9,
+     3.2
+    ]
+   ],
+   "z": 6.2,
+   "h": 1.65,
+   "c": "rukmini"
+  },
+  {
+   "type": "torches",
+   "label": "wall torches",
+   "at": [
+    [
+     -9.4,
+     -22,
+     3.2
+    ],
+    [
+     -9.4,
+     -16,
+     3.2
+    ],
+    [
+     -9.4,
+     -10,
+     3.2
+    ],
+    [
+     -9.4,
+     -4,
+     3.2
+    ],
+    [
+     -9.4,
+     2,
+     3.2
+    ],
+    [
+     -9.4,
+     8,
+     3.2
+    ],
+    [
+     -9.4,
+     14,
+     3.2
+    ],
+    [
+     -9.4,
+     20,
+     3.2
+    ],
+    [
+     9.4,
+     -22,
+     3.2
+    ],
+    [
+     9.4,
+     -16,
+     3.2
+    ],
+    [
+     9.4,
+     -10,
+     3.2
+    ],
+    [
+     9.4,
+     -4,
+     3.2
+    ],
+    [
+     9.4,
+     2,
+     3.2
+    ],
+    [
+     9.4,
+     8,
+     3.2
+    ],
+    [
+     9.4,
+     14,
+     3.2
+    ],
+    [
+     9.4,
+     20,
+     3.2
+    ]
+   ],
+   "energy": 2500,
+   "c": "fire_glow"
+  }
+ ],
+ "light": {
+  "sun": false,
+  "sky_strength": 0.2,
+  "exposure": 0.5,
+  "points": [
+   {
+    "type": "AREA",
+    "at": [
+     9.0,
+     0,
+     10
+    ],
+    "aim": [
+     0,
+     0,
+     0
+    ],
+    "energy": 3000,
+    "size": 8,
+    "c": "sunlight"
+   },
+   {
+    "type": "AREA",
+    "at": [
+     0,
+     0,
+     11
+    ],
+    "aim": [
+     0,
+     0,
+     0
+    ],
+    "energy": 2500,
+    "size": 14,
+    "c": "torchlight"
+   }
+  ]
+ },
+ "cameras": [
+  {
+   "name": "hall_wide",
+   "pos": [
+    0,
+    -24,
+    2.2
+   ],
+   "aim": [
+    0,
+    18,
+    2.4
+   ],
+   "lens": 24
+  },
+  {
+   "name": "through_jali",
+   "pos": [
+    -8.7,
+    -1.0,
+    7.8
+   ],
+   "aim": [
+    2,
+    16,
+    1.0
+   ],
+   "lens": 28
+  },
+  {
+   "name": "high_table_low",
+   "pos": [
+    1.5,
+    12,
+    0.9
+   ],
+   "aim": [
+    0,
+    21,
+    2.0
+   ],
+   "lens": 35
+  }
+ ],
+ "id": "EN-13"
+}

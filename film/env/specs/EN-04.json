@@ -1,0 +1,395 @@
+{
+ "name": "Ocean of Milk shore (Kṣīrodaka)",
+ "tier": "hero",
+ "scenes": [
+  "E01-03",
+  "E01-05",
+  "E01-06",
+  "E01-07",
+  "E01-08",
+  "E01-09",
+  "E01-10",
+  "E01-11",
+  "E01-12",
+  "E01-13",
+  "E01-14",
+  "E01-15",
+  "E01-17"
+ ],
+ "states": [
+  "still_glass",
+  "churning",
+  "poisoned",
+  "dawn"
+ ],
+ "requirements": [
+  "White sand beside white water to an infinite horizon; the hero strip is about 400 m of shoreline.",
+  "Holds two armies (4,000 a side) hauling Vāsuki around Mount Mandara offshore.",
+  "Wet sand takes footprints, Lakṣmī's glowing steps and the venom's edge.",
+  "Five looks: still glass, churning vortex, poisoned black, clean white, sapphire dawn."
+ ],
+ "look": {
+  "mood": "An endless, silent white world where gods are small. Purity that can be poisoned.",
+  "light": "Still glass: soft high overcast, no horizon line. Churning: hard sun through spray. Poisoned: bruised sky, black sea. Dawn: low gold sun, sapphire sea.",
+  "palette": "Milk white, pearl, bone sand; poison tar-black with oily violet; dawn sapphire and gold.",
+  "materials": [
+   "Fine white sand, wet and dry",
+   "Milk-white ocean (opaque, subsurface)",
+   "Foam",
+   "Shells and driftwood"
+  ],
+  "key_image": "Low on the wet sand: the white sea runs to an invisible horizon; far out, Mandara turns inside a ring of serpent and armies.",
+  "references": [
+   "Salar de Uyuni mirror flats (still glass)",
+   "Sugimoto seascapes (horizon)",
+   "Pahari miniatures of the churning (composition)"
+  ],
+  "avoid": [
+   "Blue or green tropical sea in any state but dawn",
+   "Palm trees",
+   "Visible horizon line in still glass"
+  ]
+ },
+ "palette": {
+  "base": {
+   "ground": "#ece6d8",
+   "sea_water": "#f4f1ea",
+   "sky": "#f1efea",
+   "sunlight": "#fff6e6",
+   "fog": "#f3f1ec",
+   "rock": "#d9d2c2",
+   "shell": "#f6efe2",
+   "mountain": "#6d6656",
+   "foliage": "#3f4a36",
+   "bark": "#5a4a3a",
+   "serpent": "#3c5a4a",
+   "kurma": "#2e2b27",
+   "deva": "#c9b99a",
+   "asura": "#6e2a22",
+   "mist": "#ffffff"
+  },
+  "churning": {
+   "sea_water": "#eae6db",
+   "sky": "#d8dde2",
+   "sunlight": "#fff2da"
+  },
+  "poisoned": {
+   "sea_water": "#151417",
+   "sky": "#5b5466",
+   "sunlight": "#b7a6c9",
+   "fog": "#4a4452",
+   "ground": "#bdb4a3",
+   "mist": "#3a3540"
+  },
+  "dawn": {
+   "sea_water": "#24507e",
+   "sky": "#f0b36d",
+   "sunlight": "#ffc27a",
+   "fog": "#f3c99a",
+   "ground": "#e8d7b8"
+  }
+ },
+ "ground": {
+  "type": "terrain",
+  "size": [
+   1600,
+   700
+  ],
+  "at": [
+   0,
+   -300,
+   0
+  ],
+  "amp": 0.6,
+  "scale": 40,
+  "res": 3,
+  "seed": 2,
+  "slope": {
+   "axis": "y",
+   "grade": -0.035,
+   "from": 8
+  },
+  "dunes": {
+   "amp": 0.0,
+   "wave": 60,
+   "dir": 0.2
+  }
+ },
+ "elements": [
+  {
+   "type": "water",
+   "label": "milk ocean",
+   "at": [
+    0,
+    2500,
+    0
+   ],
+   "size": [
+    9000,
+    5000
+   ]
+  },
+  {
+   "type": "scatter",
+   "label": "shells and debris",
+   "center": [
+    0,
+    -40
+   ],
+   "size": [
+    300,
+    60
+   ],
+   "count": 400,
+   "s": 0.12,
+   "c": "shell"
+  },
+  {
+   "type": "rocks",
+   "label": "driftwood and stones",
+   "center": [
+    0,
+    -90
+   ],
+   "size": [
+    500,
+    120
+   ],
+   "count": 60,
+   "r": [
+    0.2,
+    0.8
+   ],
+   "c": "rock"
+  },
+  {
+   "type": "mountain",
+   "label": "Mandara offshore",
+   "at": [
+    0,
+    900,
+    -20
+   ],
+   "r": 260,
+   "h": 620,
+   "crag": 0.45,
+   "c": "mountain",
+   "states": [
+    "churning",
+    "poisoned",
+    "dawn"
+   ]
+  },
+  {
+   "type": "torus",
+   "label": "Vasuki coils",
+   "at": [
+    0,
+    900,
+    40
+   ],
+   "R": 150,
+   "r": 6,
+   "rise": 60,
+   "c": "serpent",
+   "states": [
+    "churning",
+    "poisoned"
+   ]
+  },
+  {
+   "type": "crowd",
+   "label": "Deva haul line",
+   "center": [
+    150,
+    -12
+   ],
+   "size": [
+    24,
+    50
+   ],
+   "spacing": 2.0,
+   "c": "deva",
+   "states": [
+    "churning",
+    "poisoned"
+   ]
+  },
+  {
+   "type": "crowd",
+   "label": "Asura haul line",
+   "center": [
+    -150,
+    -12
+   ],
+   "size": [
+    24,
+    50
+   ],
+   "spacing": 2.0,
+   "c": "asura",
+   "states": [
+    "churning",
+    "poisoned"
+   ]
+  },
+  {
+   "type": "figures",
+   "label": "Brahma and Indra",
+   "at": [
+    [
+     -3,
+     -10
+    ],
+    [
+     0,
+     -12
+    ]
+   ],
+   "c": "deva",
+   "states": [
+    "still_glass"
+   ]
+  },
+  {
+   "type": "crowd",
+   "label": "kneeling Devas",
+   "center": [
+    0,
+    -18
+   ],
+   "size": [
+    30,
+    6
+   ],
+   "spacing": 2.2,
+   "h": 1.1,
+   "c": "deva",
+   "states": [
+    "still_glass"
+   ]
+  },
+  {
+   "type": "crowd",
+   "label": "victorious Devas",
+   "center": [
+    0,
+    -14
+   ],
+   "size": [
+    80,
+    14
+   ],
+   "spacing": 2.2,
+   "c": "deva",
+   "states": [
+    "dawn"
+   ]
+  },
+  {
+   "type": "clouds",
+   "label": "spray and mist",
+   "center": [
+    0,
+    900,
+    30
+   ],
+   "size": [
+    900,
+    300
+   ],
+   "count": 24,
+   "r": 50,
+   "c": "mist",
+   "states": [
+    "churning",
+    "poisoned"
+   ]
+  }
+ ],
+ "light": {
+  "sun_elev": 55,
+  "sun_az": 160,
+  "sun_energy": 2.2,
+  "sky_strength": 1.6,
+  "sun_softness": 25,
+  "fog": 0.0012,
+  "exposure": -0.2
+ },
+ "light_states": {
+  "churning": {
+   "sun_elev": 35,
+   "sun_energy": 4.5,
+   "sun_softness": 2,
+   "sky_strength": 1.0,
+   "fog": 0.0008
+  },
+  "poisoned": {
+   "sun_elev": 20,
+   "sun_energy": 1.4,
+   "sun_softness": 10,
+   "sky_strength": 0.5,
+   "fog": 0.0015
+  },
+  "dawn": {
+   "sun_elev": 6,
+   "sun_az": 10,
+   "sun_energy": 5.0,
+   "sun_softness": 2,
+   "sky_strength": 0.7,
+   "fog": 0.0006
+  }
+ },
+ "cameras": [
+  {
+   "name": "shore_wide",
+   "pos": [
+    40,
+    -150,
+    18
+   ],
+   "aim": [
+    0,
+    900,
+    30
+   ],
+   "lens": 24
+  },
+  {
+   "name": "on_the_sand",
+   "pos": [
+    14,
+    -50,
+    1.6
+   ],
+   "aim": [
+    0,
+    300,
+    6
+   ],
+   "lens": 28,
+   "ground_rel": true
+  },
+  {
+   "name": "feet_level",
+   "pos": [
+    2,
+    -28,
+    0.35
+   ],
+   "aim": [
+    0,
+    0,
+    1.0
+   ],
+   "lens": 28,
+   "ground_rel": true,
+   "aim_ground_rel": true
+  }
+ ],
+ "notes": [
+  "The ocean surface is FX (FXS-01); this water plane only places the waterline and colour.",
+  "Clean white (E01-08/17) uses the still_glass palette with hard sun."
+ ],
+ "id": "EN-04"
+}

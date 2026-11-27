@@ -1,0 +1,125 @@
+{
+ "name": "Ocean deep",
+ "tier": "B",
+ "scenes": [
+  "E01-05"
+ ],
+ "states": [
+  "underwater"
+ ],
+ "requirements": [
+  "The abyss Mandara sinks into, and Kūrma rising from below.",
+  "Mostly light and volume; a few seabed forms for scale."
+ ],
+ "look": {
+  "mood": "Bottomless, pale and silent: a white ocean seen from inside.",
+  "light": "Diffuse milky light from the surface, falling off to blue-grey in the depths.",
+  "palette": "Pearl white near the surface, grey-blue below, black at the bottom.",
+  "materials": [
+   "Milky water volume",
+   "Sediment",
+   "Basalt seabed"
+  ],
+  "key_image": "Below the surface: the mountain's dark mass dropping past camera into pale haze.",
+  "references": [
+   "Deep-sea photography in turbid water",
+   "Bill Viola's underwater pieces (milky light)"
+  ],
+  "avoid": [
+   "Coral reefs",
+   "Clear tropical blue"
+  ]
+ },
+ "palette": {
+  "base": {
+   "sky": "#d9e1e4",
+   "fog": "#a9b8c0",
+   "ground": "#3b4146",
+   "mountain": "#2b2b2a",
+   "kurma": "#1f1e1c",
+   "sea_water": "#e9eeee",
+   "sunlight": "#f6fbff"
+  },
+  "underwater": {}
+ },
+ "ground": {
+  "type": "terrain",
+  "size": [
+   3000,
+   3000
+  ],
+  "at": [
+   0,
+   0,
+   -700
+  ],
+  "amp": 60,
+  "scale": 300,
+  "res": 15,
+  "seed": 12
+ },
+ "elements": [
+  {
+   "type": "water",
+   "label": "surface from below",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    6000,
+    6000
+   ]
+  },
+  {
+   "type": "mountain",
+   "label": "Mandara sinking",
+   "at": [
+    0,
+    400,
+    -900
+   ],
+   "r": 500,
+   "h": 880,
+   "crag": 0.5,
+   "c": "mountain"
+  },
+  {
+   "type": "shell",
+   "label": "Kurma rising",
+   "at": [
+    0,
+    400,
+    -760
+   ],
+   "r": 700,
+   "flat": 0.15,
+   "c": "kurma"
+  }
+ ],
+ "light": {
+  "sun_elev": 80,
+  "sun_az": 0,
+  "sun_energy": 3.0,
+  "sky_strength": 0.6,
+  "fog": 0.004
+ },
+ "cameras": [
+  {
+   "name": "abyss",
+   "pos": [
+    0,
+    -500,
+    -150
+   ],
+   "aim": [
+    0,
+    400,
+    -400
+   ],
+   "lens": 24
+  }
+ ],
+ "id": "EN-07"
+}

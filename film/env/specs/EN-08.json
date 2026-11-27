@@ -1,0 +1,295 @@
+{
+ "name": "Fisher settlement",
+ "tier": "B",
+ "scenes": [
+  "E01-07",
+  "E01-08",
+  "E01-17"
+ ],
+ "states": [
+  "day",
+  "twilight"
+ ],
+ "requirements": [
+  "A humble fisher settlement down the shore from the armies: driftwood huts, boat racks, drying nets.",
+  "The seven-year-old's tideline: wet sand where the venom nearly reaches her toes.",
+  "Twilight state for the silver net haul (E01-17)."
+ ],
+ "look": {
+  "mood": "Small, human, poor and warm beside the gods; the world the gods' war is really about.",
+  "light": "Day: soft, clean. Twilight: low gold behind the huts, the catch shining silver.",
+  "palette": "Bleached driftwood, hemp, warm skin and cloth reds against white sand and milk sea.",
+  "materials": [
+   "Bleached driftwood",
+   "Palm thatch",
+   "Hemp nets",
+   "Wet sand"
+  ],
+  "key_image": "At a child's eye level on the tideline: three driftwood huts, nets drying, the white sea behind.",
+  "references": [
+   "Kerala and Odisha fishing villages",
+   "Satyajit Ray's village framing"
+  ],
+  "avoid": [
+   "Modern boats or plastics",
+   "Palm-resort postcard look"
+  ]
+ },
+ "palette": {
+  "base": {
+   "ground": "#e9e2d2",
+   "sea_water": "#f4f1ea",
+   "sky": "#e9ecee",
+   "sunlight": "#fff3e0",
+   "wood": "#a39582",
+   "thatch": "#b49a6a",
+   "net": "#9c8466",
+   "figure": "#8a5a3c",
+   "boat": "#7c6a54",
+   "fog": "#eef0f0",
+   "rock": "#cfc6b4",
+   "shell": "#f6efe2"
+  },
+  "twilight": {
+   "sky": "#e4a56f",
+   "sunlight": "#ffb36b",
+   "fog": "#e7b88e",
+   "sea_water": "#e8d3b9"
+  }
+ },
+ "ground": {
+  "type": "terrain",
+  "size": [
+   300,
+   200
+  ],
+  "at": [
+   0,
+   -60,
+   0
+  ],
+  "amp": 0.4,
+  "scale": 25,
+  "res": 1.5,
+  "seed": 3,
+  "slope": {
+   "axis": "y",
+   "grade": -0.04,
+   "from": 6
+  }
+ },
+ "elements": [
+  {
+   "type": "water",
+   "label": "sea",
+   "at": [
+    0,
+    1000,
+    0
+   ],
+   "size": [
+    4000,
+    2000
+   ]
+  },
+  {
+   "type": "huts",
+   "label": "driftwood huts",
+   "at": [
+    [
+     -14,
+     -40,
+     5
+    ],
+    [
+     -4,
+     -46,
+     -8
+    ],
+    [
+     8,
+     -42,
+     12
+    ],
+    [
+     20,
+     -48,
+     3
+    ]
+   ],
+   "size": [
+    5,
+    4,
+    2.4
+   ],
+   "c": "wood",
+   "c_roof": "thatch"
+  },
+  {
+   "type": "box",
+   "label": "skiff",
+   "at": [
+    4,
+    -16,
+    0.2
+   ],
+   "size": [
+    1.4,
+    6,
+    0.8
+   ],
+   "rot": 80,
+   "c": "boat"
+  },
+  {
+   "type": "box",
+   "label": "skiff 2",
+   "at": [
+    -8,
+    -20,
+    0.3
+   ],
+   "size": [
+    1.4,
+    6,
+    0.8
+   ],
+   "rot": 95,
+   "c": "boat"
+  },
+  {
+   "type": "columns",
+   "label": "net racks",
+   "from": [
+    -20,
+    -30,
+    0
+   ],
+   "to": [
+    20,
+    -30,
+    0
+   ],
+   "count": 11,
+   "r": 0.08,
+   "h": 2.2,
+   "cap": false,
+   "c": "wood"
+  },
+  {
+   "type": "box",
+   "label": "drying nets",
+   "at": [
+    0,
+    -30,
+    1.0
+   ],
+   "size": [
+    40,
+    0.05,
+    1.2
+   ],
+   "c": "net"
+  },
+  {
+   "type": "figures",
+   "label": "fisher child",
+   "at": [
+    [
+     0.5,
+     -3
+    ]
+   ],
+   "h": 1.15,
+   "c": "figure"
+  },
+  {
+   "type": "figures",
+   "label": "villagers",
+   "at": [
+    [
+     -6,
+     -26
+    ],
+    [
+     5,
+     -28
+    ],
+    [
+     12,
+     -36
+    ],
+    [
+     -10,
+     -34
+    ]
+   ],
+   "c": "figure"
+  },
+  {
+   "type": "scatter",
+   "label": "shells",
+   "center": [
+    0,
+    -10
+   ],
+   "size": [
+    60,
+    30
+   ],
+   "count": 200,
+   "s": 0.08,
+   "c": "shell"
+  }
+ ],
+ "light": {
+  "sun_elev": 45,
+  "sun_az": 200,
+  "sun_energy": 3.0,
+  "sky_strength": 1.3,
+  "sun_softness": 10,
+  "fog": 0.0008
+ },
+ "light_states": {
+  "twilight": {
+   "sun_elev": 5,
+   "sun_az": 200,
+   "sun_energy": 4.0,
+   "sky_strength": 0.6,
+   "sun_softness": 2
+  }
+ },
+ "cameras": [
+  {
+   "name": "village_wide",
+   "pos": [
+    30,
+    -80,
+    5
+   ],
+   "aim": [
+    -4,
+    -34,
+    2
+   ],
+   "lens": 28
+  },
+  {
+   "name": "child_eye",
+   "pos": [
+    2.5,
+    3,
+    0.9
+   ],
+   "aim": [
+    -2,
+    -40,
+    1.5
+   ],
+   "lens": 28,
+   "ground_rel": true,
+   "aim_ground_rel": true
+  }
+ ],
+ "id": "EN-08"
+}

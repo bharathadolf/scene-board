@@ -1,0 +1,337 @@
+{
+ "name": "Ambikā temple cloister, Kuṇḍina",
+ "tier": "hero",
+ "scenes": [
+  "E01-18"
+ ],
+ "states": [
+  "day"
+ ],
+ "requirements": [
+  "A cool stone veranda around Ambikā's temple; Rukmiṇī walks its length as the priest sweeps petals.",
+  "A continuous four-panel fresco of the churning on the inner wall, one painter's hand.",
+  "Fingertip close-up on panel 4's plaster where the garland rests on the indigo figure (no painted face).",
+  "Reused in E06 for the temple steps."
+ ],
+ "look": {
+  "mood": "Cool, quiet, sacred and human: the first place Rukmiṇī chooses.",
+  "light": "Bright courtyard sun outside, soft bounce under the veranda; the fresco lit by reflected light.",
+  "palette": "Warm sandstone, lime plaster, cinnabar, yellow ochre and lapis in the fresco, champaka yellow petals.",
+  "materials": [
+   "Carved sandstone pillars",
+   "Lime-plaster wall with fresco",
+   "Worn stone floor",
+   "Champaka petals"
+  ],
+  "key_image": "Along the veranda: pillars striping the light, the painted wall glowing, Rukmiṇī's hand on the plaster.",
+  "references": [
+   "Ajanta and Lepakshi murals (fresco style, palette)",
+   "Hoysala and Chalukya temple pillars"
+  ],
+  "avoid": [
+   "Gold-heavy temple interiors",
+   "Modern painted signage"
+  ]
+ },
+ "palette": {
+  "base": {
+   "ground": "#c9b08a",
+   "stone": "#bfa27a",
+   "plaster": "#e7dcc4",
+   "trim": "#8a6a46",
+   "sky": "#bcd3e6",
+   "sunlight": "#fff0d6",
+   "fresco_1": "#b5442e",
+   "fresco_2": "#c99a3e",
+   "fresco_3": "#2f4d8f",
+   "fresco_4": "#6a4d8f",
+   "figure": "#c27a5a",
+   "priest": "#d8d0c0",
+   "petal": "#f0c23a",
+   "fog": "#efe6d6"
+  },
+  "day": {}
+ },
+ "ground": {
+  "type": "plane",
+  "size": [
+   80,
+   60
+  ],
+  "c": "ground"
+ },
+ "elements": [
+  {
+   "type": "floor",
+   "label": "veranda floor",
+   "at": [
+    0,
+    1,
+    0.6
+   ],
+   "size": [
+    40,
+    6
+   ],
+   "thick": 0.6,
+   "c": "stone"
+  },
+  {
+   "type": "steps",
+   "label": "veranda steps",
+   "at": [
+    0,
+    -2.0,
+    0
+   ],
+   "count": 3,
+   "width": 40,
+   "rise": 0.2,
+   "run": 0.4,
+   "rot": 180,
+   "c": "stone"
+  },
+  {
+   "type": "columns",
+   "label": "veranda pillars",
+   "from": [
+    -18,
+    -1.6,
+    0.6
+   ],
+   "to": [
+    18,
+    -1.6,
+    0.6
+   ],
+   "count": 13,
+   "r": 0.28,
+   "h": 3.6,
+   "seg": 8,
+   "c": "stone",
+   "abs_z": true
+  },
+  {
+   "type": "wall",
+   "label": "fresco wall",
+   "from": [
+    -20,
+    4,
+    0.6
+   ],
+   "to": [
+    20,
+    4,
+    0.6
+   ],
+   "h": 4.6,
+   "thick": 0.5,
+   "c": "plaster",
+   "abs_z": true
+  },
+  {
+   "type": "panels",
+   "label": "fresco panels",
+   "items": [
+    [
+     -9,
+     3.72,
+     1.5,
+     4.4,
+     2.4,
+     "fresco_1",
+     0
+    ],
+    [
+     -3,
+     3.72,
+     1.5,
+     4.4,
+     2.4,
+     "fresco_2",
+     0
+    ],
+    [
+     3,
+     3.72,
+     1.5,
+     4.4,
+     2.4,
+     "fresco_3",
+     0
+    ],
+    [
+     9,
+     3.72,
+     1.5,
+     4.4,
+     2.4,
+     "fresco_4",
+     0
+    ]
+   ],
+   "c_frame": "trim"
+  },
+  {
+   "type": "roof",
+   "label": "veranda roof",
+   "at": [
+    0,
+    1.2,
+    4.2
+   ],
+   "size": [
+    41,
+    7
+   ],
+   "thick": 0.5,
+   "c": "stone"
+  },
+  {
+   "type": "box",
+   "label": "shrine",
+   "at": [
+    0,
+    18,
+    0
+   ],
+   "size": [
+    10,
+    10,
+    9
+   ],
+   "c": "stone"
+  },
+  {
+   "type": "box",
+   "label": "shrine spire",
+   "at": [
+    0,
+    18,
+    9
+   ],
+   "size": [
+    6,
+    6,
+    7
+   ],
+   "c": "stone"
+  },
+  {
+   "type": "figures",
+   "label": "Rukmini",
+   "at": [
+    [
+     8.6,
+     3.3
+    ]
+   ],
+   "z": 0.6,
+   "h": 1.65,
+   "c": "figure"
+  },
+  {
+   "type": "figures",
+   "label": "priest",
+   "at": [
+    [
+     -6,
+     1.0
+    ]
+   ],
+   "z": 0.6,
+   "h": 1.7,
+   "c": "priest"
+  },
+  {
+   "type": "scatter",
+   "label": "champaka petals",
+   "center": [
+    0,
+    1
+   ],
+   "size": [
+    38,
+    5
+   ],
+   "count": 260,
+   "s": 0.025,
+   "c": "petal",
+   "z": 0.61
+  }
+ ],
+ "light": {
+  "sun_elev": 50,
+  "sun_az": 200,
+  "sun_energy": 4.5,
+  "sky_strength": 1.0,
+  "sun_softness": 2,
+  "exposure": -0.6,
+  "points": [
+   {
+    "type": "AREA",
+    "at": [
+     0,
+     -2.5,
+     2.0
+    ],
+    "aim": [
+     0,
+     4,
+     2.0
+    ],
+    "energy": 900,
+    "size": 30,
+    "c": "sunlight"
+   }
+  ]
+ },
+ "cameras": [
+  {
+   "name": "veranda_walk",
+   "pos": [
+    -17,
+    -1.0,
+    2.2
+   ],
+   "aim": [
+    10,
+    3.5,
+    2.2
+   ],
+   "lens": 24
+  },
+  {
+   "name": "fresco_front",
+   "pos": [
+    1.5,
+    -9,
+    1.8
+   ],
+   "aim": [
+    1.5,
+    4,
+    2.6
+   ],
+   "lens": 24
+  },
+  {
+   "name": "fingertip",
+   "pos": [
+    6.4,
+    1.5,
+    2.1
+   ],
+   "aim": [
+    9.0,
+    3.6,
+    1.9
+   ],
+   "lens": 35
+  }
+ ],
+ "notes": [
+  "Fresco panels are flat colour stand-ins here; the paintings come from the art department (PR-50 to PR-53)."
+ ],
+ "id": "EN-12"
+}

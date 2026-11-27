@@ -1,0 +1,310 @@
+{
+ "name": "Heaven battlefield",
+ "tier": "B",
+ "scenes": [
+  "E01-02"
+ ],
+ "states": [
+  "drained"
+ ],
+ "requirements": [
+  "Wide plains at dusk where the drained Devas meet the Asura host.",
+  "Colour drains during the scene: the set must work from full colour to grey.",
+  "Room for a chariot to crash through the Deva front line; a ridge behind the Devas for the retreat."
+ ],
+ "look": {
+  "mood": "Defeat as an extraction: the world losing its colour while the enemy stays vivid.",
+  "light": "Low dusk sun behind the Asuras, long shadows toward camera; haze grows with depth.",
+  "palette": "Dead grass ochre, ash, pitted bronze; the Asuras alone keep saturated red and black.",
+  "materials": [
+   "Dying grass",
+   "Dusty earth",
+   "Pitted bronze armour (crowd)",
+   "Tattered banners"
+  ],
+  "key_image": "Low behind Indra: the grey Deva line in the foreground, a wall of red-black Asuras charging out of the sunset.",
+  "references": [
+   "Kurukshetra battle paintings (Razmnama, Mughal)",
+   "Akira Kurosawa, Ran (colour-coded armies)"
+  ],
+  "avoid": [
+   "Green lush fields",
+   "Modern war debris"
+  ]
+ },
+ "palette": {
+  "base": {
+   "ground": "#8f8670",
+   "sky": "#c9a27a",
+   "sunlight": "#ffc68a",
+   "fog": "#c4a88a",
+   "deva": "#9a948a",
+   "asura": "#7a1f1a",
+   "rock": "#6f6a60",
+   "wood": "#5a4a3a",
+   "banner_deva": "#9d958c",
+   "banner_asura": "#8c1d18"
+  },
+  "drained": {}
+ },
+ "ground": {
+  "type": "terrain",
+  "size": [
+   1400,
+   1000
+  ],
+  "amp": 9,
+  "scale": 180,
+  "res": 6,
+  "seed": 4,
+  "flat": [
+   {
+    "at": [
+     0,
+     10
+    ],
+    "r": 120,
+    "fall": 80,
+    "z": 0
+   }
+  ]
+ },
+ "elements": [
+  {
+   "type": "crowd",
+   "label": "Deva line",
+   "center": [
+    0,
+    -18
+   ],
+   "size": [
+    110,
+    10
+   ],
+   "spacing": 1.8,
+   "c": "deva"
+  },
+  {
+   "type": "crowd",
+   "label": "Asura host",
+   "center": [
+    0,
+    45
+   ],
+   "size": [
+    150,
+    30
+   ],
+   "spacing": 1.8,
+   "c": "asura"
+  },
+  {
+   "type": "banners",
+   "label": "Deva banners",
+   "at": [
+    [
+     -50,
+     -24
+    ],
+    [
+     -38,
+     -24
+    ],
+    [
+     -26,
+     -24
+    ],
+    [
+     -14,
+     -24
+    ],
+    [
+     -2,
+     -24
+    ],
+    [
+     10,
+     -24
+    ],
+    [
+     22,
+     -24
+    ],
+    [
+     34,
+     -24
+    ],
+    [
+     46,
+     -24
+    ]
+   ],
+   "h": 7,
+   "c": "banner_deva"
+  },
+  {
+   "type": "banners",
+   "label": "Asura banners",
+   "at": [
+    [
+     -70,
+     30
+    ],
+    [
+     -60,
+     30
+    ],
+    [
+     -50,
+     30
+    ],
+    [
+     -40,
+     30
+    ],
+    [
+     -30,
+     30
+    ],
+    [
+     -20,
+     30
+    ],
+    [
+     -10,
+     30
+    ],
+    [
+     0,
+     30
+    ],
+    [
+     10,
+     30
+    ],
+    [
+     20,
+     30
+    ],
+    [
+     30,
+     30
+    ],
+    [
+     40,
+     30
+    ],
+    [
+     50,
+     30
+    ],
+    [
+     60,
+     30
+    ],
+    [
+     70,
+     30
+    ]
+   ],
+   "h": 8,
+   "c": "banner_asura"
+  },
+  {
+   "type": "box",
+   "label": "Asura chariot",
+   "at": [
+    6,
+    8,
+    0
+   ],
+   "size": [
+    2.4,
+    3.5,
+    2.2
+   ],
+   "rot": 10,
+   "c": "asura"
+  },
+  {
+   "type": "figures",
+   "label": "Indra",
+   "at": [
+    [
+     2,
+     -22
+    ]
+   ],
+   "c": "deva"
+  },
+  {
+   "type": "mountain",
+   "label": "retreat ridge",
+   "at": [
+    0,
+    -420,
+    -5
+   ],
+   "r": 380,
+   "h": 90,
+   "crag": 0.3,
+   "c": "ground"
+  },
+  {
+   "type": "rocks",
+   "label": "rocks",
+   "center": [
+    0,
+    0
+   ],
+   "size": [
+    400,
+    300
+   ],
+   "count": 120,
+   "r": [
+    0.3,
+    1.6
+   ],
+   "c": "rock"
+  }
+ ],
+ "light": {
+  "sun_elev": 8,
+  "sun_az": 0,
+  "sun_energy": 4.0,
+  "sky_strength": 0.8,
+  "fog": 0.0035
+ },
+ "cameras": [
+  {
+   "name": "armies_wide",
+   "pos": [
+    0,
+    -90,
+    9
+   ],
+   "aim": [
+    0,
+    40,
+    3
+   ],
+   "lens": 28
+  },
+  {
+   "name": "behind_indra",
+   "pos": [
+    4,
+    -28,
+    1.7
+   ],
+   "aim": [
+    0,
+    40,
+    4
+   ],
+   "lens": 35
+  }
+ ],
+ "id": "EN-02"
+}

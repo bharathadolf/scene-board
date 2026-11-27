@@ -1,0 +1,640 @@
+{
+ "name": "Amarāvatī court and colonnade",
+ "tier": "hero",
+ "scenes": [
+  "E01-01",
+  "E01-02"
+ ],
+ "states": [
+  "radiant",
+  "drained"
+ ],
+ "requirements": [
+  "An open-air royal court in heaven: a long processional aisle wide enough for Airāvata (four-tusked elephant, 3.4 m) to walk down.",
+  "Gold-leaf colonnades and pearl arches on both sides, crystal fountains, a raised throne dais at the far end.",
+  "The polished marble floor must hold a 1 m close-up of the crushed garland.",
+  "Must fall from Radiant to Drained (gold to lead, colour gone) and read as abandoned in E01-02."
+ ],
+ "look": {
+  "mood": "Blinding, airless splendour: a court so bright it feels hollow. Pride before the fall.",
+  "light": "High warm sun from behind the colonnade, light bouncing off gold and marble; almost no shadow. Drained: flat grey overcast, gold turns to lead.",
+  "palette": "Ivory marble, burnished gold, pearl white, saffron sky; drained to ash grey, lead and chalk sky.",
+  "materials": [
+   "Polished white marble with gold inlay",
+   "Gold leaf on fluted columns",
+   "Pearl-shell arches",
+   "Liquid-crystal fountain water"
+  ],
+  "key_image": "Looking down the aisle from the entrance: two rows of golden arcades vanishing to the throne, the white elephant small in the middle.",
+  "references": [
+   "Hampi Vijaya Vittala colonnades (scale and rhythm)",
+   "Raja Ravi Varma's celestial courts (colour)",
+   "Mughal pietra dura floors (inlay)"
+  ],
+  "avoid": [
+   "Greek or Roman temple shapes",
+   "Gothic arches",
+   "Neon or sci-fi glow"
+  ]
+ },
+ "palette": {
+  "base": {
+   "ground": "#e9e1cf",
+   "marble": "#efe8d8",
+   "gold_metal": "#d4a33a",
+   "pearl": "#f2ece2",
+   "trim": "#c99b3b",
+   "sky": "#f3d9a4",
+   "sunlight": "#fff0d0",
+   "figure": "#b98f66",
+   "elephant": "#e8e4dc",
+   "fountain_water": "#cfe6ee",
+   "mist": "#fbf1dc"
+  },
+  "drained": {
+   "ground": "#9e9a92",
+   "marble": "#a8a49d",
+   "gold_metal": "#77736c",
+   "pearl": "#b0ada6",
+   "trim": "#7d7972",
+   "sky": "#9ea3a7",
+   "sunlight": "#c9ced2",
+   "figure": "#8a8178",
+   "elephant": "#a9a7a2",
+   "fountain_water": "#8d9396",
+   "mist": "#b4b6b6"
+  }
+ },
+ "ground": {
+  "type": "none"
+ },
+ "elements": [
+  {
+   "type": "floor",
+   "label": "marble floor",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    64,
+    90
+   ],
+   "c": "marble"
+  },
+  {
+   "type": "floor",
+   "label": "gold aisle inlay",
+   "at": [
+    0,
+    0,
+    0.02
+   ],
+   "size": [
+    2.4,
+    86
+   ],
+   "thick": 0.02,
+   "c": "trim"
+  },
+  {
+   "type": "arcade",
+   "label": "inner arcade left",
+   "from": [
+    -12,
+    -36,
+    0
+   ],
+   "to": [
+    -12,
+    30,
+    0
+   ],
+   "count": 12,
+   "r": 0.55,
+   "h": 8,
+   "arch_thick": 0.7,
+   "c": "gold_metal",
+   "c_arch": "pearl",
+   "c_cap": "trim",
+   "abs_z": true
+  },
+  {
+   "type": "arcade",
+   "label": "inner arcade right",
+   "from": [
+    12,
+    -36,
+    0
+   ],
+   "to": [
+    12,
+    30,
+    0
+   ],
+   "count": 12,
+   "r": 0.55,
+   "h": 8,
+   "arch_thick": 0.7,
+   "c": "gold_metal",
+   "c_arch": "pearl",
+   "c_cap": "trim",
+   "abs_z": true
+  },
+  {
+   "type": "arcade",
+   "label": "outer arcade left",
+   "from": [
+    -24,
+    -36,
+    0
+   ],
+   "to": [
+    -24,
+    30,
+    0
+   ],
+   "count": 9,
+   "r": 0.7,
+   "h": 11,
+   "arch_thick": 0.9,
+   "c": "gold_metal",
+   "c_arch": "pearl",
+   "c_cap": "trim",
+   "abs_z": true
+  },
+  {
+   "type": "arcade",
+   "label": "outer arcade right",
+   "from": [
+    24,
+    -36,
+    0
+   ],
+   "to": [
+    24,
+    30,
+    0
+   ],
+   "count": 9,
+   "r": 0.7,
+   "h": 11,
+   "arch_thick": 0.9,
+   "c": "gold_metal",
+   "c_arch": "pearl",
+   "c_cap": "trim",
+   "abs_z": true
+  },
+  {
+   "type": "steps",
+   "label": "dais steps",
+   "at": [
+    0,
+    30,
+    0
+   ],
+   "count": 6,
+   "width": 18,
+   "rise": 0.25,
+   "run": 0.6,
+   "c": "marble"
+  },
+  {
+   "type": "box",
+   "label": "dais",
+   "at": [
+    0,
+    37,
+    0
+   ],
+   "size": [
+    22,
+    10,
+    1.5
+   ],
+   "c": "marble"
+  },
+  {
+   "type": "box",
+   "label": "throne",
+   "at": [
+    0,
+    38,
+    1.5
+   ],
+   "size": [
+    3,
+    2.5,
+    4.5
+   ],
+   "c": "gold_metal"
+  },
+  {
+   "type": "wall",
+   "label": "back screen",
+   "from": [
+    -30,
+    44,
+    0
+   ],
+   "to": [
+    30,
+    44,
+    0
+   ],
+   "h": 16,
+   "thick": 1.2,
+   "c": "pearl",
+   "abs_z": true
+  },
+  {
+   "type": "fountain",
+   "label": "fountain left",
+   "at": [
+    -7,
+    -8,
+    0
+   ],
+   "r": 2.6,
+   "c": "pearl"
+  },
+  {
+   "type": "fountain",
+   "label": "fountain right",
+   "at": [
+    7,
+    -8,
+    0
+   ],
+   "r": 2.6,
+   "c": "pearl"
+  },
+  {
+   "type": "box",
+   "label": "Airavata proxy",
+   "at": [
+    0,
+    -14,
+    0
+   ],
+   "size": [
+    2.2,
+    5.0,
+    3.4
+   ],
+   "c": "elephant"
+  },
+  {
+   "type": "figures",
+   "label": "Indra (mounted)",
+   "at": [
+    [
+     0,
+     -14
+    ]
+   ],
+   "z": 3.4,
+   "h": 1.8,
+   "c": "gold_metal"
+  },
+  {
+   "type": "figures",
+   "label": "Durvasa",
+   "at": [
+    [
+     0,
+     -21
+    ]
+   ],
+   "c": "figure"
+  },
+  {
+   "type": "figures",
+   "label": "courtiers",
+   "at": [
+    [
+     -9,
+     -22
+    ],
+    [
+     -9,
+     -19
+    ],
+    [
+     -9,
+     -16
+    ],
+    [
+     -9,
+     -13
+    ],
+    [
+     -9,
+     -10
+    ],
+    [
+     -9,
+     -7
+    ],
+    [
+     -9,
+     -4
+    ],
+    [
+     -9,
+     -1
+    ],
+    [
+     -9,
+     2
+    ],
+    [
+     -9,
+     5
+    ],
+    [
+     -9,
+     8
+    ],
+    [
+     -9,
+     11
+    ],
+    [
+     -9,
+     14
+    ],
+    [
+     -9,
+     17
+    ],
+    [
+     -8,
+     -22
+    ],
+    [
+     -8,
+     -19
+    ],
+    [
+     -8,
+     -16
+    ],
+    [
+     -8,
+     -13
+    ],
+    [
+     -8,
+     -10
+    ],
+    [
+     -8,
+     -7
+    ],
+    [
+     -8,
+     -4
+    ],
+    [
+     -8,
+     -1
+    ],
+    [
+     -8,
+     2
+    ],
+    [
+     -8,
+     5
+    ],
+    [
+     -8,
+     8
+    ],
+    [
+     -8,
+     11
+    ],
+    [
+     -8,
+     14
+    ],
+    [
+     -8,
+     17
+    ],
+    [
+     8,
+     -22
+    ],
+    [
+     8,
+     -19
+    ],
+    [
+     8,
+     -16
+    ],
+    [
+     8,
+     -13
+    ],
+    [
+     8,
+     -10
+    ],
+    [
+     8,
+     -7
+    ],
+    [
+     8,
+     -4
+    ],
+    [
+     8,
+     -1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     8,
+     14
+    ],
+    [
+     8,
+     17
+    ],
+    [
+     9,
+     -22
+    ],
+    [
+     9,
+     -19
+    ],
+    [
+     9,
+     -16
+    ],
+    [
+     9,
+     -13
+    ],
+    [
+     9,
+     -10
+    ],
+    [
+     9,
+     -7
+    ],
+    [
+     9,
+     -4
+    ],
+    [
+     9,
+     -1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     9,
+     8
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     9,
+     14
+    ],
+    [
+     9,
+     17
+    ]
+   ],
+   "c": "figure"
+  },
+  {
+   "type": "scatter",
+   "label": "garland on floor",
+   "center": [
+    0,
+    -18.5
+   ],
+   "size": [
+    0.6,
+    0.6
+   ],
+   "count": 30,
+   "s": 0.05,
+   "c": "#d8452b",
+   "z": 0.02
+  },
+  {
+   "type": "clouds",
+   "label": "cloud floor of heaven",
+   "center": [
+    0,
+    0,
+    -75
+   ],
+   "size": [
+    900,
+    900
+   ],
+   "count": 60,
+   "r": 40,
+   "c": "mist"
+  }
+ ],
+ "light": {
+  "sun_elev": 34,
+  "sun_az": 215,
+  "sun_energy": 4.0,
+  "sky_strength": 0.55,
+  "sun_softness": 1
+ },
+ "light_states": {
+  "drained": {
+   "sun_elev": 50,
+   "sun_energy": 1.6,
+   "sky_strength": 0.9,
+   "sun_softness": 20
+  }
+ },
+ "cameras": [
+  {
+   "name": "aisle_wide",
+   "pos": [
+    0,
+    -46,
+    5.5
+   ],
+   "aim": [
+    0,
+    20,
+    5
+   ],
+   "lens": 24
+  },
+  {
+   "name": "indra_low",
+   "pos": [
+    5,
+    -24,
+    1.4
+   ],
+   "aim": [
+    0,
+    -14,
+    4.2
+   ],
+   "lens": 35
+  },
+  {
+   "name": "garland_floor",
+   "pos": [
+    0.9,
+    -20.2,
+    0.45
+   ],
+   "aim": [
+    0,
+    -18.5,
+    0.0
+   ],
+   "lens": 50
+  }
+ ],
+ "notes": [
+  "Airāvata, Indra and Durvāsā are scale stand-ins only; the arcade is the kit to be built.",
+  "Abandoned (E01-02) = Drained plus dust and the dried garland; add it as a third state at lookdev."
+ ],
+ "id": "EN-01"
+}

@@ -1,0 +1,207 @@
+{
+ "name": "Asura subterranean gates",
+ "tier": "C",
+ "scenes": [
+  "E01-15"
+ ],
+ "states": [
+  "dark"
+ ],
+ "requirements": [
+  "The gate Bali is dragged back through; seen briefly, mostly darkness and red light."
+ ],
+ "look": {
+  "mood": "A wound in the earth swallowing the defeated.",
+  "light": "Almost none: a red glow from inside the gate, cold dawn on the rock lip.",
+  "palette": "Black basalt, oxblood red, ember.",
+  "materials": [
+   "Basalt",
+   "Iron gate leaves",
+   "Smoke"
+  ],
+  "key_image": "Wide on a cliff face: a towering iron-bound gate half open, red light and smoke spilling out.",
+  "references": [
+   "Ellora's Kailasa cave entrances (scale)",
+   "Patala in Pahari painting"
+  ],
+  "avoid": [
+   "Fantasy-castle portcullis"
+  ]
+ },
+ "palette": {
+  "base": {
+   "ground": "#1d1b1a",
+   "rock": "#262322",
+   "iron": "#2e2a28",
+   "sky": "#2b2f3a",
+   "sunlight": "#9fb0c8",
+   "fog": "#2a2225",
+   "fire_glow": "#ff3a1a",
+   "torchlight": "#ff3a1a"
+  },
+  "dark": {}
+ },
+ "ground": {
+  "type": "terrain",
+  "size": [
+   400,
+   300
+  ],
+  "amp": 2.5,
+  "scale": 30,
+  "res": 3,
+  "seed": 13,
+  "flat": [
+   {
+    "at": [
+     0,
+     -10
+    ],
+    "r": 25,
+    "fall": 20
+   }
+  ]
+ },
+ "elements": [
+  {
+   "type": "wall",
+   "label": "cliff face",
+   "from": [
+    -120,
+    20,
+    -2
+   ],
+   "to": [
+    120,
+    20,
+    -2
+   ],
+   "h": 80,
+   "thick": 30,
+   "openings": [
+    [
+     0.5,
+     18,
+     30
+    ]
+   ],
+   "c": "rock"
+  },
+  {
+   "type": "box",
+   "label": "gate leaf left",
+   "at": [
+    -6,
+    4,
+    0
+   ],
+   "size": [
+    7,
+    1.2,
+    30
+   ],
+   "rot": -35,
+   "c": "iron"
+  },
+  {
+   "type": "box",
+   "label": "gate leaf right",
+   "at": [
+    6,
+    4,
+    0
+   ],
+   "size": [
+    7,
+    1.2,
+    30
+   ],
+   "rot": 35,
+   "c": "iron"
+  },
+  {
+   "type": "torches",
+   "label": "red glow inside",
+   "at": [
+    [
+     0,
+     22,
+     6
+    ],
+    [
+     0,
+     30,
+     12
+    ],
+    [
+     -5,
+     18,
+     3
+    ],
+    [
+     5,
+     18,
+     3
+    ]
+   ],
+   "energy": 250000,
+   "c": "fire_glow"
+  },
+  {
+   "type": "rocks",
+   "label": "rubble",
+   "center": [
+    0,
+    -20
+   ],
+   "size": [
+    100,
+    50
+   ],
+   "count": 60,
+   "r": [
+    0.5,
+    3
+   ],
+   "c": "rock"
+  },
+  {
+   "type": "crowd",
+   "label": "retreating Asuras",
+   "center": [
+    0,
+    0
+   ],
+   "size": [
+    16,
+    16
+   ],
+   "spacing": 1.6,
+   "c": "#5a2420"
+  }
+ ],
+ "light": {
+  "sun_elev": 12,
+  "sun_az": 200,
+  "sun_energy": 3.5,
+  "sky_strength": 0.7,
+  "fog": 0.004
+ },
+ "cameras": [
+  {
+   "name": "gate_wide",
+   "pos": [
+    0,
+    -75,
+    5
+   ],
+   "aim": [
+    0,
+    20,
+    14
+   ],
+   "lens": 24
+  }
+ ],
+ "id": "EN-10"
+}

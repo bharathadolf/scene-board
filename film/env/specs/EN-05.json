@@ -1,0 +1,208 @@
+{
+ "name": "Mount Mandara",
+ "tier": "hero",
+ "scenes": [
+  "E01-05",
+  "E01-06",
+  "E01-07",
+  "E01-09"
+ ],
+ "states": [
+  "standing",
+  "stripped"
+ ],
+ "requirements": [
+  "A whole mountain used as a churning rod: torn crags, pine forests, hanging boulders.",
+  "Reads at 10 km (silhouette in the sea) and at 2 m (crags as it sinks past camera).",
+  "Stands on Kūrma's shell; rotates on its axis; the forest is stripped of bark by the churn."
+ ],
+ "look": {
+  "mood": "A geological weapon: ancient, violent, too big to belong in a sea.",
+  "light": "Hard side light picks out the crags; spray and mist at the waterline.",
+  "palette": "Dark basalt and slate, deep pine green, white foam at the base; stripped: raw pale wood.",
+  "materials": [
+   "Fractured basalt crags",
+   "Pine forest",
+   "Snow on the summit",
+   "Raw stripped wood"
+  ],
+  "key_image": "From the water: a black, forested mountain rising out of white foam, a serpent ring biting into its waist.",
+  "references": [
+   "Huangshan granite peaks (silhouette)",
+   "Pahari churning paintings (the mountain as an axis)"
+  ],
+  "avoid": [
+   "Volcano shapes",
+   "Smooth rounded hills"
+  ]
+ },
+ "palette": {
+  "base": {
+   "mountain": "#3e3d3a",
+   "foliage": "#24321f",
+   "bark": "#4a3b2c",
+   "sea_water": "#f2efe7",
+   "sky": "#c9d1d8",
+   "sunlight": "#fff2de",
+   "fog": "#e8eaec",
+   "kurma": "#262421",
+   "serpent": "#3c5a4a",
+   "mist": "#ffffff"
+  },
+  "stripped": {
+   "foliage": "#b5a58a"
+  }
+ },
+ "ground": {
+  "type": "none"
+ },
+ "elements": [
+  {
+   "type": "water",
+   "label": "sea",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    20000,
+    20000
+   ]
+  },
+  {
+   "type": "shell",
+   "label": "Kurma's shell",
+   "at": [
+    0,
+    0,
+    -40
+   ],
+   "r": 900,
+   "flat": 0.12,
+   "c": "kurma",
+   "plates": 9
+  },
+  {
+   "type": "mountain",
+   "label": "Mandara",
+   "at": [
+    0,
+    0,
+    -30
+   ],
+   "r": 700,
+   "h": 1500,
+   "crag": 0.55,
+   "shape": 1.15,
+   "seed": 5,
+   "c": "mountain",
+   "as_ground": true
+  },
+  {
+   "type": "trees",
+   "label": "pine forest",
+   "center": [
+    0,
+    0
+   ],
+   "size": [
+    1100,
+    1100
+   ],
+   "count": 2600,
+   "h": [
+    18,
+    34
+   ],
+   "kind": "pine",
+   "zmin": 40,
+   "c": "foliage"
+  },
+  {
+   "type": "rocks",
+   "label": "hanging boulders",
+   "center": [
+    0,
+    0
+   ],
+   "size": [
+    700,
+    700
+   ],
+   "count": 120,
+   "r": [
+    4,
+    14
+   ],
+   "c": "mountain"
+  },
+  {
+   "type": "torus",
+   "label": "Vasuki coils",
+   "at": [
+    0,
+    0,
+    120
+   ],
+   "R": 520,
+   "r": 14,
+   "rise": 90,
+   "c": "serpent"
+  },
+  {
+   "type": "clouds",
+   "label": "spray at the base",
+   "center": [
+    0,
+    0,
+    10
+   ],
+   "size": [
+    1600,
+    1600
+   ],
+   "count": 30,
+   "r": 80,
+   "c": "mist"
+  }
+ ],
+ "light": {
+  "sun_elev": 30,
+  "sun_az": 110,
+  "sun_energy": 4.5,
+  "sky_strength": 1.0,
+  "fog": 0.00025
+ },
+ "cameras": [
+  {
+   "name": "from_the_sea",
+   "pos": [
+    0,
+    -6000,
+    120
+   ],
+   "aim": [
+    0,
+    0,
+    700
+   ],
+   "lens": 50
+  },
+  {
+   "name": "crags_close",
+   "pos": [
+    -260,
+    -900,
+    420
+   ],
+   "aim": [
+    0,
+    0,
+    700
+   ],
+   "lens": 24
+  }
+ ],
+ "id": "EN-05"
+}

@@ -1,0 +1,218 @@
+{
+ "name": "Dunes and bluffs above the shore",
+ "tier": "B",
+ "scenes": [
+  "E01-07",
+  "E01-15"
+ ],
+ "states": [
+  "panic",
+  "dawn"
+ ],
+ "requirements": [
+  "Dunes and bluffs that extend EN-04 inland: Brahmā calls to the sky from the bluffs (E01-07);",
+  "Indra stands on a dune crest with the awakened Vajra at dawn (E01-15)."
+ ],
+ "look": {
+  "mood": "Panic: a stampede over pale dunes. Dawn: a lone victor on a crest, colour returning.",
+  "light": "Panic: flat, bruised. Dawn: low sun from the sea, long dune shadows, gold rim light.",
+  "palette": "Bone and ivory dunes; dawn gold and sapphire.",
+  "materials": [
+   "Wind-rippled sand",
+   "Sandstone bluffs",
+   "Sparse dune grass"
+  ],
+  "key_image": "Low up a dune at dawn: Indra's silhouette on the crest against a gold sky.",
+  "references": [
+   "Thar desert dunes at sunrise",
+   "Lawrence of Arabia (crests and silhouettes)"
+  ],
+  "avoid": [
+   "Orange Sahara sand"
+  ]
+ },
+ "palette": {
+  "base": {
+   "ground": "#e3dac6",
+   "rock": "#cbb898",
+   "sky": "#a7a2ac",
+   "sunlight": "#e4e0ea",
+   "fog": "#cfcad2",
+   "figure": "#8f6a46",
+   "gold_metal": "#d4a33a",
+   "sea_water": "#f2efe8"
+  },
+  "dawn": {
+   "sky": "#f2b46e",
+   "sunlight": "#ffc27a",
+   "fog": "#f1c897",
+   "ground": "#ead7b5",
+   "sea_water": "#24507e"
+  }
+ },
+ "ground": {
+  "type": "terrain",
+  "size": [
+   900,
+   700
+  ],
+  "amp": 3,
+  "scale": 80,
+  "res": 3,
+  "seed": 9,
+  "dunes": {
+   "amp": 14,
+   "wave": 90,
+   "dir": 0.35
+  },
+  "flat": [
+   {
+    "at": [
+     0,
+     -40
+    ],
+    "r": 3,
+    "fall": 30,
+    "z": 16
+   }
+  ]
+ },
+ "elements": [
+  {
+   "type": "mountain",
+   "label": "bluffs",
+   "at": [
+    -200,
+    220,
+    -10
+   ],
+   "r": 180,
+   "h": 70,
+   "crag": 0.6,
+   "c": "rock"
+  },
+  {
+   "type": "mountain",
+   "label": "bluffs 2",
+   "at": [
+    220,
+    260,
+    -10
+   ],
+   "r": 160,
+   "h": 60,
+   "crag": 0.6,
+   "c": "rock"
+  },
+  {
+   "type": "water",
+   "label": "sea beyond",
+   "at": [
+    0,
+    2600,
+    -2
+   ],
+   "size": [
+    8000,
+    3000
+   ]
+  },
+  {
+   "type": "figures",
+   "label": "Indra on the crest",
+   "at": [
+    [
+     0,
+     -40
+    ]
+   ],
+   "z": 16,
+   "c": "gold_metal",
+   "states": [
+    "dawn"
+   ]
+  },
+  {
+   "type": "figures",
+   "label": "Brahma on the bluff",
+   "at": [
+    [
+     -200,
+     220
+    ]
+   ],
+   "z": 72,
+   "c": "figure",
+   "states": [
+    "panic"
+   ]
+  },
+  {
+   "type": "crowd",
+   "label": "fleeing armies",
+   "center": [
+    0,
+    -80
+   ],
+   "size": [
+    200,
+    40
+   ],
+   "spacing": 3,
+   "c": "figure",
+   "states": [
+    "panic"
+   ]
+  }
+ ],
+ "light": {
+  "sun_elev": 35,
+  "sun_az": 180,
+  "sun_energy": 1.6,
+  "sky_strength": 0.8,
+  "sun_softness": 15,
+  "fog": 0.0012
+ },
+ "light_states": {
+  "dawn": {
+   "sun_elev": 5,
+   "sun_az": 0,
+   "sun_energy": 5.0,
+   "sun_softness": 2,
+   "sky_strength": 0.7,
+   "fog": 0.0006
+  }
+ },
+ "cameras": [
+  {
+   "name": "crest_low",
+   "pos": [
+    3,
+    -50,
+    1.0
+   ],
+   "aim": [
+    0,
+    -40,
+    17.2
+   ],
+   "lens": 85,
+   "ground_rel": true
+  },
+  {
+   "name": "dunes_wide",
+   "pos": [
+    -60,
+    -220,
+    40
+   ],
+   "aim": [
+    0,
+    100,
+    0
+   ],
+   "lens": 28
+  }
+ ],
+ "id": "EN-09"
+}
