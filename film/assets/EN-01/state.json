@@ -7,7 +7,8 @@
       "status": "not_reached"
     },
     "G2_kit_review": {
-      "status": "not_reached"
+      "status": "not_reached",
+      "notes": "lk::pillar 1.0 waiting; 14 kit HDAs still to build"
     },
     "G3_set_assembly": {
       "status": "not_reached"
@@ -22,9 +23,11 @@
   "items": {
     "lk::pillar": {
       "kind": "kit_hda",
-      "status": "in_build",
+      "status": "in_review",
       "decision": "build_as_planned",
-      "pass": 0
+      "pass": 1,
+      "version": "1.0",
+      "notes": "Released to templates as 1.0 at the user's request, before gate G2. Needs concept callouts (G1) for the next pass."
     },
     "lk::yali_bracket": {
       "kind": "kit_hda",
@@ -124,14 +127,15 @@
       "kind": "spec",
       "target": "lk::pillar",
       "pass": 1,
-      "status": "ready",
+      "status": "done",
       "needs": [],
       "inputs": [
         "film/env/specs/EN-01.json"
       ],
       "outputs": [
         "film/assets/EN-01/hda_specs/lk_pillar.json"
-      ]
+      ],
+      "result": "spec rev 1 written"
     },
     {
       "id": "T0002",
@@ -139,7 +143,7 @@
       "kind": "build",
       "target": "lk::pillar",
       "pass": 1,
-      "status": "ready",
+      "status": "done",
       "needs": [
         "T0001"
       ],
@@ -148,7 +152,8 @@
       ],
       "outputs": [
         "film/assets/EN-01/reports/lk_pillar_build.json"
-      ]
+      ],
+      "result": "57-node network, HDA lk::pillar::1.0 saved to hda_src"
     },
     {
       "id": "T0003",
@@ -156,7 +161,7 @@
       "kind": "test",
       "target": "lk::pillar",
       "pass": 1,
-      "status": "ready",
+      "status": "done",
       "needs": [
         "T0002"
       ],
@@ -165,6 +170,22 @@
       ],
       "outputs": [
         "film/assets/EN-01/reports/lk_pillar_test.json"
+      ],
+      "result": "5 of 5 test sets pass"
+    },
+    {
+      "id": "T0004",
+      "agent": "asset-spec-writer",
+      "kind": "spec",
+      "target": "lk::beam_cornice",
+      "pass": 1,
+      "status": "ready",
+      "needs": [],
+      "inputs": [
+        "film/env/specs/EN-01.json"
+      ],
+      "outputs": [
+        "film/assets/EN-01/hda_specs/lk_beam_cornice.json"
       ]
     }
   ]

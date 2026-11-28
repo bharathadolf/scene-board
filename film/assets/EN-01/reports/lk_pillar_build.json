@@ -1,0 +1,15 @@
+{
+  "hda": "lk::pillar::1.0",
+  "spec_hash": "51b277a035df995037da169d2f9adb1d875105e7",
+  "node_count": 57,
+  "polys_default": 720,
+  "files": {
+    "working_hda": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_pillar_work_v001.hda",
+    "working_hip": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_pillar_work_v001.hip",
+    "released_hda": "$PROJ/templates/houdini/hda/architecture/lk_pillar_1.0.hda"
+  },
+  "not_built": [
+    "help card (set_hda_section_content is not available in this MCP setup)",
+    "radiant/drained presets (no preset tool; state is a parameter)"
+  ]
+}

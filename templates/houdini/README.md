@@ -1,0 +1,20 @@
+# LokaKalyanam HDA templates
+
+Released procedural kit HDAs for *The Unseen Sun*. Point Houdini at them by adding this folder to
+`HOUDINI_OTLSCAN_PATH`, for example in `houdini.env`:
+
+    HOUDINI_OTLSCAN_PATH = "C:/Users/Adolf/Documents/PROJECTS/Draft_LokaKalyanam/templates/houdini/hda/*;&"
+
+Rules (see the EN-01 asset plan and `pipeline/agents/README.md` in the repo):
+
+- Operator type `lk::<name>::<major>.<minor>`; file `hda/<category>/lk_<name>_<major>.<minor>.hda`.
+- Released files are never overwritten. Minor = new options, same results. Major = results change.
+- Working versions live with the set in `FILM/E01/env/<SET>/houdini/hda_src/`, never here.
+- Every HDA: metres, Y up, pivot at base centre; outputs 0 render, 1 proxy, 2 collision;
+  prim `name`, `material`, `variation`; detail `lod`, `state`.
+
+## Index
+
+| HDA | Version | Category | Builds | Used in | Thumbnail | Released |
+|-----|---------|----------|--------|---------|-----------|----------|
+| `lk::pillar` | 1.0 | architecture | Composite temple pillar: moulded plinth, square base, octagonal and 16-sided shaft, bands, kumbha capital, abacus, flower bracket or yali mount arm | EN-01 (planned: EN-12, EN-13, EN-06) | `thumbnails/lk_pillar_1.0.png` | 28 Nov 2026, pre-G2 |
