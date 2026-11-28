@@ -1,0 +1,264 @@
+{
+  "operator": "lk::beam_cornice::1.0",
+  "category": "architecture",
+  "label": "LK Beam Cornice",
+  "revision": 1,
+  "description": "Lintel beam with a stepped kapota drip cornice on top and a row of kudu horseshoe-arch ornaments along the front (+Z), for the arcades. Pivot: centre of the length, beam bottom at y=0, z centred on the beam.",
+  "parms": [
+    {
+      "name": "length",
+      "label": "Length",
+      "type": "float",
+      "default": 6.0,
+      "folder": "Shape",
+      "tooltip": "Beam length along X, metres",
+      "min": 1,
+      "max": 30
+    },
+    {
+      "name": "beam_h",
+      "label": "Beam Height",
+      "type": "float",
+      "default": 0.7,
+      "folder": "Shape",
+      "tooltip": "Height of the lintel beam",
+      "min": 0.2,
+      "max": 2
+    },
+    {
+      "name": "beam_d",
+      "label": "Beam Depth",
+      "type": "float",
+      "default": 0.6,
+      "folder": "Shape",
+      "tooltip": "Depth (Z) of the lintel beam",
+      "min": 0.2,
+      "max": 2
+    },
+    {
+      "name": "cornice_h",
+      "label": "Cornice Height",
+      "type": "float",
+      "default": 0.4,
+      "folder": "Shape",
+      "tooltip": "Total height of the stepped kapota drip moulding above the beam",
+      "min": 0.1,
+      "max": 1.5
+    },
+    {
+      "name": "cornice_proj",
+      "label": "Cornice Projection",
+      "type": "float",
+      "default": 0.35,
+      "folder": "Shape",
+      "tooltip": "How far the top cornice step projects past the beam front (+Z)",
+      "min": 0,
+      "max": 1.5
+    },
+    {
+      "name": "kudu_count",
+      "label": "Kudu Count",
+      "type": "int",
+      "default": 8,
+      "folder": "Shape",
+      "tooltip": "Number of kudu horseshoe arches along the front",
+      "min": 2,
+      "max": 24
+    },
+    {
+      "name": "kudu_size",
+      "label": "Kudu Size",
+      "type": "float",
+      "default": 0.35,
+      "folder": "Shape",
+      "tooltip": "Kudu block size, limited to 90 percent of the beam height",
+      "min": 0.1,
+      "max": 1
+    },
+    {
+      "name": "ends_capped",
+      "label": "Ends Capped",
+      "type": "toggle",
+      "default": 1,
+      "folder": "Detail",
+      "tooltip": "Add slightly proud end-cap blocks at both beam ends"
+    },
+    {
+      "name": "kudu_on",
+      "label": "Kudu Row",
+      "type": "toggle",
+      "default": 1,
+      "folder": "Detail",
+      "tooltip": "Show the row of kudu ornaments"
+    },
+    {
+      "name": "bevel",
+      "label": "Bevel Edges",
+      "type": "toggle",
+      "default": 1,
+      "folder": "Detail",
+      "tooltip": "Bevel the block parts"
+    },
+    {
+      "name": "bevel_size",
+      "label": "Bevel Size",
+      "type": "float",
+      "default": 0.02,
+      "folder": "Detail",
+      "tooltip": "Bevel distance, metres",
+      "min": 0.001,
+      "max": 0.1
+    },
+    {
+      "name": "beam_mat",
+      "label": "Beam Material",
+      "type": "menu",
+      "default": 0,
+      "folder": "Material",
+      "tooltip": "Material tag on beam, cornice and end caps",
+      "menu": [
+        "sandstone",
+        "teak"
+      ]
+    },
+    {
+      "name": "trim_mat",
+      "label": "Kudu Material",
+      "type": "menu",
+      "default": 0,
+      "folder": "Material",
+      "tooltip": "Material tag on the kudu ornaments",
+      "menu": [
+        "gold",
+        "sandstone"
+      ]
+    },
+    {
+      "name": "story_state",
+      "label": "Story State",
+      "type": "menu",
+      "default": 0,
+      "folder": "State",
+      "tooltip": "Written to the detail attribute state for surfacing",
+      "menu": [
+        "radiant",
+        "drained"
+      ]
+    },
+    {
+      "name": "detail",
+      "label": "Detail Level",
+      "type": "int",
+      "default": 1,
+      "folder": "Output",
+      "tooltip": "Written to the detail attribute lod",
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "seed",
+      "label": "Variation Seed",
+      "type": "int",
+      "default": 0,
+      "folder": "Output",
+      "tooltip": "Seed for the per-primitive variation attribute",
+      "min": 0,
+      "max": 999
+    }
+  ],
+  "build": [
+    "Beam: box length x beam_h x beam_d, bottom at y=0",
+    "Cornice: three stacked boxes above the beam (30/30/40 percent of cornice_h), each stepping further out toward +Z by cornice_proj/3, 2/3, 1",
+    "End caps: two blocks 10 percent taller and deeper than the beam, 0.08 thick, flush with the beam ends, switched by ends_capped",
+    "Kudu: block (size x size x 0.25 size) with a half-torus arch on its front, copied to kudu_count points along 90 percent of the length at beam mid-height, switched by kudu_on",
+    "Bevel the block parts when bevel is on; normals with a 40 degree cusp; UV unwrap at world scale",
+    "Attributes: prim name (beam, cornice, endcap, kudu) and material, prim variation from seed, detail lod and state",
+    "Outputs: 0 render, 1 proxy (box of beam plus cornice), 2 collision (bounding box of render)"
+  ],
+  "outputs": [
+    {
+      "index": 0,
+      "name": "render"
+    },
+    {
+      "index": 1,
+      "name": "proxy"
+    },
+    {
+      "index": 2,
+      "name": "collision"
+    }
+  ],
+  "attributes": [
+    "name",
+    "material",
+    "variation",
+    "lod",
+    "state",
+    "uv",
+    "N"
+  ],
+  "budget": {
+    "render": 4000,
+    "proxy": 12,
+    "collision": 6
+  },
+  "tests": [
+    {
+      "id": "default",
+      "parms": {}
+    },
+    {
+      "id": "outer_bay",
+      "parms": {
+        "length": 8.25,
+        "beam_h": 0.9,
+        "beam_d": 0.8,
+        "cornice_h": 0.55,
+        "cornice_proj": 0.5,
+        "kudu_count": 10,
+        "kudu_size": 0.5,
+        "beam_mat": 0,
+        "trim_mat": 1
+      }
+    },
+    {
+      "id": "min",
+      "parms": {
+        "length": 1,
+        "beam_h": 0.2,
+        "beam_d": 0.2,
+        "cornice_h": 0.1,
+        "cornice_proj": 0,
+        "kudu_count": 2,
+        "kudu_size": 0.1,
+        "ends_capped": 0,
+        "kudu_on": 0,
+        "bevel": 0
+      }
+    },
+    {
+      "id": "max",
+      "parms": {
+        "length": 30,
+        "beam_h": 2,
+        "beam_d": 2,
+        "cornice_h": 1.5,
+        "cornice_proj": 1.5,
+        "kudu_count": 24,
+        "kudu_size": 1,
+        "bevel_size": 0.1
+      }
+    },
+    {
+      "id": "drained_seed7",
+      "parms": {
+        "story_state": 1,
+        "seed": 7,
+        "detail": 2,
+        "beam_mat": 1
+      }
+    }
+  ],
+  "hash": "49959c7c19c423f2c0ab99e4cd5b59328454e791"
+}

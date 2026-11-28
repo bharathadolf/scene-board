@@ -1,0 +1,246 @@
+{
+  "hda": "lk::beam_cornice::1.0",
+  "spec_hash": "49959c7c19c423f2c0ab99e4cd5b59328454e791",
+  "pass": true,
+  "sets": [
+    {
+      "id": "default",
+      "pass": true,
+      "polys": {
+        "render": 700,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -3,
+        0,
+        -0.33,
+        3,
+        1.1,
+        0.65
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 700
+        },
+        {
+          "check": "pivot_length_centre",
+          "pass": true,
+          "measured": "min y 0, x symmetric, z beam-centred (cornice projects to +Z)"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "kudu",
+            "cornice",
+            "endcap",
+            "beam"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outer_bay",
+      "pass": true,
+      "polys": {
+        "render": 836,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -4.125,
+        0,
+        -0.44,
+        4.125,
+        1.45,
+        0.9
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 836
+        },
+        {
+          "check": "pivot_length_centre",
+          "pass": true,
+          "measured": "min y 0, x symmetric, z beam-centred (cornice projects to +Z)"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "sandstone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "min",
+      "pass": true,
+      "polys": {
+        "render": 24,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -0.5,
+        0,
+        -0.1,
+        0.5,
+        0.3,
+        0.1
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 24
+        },
+        {
+          "check": "pivot_length_centre",
+          "pass": true,
+          "measured": "min y 0, x symmetric, z beam-centred (cornice projects to +Z)"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "parts_off",
+          "pass": true,
+          "measured": [
+            "cornice",
+            "beam"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "max",
+      "pass": true,
+      "polys": {
+        "render": 1788,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -15,
+        0,
+        -1.1,
+        15,
+        3.5,
+        2.5
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 1788
+        },
+        {
+          "check": "pivot_length_centre",
+          "pass": true,
+          "measured": "min y 0, x symmetric, z beam-centred (cornice projects to +Z)"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        }
+      ]
+    },
+    {
+      "id": "drained_seed7",
+      "pass": true,
+      "polys": {
+        "render": 700,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -3,
+        0,
+        -0.33,
+        3,
+        1.1,
+        0.65
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 700
+        },
+        {
+          "check": "pivot_length_centre",
+          "pass": true,
+          "measured": "min y 0, x symmetric, z beam-centred (cornice projects to +Z)"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "detail_state",
+          "pass": true,
+          "measured": 1
+        },
+        {
+          "check": "detail_lod",
+          "pass": true,
+          "measured": 2
+        },
+        {
+          "check": "variation_changes_with_seed",
+          "pass": true,
+          "measured": "sum 357.93 -> 342.72"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Cornice projects toward +Z so the bbox z is not symmetric; pivot is the beam centre.",
+    "Kudu arch is a clipped torus tube (open ends); kudu_size is clamped to 90 percent of beam height."
+  ]
+}

@@ -37,9 +37,11 @@
     },
     "lk::beam_cornice": {
       "kind": "kit_hda",
-      "status": "not_started",
+      "status": "in_review",
       "decision": "build_as_planned",
-      "pass": 0
+      "pass": 1,
+      "version": "1.0",
+      "notes": "Built and released as 1.0, 5/5 test sets pass, 700 render polys at defaults. Cornice is stepped boxes, not a curved profile."
     },
     "lk::ceiling_bay": {
       "kind": "kit_hda",

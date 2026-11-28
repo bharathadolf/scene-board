@@ -18,3 +18,4 @@ Rules (see the EN-01 asset plan and `pipeline/agents/README.md` in the repo):
 | HDA | Version | Category | Builds | Used in | Thumbnail | Released |
 |-----|---------|----------|--------|---------|-----------|----------|
 | `lk::pillar` | 1.0 | architecture | Composite temple pillar: moulded plinth, square base, octagonal and 16-sided shaft, bands, kumbha capital, abacus, flower bracket or yali mount arm | EN-01 (planned: EN-12, EN-13, EN-06) | `thumbnails/lk_pillar_1.0.png` | 28 Nov 2026, pre-G2 |
+| `lk::beam_cornice` | 1.0 | architecture | Lintel beam with stepped kapota cornice and a row of kudu horseshoe-arch ornaments along the front (+Z) | EN-01 (arcade) | `thumbnails/lk_beam_cornice_1.0.png` | 28 Nov 2026, pre-G2 |

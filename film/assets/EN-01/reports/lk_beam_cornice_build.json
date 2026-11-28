@@ -1,0 +1,15 @@
+{
+  "hda": "lk::beam_cornice::1.0",
+  "spec_hash": "49959c7c19c423f2c0ab99e4cd5b59328454e791",
+  "node_count": 45,
+  "polys_default": 700,
+  "files": {
+    "working_hda": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_beam_cornice_work_v001.hda",
+    "working_hip": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_beam_cornice_work_v001.hip",
+    "released_hda": "$PROJ/templates/houdini/hda/architecture/lk_beam_cornice_1.0.hda"
+  },
+  "not_built": [
+    "help card (set_hda_section_content is not available in this MCP setup)",
+    "curved kapota profile (cornice is three stepped boxes)"
+  ]
+}
