@@ -26,3 +26,7 @@
 | 2026-11-28 | T0017 | asset-hda-builder | lk::floor_inlay::1.0, 43 nodes |
 | 2026-11-28 | T0018 | asset-hda-tester | 5/5 sets pass |
 | 2026-11-28 | - | asset-publisher | lk_floor_inlay_1.0.hda released to templates |
+| 2026-11-28 | T0019 | asset-spec-writer | lk_jali spec rev 1 |
+| 2026-11-28 | T0020 | asset-hda-builder | lk::jali::1.0, 43 nodes |
+| 2026-11-28 | T0021 | asset-hda-tester | 5/5 sets pass |
+| 2026-11-28 | - | asset-publisher | lk_jali_1.0.hda released to templates |

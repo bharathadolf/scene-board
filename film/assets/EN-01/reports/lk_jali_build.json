@@ -1,0 +1,17 @@
+{
+  "hda": "lk::jali::1.0",
+  "spec_hash": "1646fbeca56f748c2847280cac6a9c3318fd5e5e",
+  "node_count": 43,
+  "polys_default": 370,
+  "files": {
+    "working_hda": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_jali_work_v001.hda",
+    "working_hip": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_jali_work_v001.hip",
+    "released_hda": "$PROJ/templates/houdini/hda/architecture/lk_jali_1.0.hda"
+  },
+  "not_built": [
+    "help card (set_hda_section_content is not available in this MCP setup)",
+    "openings are cut with a boolean subtract of prism cutters (not the grid/inset/extrude route) so diamond and hex clip cleanly; openings that do not fit wholly inside the frame are skipped, leaving a solid margin up to one cell wide",
+    "no carved relief, cusped arches or floral motifs; hex and diamond bars are not exactly uniform in width at the lattice edges",
+    "front and back faces are big polygons with holes (up to ~400 vertices), not quads; bevel only on outer edges"
+  ]
+}

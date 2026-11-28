@@ -107,9 +107,11 @@
     },
     "lk::jali": {
       "kind": "kit_hda",
-      "status": "not_started",
+      "status": "in_review",
       "decision": "build_as_planned",
-      "pass": 0
+      "pass": 1,
+      "version": "1.0",
+      "notes": "Built and released as 1.0, 5/5 test sets pass, 370 render polys at defaults (2 x 3 m, square). Openings are boolean-cut prisms (square, diamond, hex); openings that do not fit wholly inside the frame are skipped. No carved relief."
     },
     "lk::planter_tree": {
       "kind": "kit_hda",
