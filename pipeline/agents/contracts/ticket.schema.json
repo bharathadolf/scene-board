@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "agent",
+    "kind",
+    "status",
+    "inputs",
+    "outputs"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^T[0-9]{4}$"
+    },
+    "agent": {
+      "enum": [
+        "asset-brief-writer",
+        "asset-concept-prompter",
+        "asset-spec-writer",
+        "asset-hda-builder",
+        "asset-hda-tester",
+        "asset-set-assembler",
+        "asset-surfacing",
+        "asset-render",
+        "asset-visual-critic",
+        "asset-dressing",
+        "asset-lighting",
+        "asset-fx-setup",
+        "asset-publisher",
+        "asset-change-request"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "brief",
+        "concept",
+        "spec",
+        "spec_update",
+        "build",
+        "test",
+        "render",
+        "critique",
+        "assemble",
+        "surface",
+        "dress",
+        "light",
+        "fx",
+        "publish",
+        "change"
+      ]
+    },
+    "target": {
+      "type": "string"
+    },
+    "pass": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        "ready",
+        "running",
+        "done",
+        "failed",
+        "blocked"
+      ]
+    },
+    "needs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "result": {
+      "type": "string"
+    },
+    "retries": {
+      "type": "integer"
+    }
+  },
+  "title": "Ticket"
+}

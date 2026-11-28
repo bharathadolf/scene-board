@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "operator",
+    "category",
+    "label",
+    "parms",
+    "build",
+    "outputs",
+    "budget",
+    "tests",
+    "hash",
+    "revision"
+  ],
+  "properties": {
+    "operator": {
+      "type": "string",
+      "pattern": "^lk::[a-z_]+::[0-9]+\\.[0-9]+$"
+    },
+    "category": {
+      "enum": [
+        "architecture",
+        "props",
+        "nature",
+        "sets"
+      ]
+    },
+    "label": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "integer"
+    },
+    "parms": {
+      "type": "array",
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "required": [
+          "name",
+          "label",
+          "type",
+          "default",
+          "folder"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "label": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "float",
+              "int",
+              "toggle",
+              "menu",
+              "vector3",
+              "ramp",
+              "string"
+            ]
+          },
+          "default": {},
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "menu": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "folder": {
+            "enum": [
+              "Shape",
+              "Detail",
+              "Material",
+              "State",
+              "Output"
+            ]
+          },
+          "tooltip": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "build": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "required": [
+          "index",
+          "name"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer"
+          },
+          "name": {
+            "enum": [
+              "render",
+              "proxy",
+              "collision"
+            ]
+          }
+        }
+      }
+    },
+    "attributes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "required": [
+          "id",
+          "parms"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "parms": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "needs_rebuild": {
+      "type": "boolean"
+    },
+    "hash": {
+      "type": "string"
+    }
+  },
+  "title": "HDA spec"
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "set",
+    "department",
+    "receives",
+    "delivers",
+    "rules",
+    "review"
+  ],
+  "properties": {
+    "set": {
+      "type": "string"
+    },
+    "department": {
+      "type": "string"
+    },
+    "receives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "delivers": {
+      "type": "array",
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "required": [
+          "what",
+          "path"
+        ],
+        "properties": {
+          "what": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "review": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "required": [
+        "gate",
+        "signs_off"
+      ],
+      "properties": {
+        "gate": {
+          "type": "string"
+        },
+        "signs_off": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "title": "Department brief"
+}

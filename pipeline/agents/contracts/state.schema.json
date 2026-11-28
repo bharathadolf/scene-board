@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "set",
+    "max_auto_passes",
+    "gates",
+    "items",
+    "tickets"
+  ],
+  "properties": {
+    "set": {
+      "type": "string",
+      "pattern": "^EN-[0-9]{2}$"
+    },
+    "plan_doc": {
+      "type": "string"
+    },
+    "max_auto_passes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "not_reached",
+              "waiting_review",
+              "passed",
+              "failed"
+            ]
+          },
+          "contact_sheet": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "items": {
+      "type": "object",
+      "additionalProperties": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "required": [
+          "kind",
+          "status"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "kit_hda",
+              "set_hda",
+              "layer"
+            ]
+          },
+          "status": {
+            "enum": [
+              "not_started",
+              "concept",
+              "in_build",
+              "in_review",
+              "released",
+              "on_hold",
+              "cut"
+            ]
+          },
+          "decision": {
+            "enum": [
+              "build_as_planned",
+              "change",
+              "merge",
+              "cut",
+              "undecided"
+            ]
+          },
+          "pass": {
+            "type": "integer"
+          },
+          "version": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "tickets": {
+      "type": "array",
+      "items": {
+        "$ref": "ticket.schema.json"
+      }
+    }
+  },
+  "title": "Asset state"
+}

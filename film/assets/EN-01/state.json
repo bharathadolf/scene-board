@@ -1,0 +1,171 @@
+{
+  "set": "EN-01",
+  "plan_doc": "https://claude.ai/artifact/WUqGrgT1diQXx7M68BF4bE",
+  "max_auto_passes": 6,
+  "gates": {
+    "G1_design_lock": {
+      "status": "not_reached"
+    },
+    "G2_kit_review": {
+      "status": "not_reached"
+    },
+    "G3_set_assembly": {
+      "status": "not_reached"
+    },
+    "G4_lookdev": {
+      "status": "not_reached"
+    },
+    "G5_publish": {
+      "status": "not_reached"
+    }
+  },
+  "items": {
+    "lk::pillar": {
+      "kind": "kit_hda",
+      "status": "in_build",
+      "decision": "build_as_planned",
+      "pass": 0
+    },
+    "lk::yali_bracket": {
+      "kind": "kit_hda",
+      "status": "not_started",
+      "decision": "build_as_planned",
+      "pass": 0
+    },
+    "lk::beam_cornice": {
+      "kind": "kit_hda",
+      "status": "not_started",
+      "decision": "build_as_planned",
+      "pass": 0
+    },
+    "lk::ceiling_bay": {
+      "kind": "kit_hda",
+      "status": "not_started",
+      "decision": "build_as_planned",
+      "pass": 0
+    },
+    "lk::arcade": {
+      "kind": "kit_hda",
+      "status": "not_started",
+      "decision": "build_as_planned",
+      "pass": 0
+    },
+    "lk::plinth": {
+      "kind": "kit_hda",
+      "status": "not_started",
+      "decision": "build_as_planned",
+      "pass": 0
+    },
+    "lk::stairs": {
+      "kind": "kit_hda",
+      "status": "not_started",
+      "decision": "build_as_planned",
+      "pass": 0
+    },
+    "lk::throne_canopy": {
+      "kind": "kit_hda",
+      "status": "not_started",
+      "decision": "build_as_planned",
+      "pass": 0
+    },
+    "lk::relief_screen": {
+      "kind": "kit_hda",
+      "status": "not_started",
+      "decision": "build_as_planned",
+      "pass": 0
+    },
+    "lk::torana": {
+      "kind": "kit_hda",
+      "status": "not_started",
+      "decision": "build_as_planned",
+      "pass": 0
+    },
+    "lk::pool_channel": {
+      "kind": "kit_hda",
+      "status": "not_started",
+      "decision": "build_as_planned",
+      "pass": 0
+    },
+    "lk::floor_inlay": {
+      "kind": "kit_hda",
+      "status": "not_started",
+      "decision": "build_as_planned",
+      "pass": 0
+    },
+    "lk::jali": {
+      "kind": "kit_hda",
+      "status": "not_started",
+      "decision": "build_as_planned",
+      "pass": 0
+    },
+    "lk::planter_tree": {
+      "kind": "kit_hda",
+      "status": "not_started",
+      "decision": "build_as_planned",
+      "pass": 0
+    },
+    "lk::dressing": {
+      "kind": "kit_hda",
+      "status": "not_started",
+      "decision": "build_as_planned",
+      "pass": 0
+    },
+    "lk::set_sudharma": {
+      "kind": "set_hda",
+      "status": "not_started",
+      "decision": "build_as_planned",
+      "pass": 0
+    }
+  },
+  "tickets": [
+    {
+      "id": "T0001",
+      "agent": "asset-spec-writer",
+      "kind": "spec",
+      "target": "lk::pillar",
+      "pass": 1,
+      "status": "ready",
+      "needs": [],
+      "inputs": [
+        "film/env/specs/EN-01.json"
+      ],
+      "outputs": [
+        "film/assets/EN-01/hda_specs/lk_pillar.json"
+      ]
+    },
+    {
+      "id": "T0002",
+      "agent": "asset-hda-builder",
+      "kind": "build",
+      "target": "lk::pillar",
+      "pass": 1,
+      "status": "ready",
+      "needs": [
+        "T0001"
+      ],
+      "inputs": [
+        "film/assets/EN-01/hda_specs/lk_pillar.json"
+      ],
+      "outputs": [
+        "film/assets/EN-01/reports/lk_pillar_build.json"
+      ]
+    },
+    {
+      "id": "T0003",
+      "agent": "asset-hda-tester",
+      "kind": "test",
+      "target": "lk::pillar",
+      "pass": 1,
+      "status": "ready",
+      "needs": [
+        "T0002"
+      ],
+      "inputs": [
+        "film/assets/EN-01/reports/lk_pillar_build.json"
+      ],
+      "outputs": [
+        "film/assets/EN-01/reports/lk_pillar_test.json"
+      ]
+    }
+  ]
+}

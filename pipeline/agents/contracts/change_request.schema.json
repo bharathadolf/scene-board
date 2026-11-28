@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "note",
+    "diffs",
+    "structural",
+    "rerun"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^CR-[0-9]{3}$"
+    },
+    "from": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "diffs": {
+      "type": "array",
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "required": [
+          "spec",
+          "parm",
+          "from",
+          "to"
+        ],
+        "properties": {
+          "spec": {
+            "type": "string"
+          },
+          "parm": {
+            "type": "string"
+          },
+          "from": {},
+          "to": {}
+        }
+      }
+    },
+    "structural": {
+      "type": "boolean"
+    },
+    "version_bump": {
+      "enum": [
+        "none",
+        "minor",
+        "major"
+      ]
+    },
+    "rerun": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "title": "Change request"
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "target",
+    "pass",
+    "meets_brief",
+    "items"
+  ],
+  "properties": {
+    "target": {
+      "type": "string"
+    },
+    "pass": {
+      "type": "integer"
+    },
+    "meets_brief": {
+      "type": "boolean"
+    },
+    "stills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "required": [
+          "id",
+          "score",
+          "threshold"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "threshold": {
+            "type": "integer"
+          },
+          "note": {
+            "type": "string"
+          },
+          "diffs": {
+            "type": "array",
+            "items": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "required": [
+                "parm",
+                "from",
+                "to",
+                "why"
+              ],
+              "properties": {
+                "parm": {
+                  "type": "string"
+                },
+                "from": {},
+                "to": {},
+                "why": {
+                  "type": "string"
+                },
+                "spec": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "structure": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "title": "Critique"
+}
