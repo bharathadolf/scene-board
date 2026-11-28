@@ -1,0 +1,432 @@
+{
+  "operator": "lk::dressing::1.0",
+  "category": "props",
+  "label": "LK Dressing",
+  "revision": 1,
+  "description": "One piece of hall dressing per instance, chosen by the prop menu: deepa stambha lamp pillar (shaft, 1-5 lamp rings, top cup), marigold garland (hanging swag fresh or wilted, or the fallen loose loop on the floor), pole banner with a waved cloth, or a rounded cushion with corner tassels. Pivot: centre at y=0 (garland hanging swag: lowest flower touches y=0, hanging points above).",
+  "parms": [
+    {
+      "name": "prop",
+      "label": "Prop",
+      "type": "menu",
+      "default": 0,
+      "folder": "Shape",
+      "tooltip": "Which prop this instance builds",
+      "menu": [
+        "deepa_stambha",
+        "garland",
+        "banner",
+        "cushion"
+      ]
+    },
+    {
+      "name": "lamp_h",
+      "label": "Lamp Pillar Height",
+      "type": "float",
+      "default": 3.0,
+      "folder": "Shape",
+      "tooltip": "Overall height of the lamp pillar, metres",
+      "min": 1,
+      "max": 8,
+      "disable_when": "prop != 0"
+    },
+    {
+      "name": "lamp_tiers",
+      "label": "Lamp Tiers",
+      "type": "int",
+      "default": 3,
+      "folder": "Shape",
+      "tooltip": "Rings of oil lamps up the shaft",
+      "min": 1,
+      "max": 5,
+      "disable_when": "prop != 0"
+    },
+    {
+      "name": "lamp_r",
+      "label": "Lamp Ring Radius",
+      "type": "float",
+      "default": 0.45,
+      "folder": "Shape",
+      "tooltip": "Radius of the lowest lamp ring plate",
+      "min": 0.2,
+      "max": 1.5,
+      "disable_when": "prop != 0"
+    },
+    {
+      "name": "lamps_per_tier",
+      "label": "Lamps per Ring",
+      "type": "int",
+      "default": 10,
+      "folder": "Shape",
+      "tooltip": "Oil lamps around each ring",
+      "min": 4,
+      "max": 16,
+      "disable_when": "prop != 0"
+    },
+    {
+      "name": "shaft_r",
+      "label": "Shaft Radius",
+      "type": "float",
+      "default": 0.12,
+      "folder": "Shape",
+      "tooltip": "Base radius of the lamp pillar shaft",
+      "min": 0.05,
+      "max": 0.4,
+      "disable_when": "prop != 0"
+    },
+    {
+      "name": "g_len",
+      "label": "Garland Length",
+      "type": "float",
+      "default": 3.0,
+      "folder": "Shape",
+      "tooltip": "Span between the two hanging points; for the fallen state, the strung length is 10 percent longer",
+      "min": 0.5,
+      "max": 12,
+      "disable_when": "prop != 1"
+    },
+    {
+      "name": "g_sag",
+      "label": "Garland Sag",
+      "type": "float",
+      "default": 0.6,
+      "folder": "Shape",
+      "tooltip": "Drop of the lowest point below the hanging points (fresh state)",
+      "min": 0.05,
+      "max": 3,
+      "disable_when": "prop != 1 || garland_state == 2"
+    },
+    {
+      "name": "g_thick",
+      "label": "Cord Radius",
+      "type": "float",
+      "default": 0.02,
+      "folder": "Shape",
+      "tooltip": "Radius of the cord the flowers are strung on",
+      "min": 0.005,
+      "max": 0.08,
+      "disable_when": "prop != 1"
+    },
+    {
+      "name": "bead_count",
+      "label": "Flower Count",
+      "type": "int",
+      "default": 31,
+      "folder": "Shape",
+      "tooltip": "Marigold flowers strung along the cord (forced odd so one hangs at the lowest point)",
+      "min": 5,
+      "max": 61,
+      "disable_when": "prop != 1"
+    },
+    {
+      "name": "bead_size",
+      "label": "Flower Size",
+      "type": "float",
+      "default": 0.06,
+      "folder": "Shape",
+      "tooltip": "Radius of each flower bead; the leaf collar is 1.5 times larger",
+      "min": 0.02,
+      "max": 0.15,
+      "disable_when": "prop != 1"
+    },
+    {
+      "name": "ban_h",
+      "label": "Pole Height",
+      "type": "float",
+      "default": 4.5,
+      "folder": "Shape",
+      "tooltip": "Height of the banner pole, metres",
+      "min": 1.5,
+      "max": 10,
+      "disable_when": "prop != 2"
+    },
+    {
+      "name": "ban_w",
+      "label": "Cloth Width",
+      "type": "float",
+      "default": 1.0,
+      "folder": "Shape",
+      "tooltip": "Width of the hanging banner cloth",
+      "min": 0.3,
+      "max": 3,
+      "disable_when": "prop != 2"
+    },
+    {
+      "name": "ban_len",
+      "label": "Cloth Drop",
+      "type": "float",
+      "default": 2.2,
+      "folder": "Shape",
+      "tooltip": "Length of cloth hanging from the cross bar; keep below pole height minus 0.3",
+      "min": 0.5,
+      "max": 6,
+      "disable_when": "prop != 2"
+    },
+    {
+      "name": "ban_wave",
+      "label": "Cloth Wave",
+      "type": "float",
+      "default": 0.1,
+      "folder": "Shape",
+      "tooltip": "Height of the noise wave in the cloth",
+      "min": 0,
+      "max": 0.4,
+      "disable_when": "prop != 2"
+    },
+    {
+      "name": "cu_w",
+      "label": "Cushion Width",
+      "type": "float",
+      "default": 0.6,
+      "folder": "Shape",
+      "tooltip": "Cushion width (X)",
+      "min": 0.2,
+      "max": 1.5,
+      "disable_when": "prop != 3"
+    },
+    {
+      "name": "cu_d",
+      "label": "Cushion Depth",
+      "type": "float",
+      "default": 0.6,
+      "folder": "Shape",
+      "tooltip": "Cushion depth (Z)",
+      "min": 0.2,
+      "max": 1.5,
+      "disable_when": "prop != 3"
+    },
+    {
+      "name": "cu_h",
+      "label": "Cushion Height",
+      "type": "float",
+      "default": 0.16,
+      "folder": "Shape",
+      "tooltip": "Cushion thickness",
+      "min": 0.05,
+      "max": 0.5,
+      "disable_when": "prop != 3"
+    },
+    {
+      "name": "tassels",
+      "label": "Corner Tassels",
+      "type": "toggle",
+      "default": 1,
+      "folder": "Detail",
+      "tooltip": "Gold tassels on the four cushion corners",
+      "disable_when": "prop != 3"
+    },
+    {
+      "name": "bevel",
+      "label": "Bevel Edges",
+      "type": "toggle",
+      "default": 1,
+      "folder": "Detail",
+      "tooltip": "Bevel the pillar base block and round the cushion"
+    },
+    {
+      "name": "bevel_size",
+      "label": "Bevel Size",
+      "type": "float",
+      "default": 0.02,
+      "folder": "Detail",
+      "tooltip": "Bevel distance on the lamp pillar base block, metres",
+      "min": 0.001,
+      "max": 0.1,
+      "disable_when": "bevel == 0 || prop != 0"
+    },
+    {
+      "name": "stand_mat",
+      "label": "Stand Material",
+      "type": "menu",
+      "default": 0,
+      "folder": "Material",
+      "tooltip": "Material tag on the lamp pillar and banner pole",
+      "menu": [
+        "bronze",
+        "gold",
+        "teak"
+      ],
+      "disable_when": "prop == 1 || prop == 3"
+    },
+    {
+      "name": "fabric_mat",
+      "label": "Fabric Material",
+      "type": "menu",
+      "default": 0,
+      "folder": "Material",
+      "tooltip": "Material tag on the banner cloth and cushion",
+      "menu": [
+        "silk",
+        "gold"
+      ],
+      "disable_when": "prop == 0 || prop == 1"
+    },
+    {
+      "name": "garland_state",
+      "label": "Garland State",
+      "type": "menu",
+      "default": 0,
+      "folder": "State",
+      "tooltip": "Fresh, wilted (more sag, smaller flowers) or fallen (loose loop on the floor, the EN-01 hero state)",
+      "menu": [
+        "fresh",
+        "wilted",
+        "fallen"
+      ],
+      "disable_when": "prop != 1"
+    },
+    {
+      "name": "story_state",
+      "label": "Story State",
+      "type": "menu",
+      "default": 0,
+      "folder": "State",
+      "tooltip": "Written to the detail attribute state for surfacing",
+      "menu": [
+        "radiant",
+        "drained"
+      ]
+    },
+    {
+      "name": "detail",
+      "label": "Detail Level",
+      "type": "int",
+      "default": 1,
+      "folder": "Output",
+      "tooltip": "Written to the detail attribute lod",
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "seed",
+      "label": "Variation Seed",
+      "type": "int",
+      "default": 0,
+      "folder": "Output",
+      "tooltip": "Seed for the per-primitive variation; also turns and roughens the fallen garland",
+      "min": 0,
+      "max": 999
+    }
+  ],
+  "build": [
+    "Lamp pillar: base block (bevelled), round pedestal, tapering shaft, per tier a plate with oil lamp bowls and gold flames copied around a circle, top cup and flame",
+    "Garland: circle arc of chord g_len and sag g_sag (wilted 1.7 times sag) or a roughened open ring on the floor (fallen), lifted by the flower collar radius, resampled to an odd point count with N = tangent, polywire cord, flower sphere and leaf collar copied to the points",
+    "Banner: tapered pole with finial and cross bar, subdivided grid cloth displaced by mountain noise and extruded for thickness, gold fringe",
+    "Cushion: box rounded by a large bevel, four gold tassels on corners",
+    "Normals with 40 degree cusp, UV unwrap at world scale, prim name/material/variation, detail lod/state",
+    "Outputs: 0 render, 1 proxy (pillar cylinder, low-res garland wire, bound boxes), 2 collision (bound box of the render)"
+  ],
+  "outputs": [
+    {
+      "index": 0,
+      "name": "render"
+    },
+    {
+      "index": 1,
+      "name": "proxy"
+    },
+    {
+      "index": 2,
+      "name": "collision"
+    }
+  ],
+  "attributes": [
+    "name",
+    "material",
+    "variation",
+    "lod",
+    "state",
+    "uv",
+    "N"
+  ],
+  "budget": {
+    "render": 8000,
+    "proxy": 60,
+    "collision": 40
+  },
+  "tests": [
+    {
+      "id": "default",
+      "parms": {}
+    },
+    {
+      "id": "garland_fresh",
+      "parms": {
+        "prop": 1
+      }
+    },
+    {
+      "id": "garland_fallen",
+      "parms": {
+        "prop": 1,
+        "garland_state": 2,
+        "story_state": 1,
+        "seed": 7
+      }
+    },
+    {
+      "id": "garland_wilted",
+      "parms": {
+        "prop": 1,
+        "garland_state": 1,
+        "g_len": 4.5,
+        "g_sag": 0.9,
+        "bead_count": 41
+      }
+    },
+    {
+      "id": "banner",
+      "parms": {
+        "prop": 2,
+        "stand_mat": 2
+      }
+    },
+    {
+      "id": "cushion",
+      "parms": {
+        "prop": 3,
+        "fabric_mat": 1,
+        "cu_w": 0.8,
+        "cu_h": 0.2
+      }
+    },
+    {
+      "id": "min",
+      "parms": {
+        "prop": 0,
+        "lamp_h": 1,
+        "lamp_tiers": 1,
+        "lamp_r": 0.2,
+        "lamps_per_tier": 4,
+        "shaft_r": 0.05,
+        "bevel": 0,
+        "detail": 0
+      }
+    },
+    {
+      "id": "max",
+      "parms": {
+        "prop": 0,
+        "lamp_h": 8,
+        "lamp_tiers": 5,
+        "lamp_r": 1.5,
+        "lamps_per_tier": 16,
+        "shaft_r": 0.4,
+        "bevel_size": 0.1,
+        "stand_mat": 1
+      }
+    },
+    {
+      "id": "max_garland",
+      "parms": {
+        "prop": 1,
+        "g_len": 12,
+        "g_sag": 3,
+        "g_thick": 0.08,
+        "bead_count": 61,
+        "bead_size": 0.15
+      }
+    }
+  ],
+  "hash": "b2b2866b83b30db5bed2773f348ac8dde6d97b69"
+}

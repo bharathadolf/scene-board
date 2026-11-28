@@ -1,0 +1,523 @@
+{
+  "hda": "lk::dressing::1.0",
+  "spec_hash": "b2b2866b83b30db5bed2773f348ac8dde6d97b69",
+  "pass": true,
+  "sets": [
+    {
+      "id": "default",
+      "pass": true,
+      "polys": {
+        "render": 1364,
+        "proxy": 10,
+        "collision": 6
+      },
+      "bbox": [
+        -0.45,
+        0,
+        -0.485,
+        0.45,
+        3,
+        0.45
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 1364
+        },
+        {
+          "check": "pivot_centre_base",
+          "pass": true,
+          "measured": "min y 0, x/z centred within 0.2 m"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "lamp_base",
+            "lamp_pedestal",
+            "lamp_shaft",
+            "lamp_plate",
+            "lamp_bowl",
+            "lamp_flame",
+            "lamp_cup"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "bronze",
+            "gold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garland_fresh",
+      "pass": true,
+      "polys": {
+        "render": 1856,
+        "proxy": 32,
+        "collision": 6
+      },
+      "bbox": [
+        -1.57,
+        0,
+        -0.09,
+        1.57,
+        0.765,
+        0.09
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 1856
+        },
+        {
+          "check": "pivot_centre_base",
+          "pass": true,
+          "measured": "min y 0, x/z centred"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "garland_cord",
+            "garland_flower",
+            "garland_leaf"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "flower",
+            "foliage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garland_fallen",
+      "pass": true,
+      "polys": {
+        "render": 1856,
+        "proxy": 32,
+        "collision": 6
+      },
+      "bbox": [
+        -0.688,
+        0,
+        -0.686,
+        0.768,
+        0.18,
+        0.601
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 1856
+        },
+        {
+          "check": "pivot_centre_base",
+          "pass": true,
+          "measured": "min y 0, loop lies on the floor, x/z roughly centred (seeded jitter)"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "garland_cord",
+            "garland_flower",
+            "garland_leaf"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "flower",
+            "foliage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garland_wilted",
+      "pass": true,
+      "polys": {
+        "render": 2456,
+        "proxy": 32,
+        "collision": 6
+      },
+      "bbox": [
+        -2.316,
+        0,
+        -0.068,
+        2.316,
+        1.639,
+        0.068
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 2456
+        },
+        {
+          "check": "pivot_centre_base",
+          "pass": true,
+          "measured": "min y 0, x/z centred"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "garland_cord",
+            "garland_flower",
+            "garland_leaf"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "flower",
+            "foliage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "banner",
+      "pass": true,
+      "polys": {
+        "render": 219,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -0.56,
+        0,
+        -0.067,
+        0.56,
+        4.62,
+        0.101
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 219
+        },
+        {
+          "check": "pivot_centre_base",
+          "pass": true,
+          "measured": "pole base at origin, min y 0"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "banner_pole",
+            "banner_finial",
+            "banner_bar",
+            "banner_cloth",
+            "banner_fringe"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "teak",
+            "silk",
+            "gold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cushion",
+      "pass": true,
+      "polys": {
+        "render": 266,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -0.44,
+        0,
+        -0.34,
+        0.44,
+        0.2,
+        0.34
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 266
+        },
+        {
+          "check": "pivot_centre_base",
+          "pass": true,
+          "measured": "min y 0, x/z centred"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "cushion",
+            "cushion_tassel"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "gold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "min",
+      "pass": true,
+      "polys": {
+        "render": 252,
+        "proxy": 10,
+        "collision": 6
+      },
+      "bbox": [
+        -0.2,
+        0,
+        -0.224,
+        0.2,
+        1,
+        0.2
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 252
+        },
+        {
+          "check": "pivot_centre_base",
+          "pass": true,
+          "measured": "min y 0, x/z centred within 0.2 m"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "lamp_base",
+            "lamp_pedestal",
+            "lamp_shaft",
+            "lamp_plate",
+            "lamp_bowl",
+            "lamp_flame",
+            "lamp_cup"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "bronze",
+            "gold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "max",
+      "pass": true,
+      "polys": {
+        "render": 3416,
+        "proxy": 10,
+        "collision": 6
+      },
+      "bbox": [
+        -1.5,
+        0,
+        -1.68,
+        1.5,
+        8,
+        1.5
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 3416
+        },
+        {
+          "check": "pivot_centre_base",
+          "pass": true,
+          "measured": "min y 0, x/z centred within 0.2 m"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "lamp_base",
+            "lamp_pedestal",
+            "lamp_shaft",
+            "lamp_plate",
+            "lamp_bowl",
+            "lamp_flame",
+            "lamp_cup"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "gold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "max_garland",
+      "pass": true,
+      "polys": {
+        "render": 3656,
+        "proxy": 32,
+        "collision": 6
+      },
+      "bbox": [
+        -6.199,
+        0,
+        -0.225,
+        6.199,
+        3.391,
+        0.225
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 3656
+        },
+        {
+          "check": "pivot_centre_base",
+          "pass": true,
+          "measured": "min y 0, x/z centred"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "garland_cord",
+            "garland_flower",
+            "garland_leaf"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "flower",
+            "foliage"
+          ]
+        }
+      ]
+    }
+  ]
+}

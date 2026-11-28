@@ -133,9 +133,11 @@
     },
     "lk::dressing": {
       "kind": "kit_hda",
-      "status": "not_started",
+      "status": "in_review",
       "decision": "build_as_planned",
-      "pass": 0
+      "pass": 1,
+      "version": "1.0",
+      "notes": "Built and released as 1.0 (props), 9/9 test sets pass, 1364 render polys at defaults (deepa stambha; garland 1856, max 3656). Props: lamp pillar, garland fresh/wilted/fallen (hero loose loop on the floor, y 0-0.18 m), banner, cushion. Garland is a circular-arc swag, fallen state is an open C-loop of flower beads."
     },
     "lk::set_sudharma": {
       "kind": "set_hda",

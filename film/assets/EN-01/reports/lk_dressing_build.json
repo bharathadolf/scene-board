@@ -1,0 +1,19 @@
+{
+  "hda": "lk::dressing::1.0",
+  "spec_hash": "b2b2866b83b30db5bed2773f348ac8dde6d97b69",
+  "node_count": 136,
+  "polys_default": 1364,
+  "files": {
+    "working_hda": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_dressing_work_v001.hda",
+    "working_hip": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_dressing_work_v001.hip",
+    "released_hda": "$PROJ/templates/houdini/hda/props/lk_dressing_1.0.hda"
+  },
+  "not_built": [
+    "help card (set_hda_section_content is not available in this MCP setup)",
+    "garland swag is a circular arc, not a true catenary; fallen state is an open C-shaped loop (no overlapping coil), flowers are spheres on leaf collars, no petals",
+    "fallen loop roughness is a seeded point jitter, not a physical drape",
+    "banner cloth wave is not pinned at the top edge (up to ban_wave offset at the crossbar)",
+    "lamp pillar ring is not exactly z-symmetric (up to 0.12 x lamp_r offset toward -Z)",
+    "collision is one bound box of the whole prop (flat box for the fallen garland)"
+  ]
+}
