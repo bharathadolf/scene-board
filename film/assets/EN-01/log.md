@@ -14,3 +14,7 @@
 | 2026-11-28 | T0008 | asset-hda-builder | lk::ceiling_bay::1.0, 69 nodes |
 | 2026-11-28 | T0009 | asset-hda-tester | 5/5 sets pass |
 | 2026-11-28 | - | asset-publisher | lk_ceiling_bay_1.0.hda released to templates |
+| 2026-11-28 | T0010 | asset-spec-writer | lk_plinth spec rev 1 |
+| 2026-11-28 | T0011 | asset-hda-builder | lk::plinth::1.0, 43 nodes |
+| 2026-11-28 | T0012 | asset-hda-tester | 5/5 sets pass |
+| 2026-11-28 | - | asset-publisher | lk_plinth_1.0.hda released to templates |

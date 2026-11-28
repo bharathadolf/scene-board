@@ -1,0 +1,282 @@
+{
+  "hda": "lk::plinth::1.0",
+  "spec_hash": "5123872e37b128d42c724ac3b67cc9f635d2110d",
+  "pass": true,
+  "sets": [
+    {
+      "id": "default",
+      "pass": true,
+      "polys": {
+        "render": 386,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -3,
+        0,
+        -2,
+        3,
+        1.04,
+        2
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 386
+        },
+        {
+          "check": "pivot_centre_base",
+          "pass": true,
+          "measured": "min y 0, x/z centred"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "tier",
+            "kumuda",
+            "top"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "sandstone",
+            "marble"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dais",
+      "pass": true,
+      "polys": {
+        "render": 360,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -7,
+        0,
+        -4,
+        7,
+        0.94,
+        4
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 360
+        },
+        {
+          "check": "pivot_centre_base",
+          "pass": true,
+          "measured": "min y 0, x/z centred"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "tier",
+            "kumuda",
+            "top"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "marble",
+            "gold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "min",
+      "pass": true,
+      "polys": {
+        "render": 6,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -1,
+        0,
+        -1,
+        1,
+        0.05,
+        1
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 6
+        },
+        {
+          "check": "pivot_centre_base",
+          "pass": true,
+          "measured": "min y 0, x/z centred"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "tier"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "sandstone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "max",
+      "pass": true,
+      "polys": {
+        "render": 386,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -20,
+        0,
+        -20,
+        20,
+        3.4,
+        20
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 386
+        },
+        {
+          "check": "pivot_centre_base",
+          "pass": true,
+          "measured": "min y 0, x/z centred"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "tier",
+            "kumuda",
+            "top"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "sandstone",
+            "marble"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drained_seed7",
+      "pass": true,
+      "polys": {
+        "render": 328,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -3,
+        0,
+        -2,
+        3,
+        0.65,
+        2
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 328
+        },
+        {
+          "check": "pivot_centre_base",
+          "pass": true,
+          "measured": "min y 0, x/z centred"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "tier",
+            "kumuda"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "sandstone"
+          ]
+        }
+      ]
+    }
+  ]
+}

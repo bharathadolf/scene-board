@@ -1,0 +1,276 @@
+{
+  "operator": "lk::plinth::1.0",
+  "category": "architecture",
+  "label": "LK Plinth",
+  "revision": 1,
+  "description": "Moulded stepped platform (adhishthana) on a rectangular footprint for the hall base and dais: up to four stacked tiers (flat band, rounded kumuda band, recessed kantha band, flat cap band) with an optional thin top slab. Pivot: footprint centre, bottom at y=0, built upward.",
+  "parms": [
+    {
+      "name": "width",
+      "label": "Width",
+      "type": "float",
+      "default": 6.0,
+      "folder": "Shape",
+      "tooltip": "Footprint size along X of the lowest tier, metres",
+      "min": 2,
+      "max": 40
+    },
+    {
+      "name": "depth",
+      "label": "Depth",
+      "type": "float",
+      "default": 4.0,
+      "folder": "Shape",
+      "tooltip": "Footprint size along Z of the lowest tier, metres",
+      "min": 2,
+      "max": 40
+    },
+    {
+      "name": "tiers",
+      "label": "Tier Count",
+      "type": "int",
+      "default": 4,
+      "folder": "Shape",
+      "tooltip": "Mouldings stacked: flat band, kumuda torus band, recessed kantha band, flat cap band",
+      "min": 1,
+      "max": 4
+    },
+    {
+      "name": "tier1_h",
+      "label": "Tier 1 Height",
+      "type": "float",
+      "default": 0.35,
+      "folder": "Shape",
+      "tooltip": "Height of the lowest flat band (jagati)",
+      "min": 0.05,
+      "max": 0.8
+    },
+    {
+      "name": "tier2_h",
+      "label": "Tier 2 Height",
+      "type": "float",
+      "default": 0.3,
+      "folder": "Shape",
+      "tooltip": "Height of the rounded kumuda band",
+      "min": 0.05,
+      "max": 0.8
+    },
+    {
+      "name": "tier3_h",
+      "label": "Tier 3 Height",
+      "type": "float",
+      "default": 0.2,
+      "folder": "Shape",
+      "tooltip": "Height of the recessed kantha band",
+      "min": 0.05,
+      "max": 0.8
+    },
+    {
+      "name": "tier4_h",
+      "label": "Tier 4 Height",
+      "type": "float",
+      "default": 0.15,
+      "folder": "Shape",
+      "tooltip": "Height of the flat cap band (pata)",
+      "min": 0.05,
+      "max": 0.8
+    },
+    {
+      "name": "proj",
+      "label": "Moulding Projection",
+      "type": "float",
+      "default": 0.08,
+      "folder": "Shape",
+      "tooltip": "Step size of the moulding profile; each tier sits in or out by multiples of this",
+      "min": 0.01,
+      "max": 0.4
+    },
+    {
+      "name": "top_surface",
+      "label": "Top Surface",
+      "type": "toggle",
+      "default": 1,
+      "folder": "Detail",
+      "tooltip": "Thin finished slab on the top tier; off leaves the plain top for something else to sit on"
+    },
+    {
+      "name": "top_h",
+      "label": "Top Slab Thickness",
+      "type": "float",
+      "default": 0.04,
+      "folder": "Detail",
+      "tooltip": "Thickness of the top slab",
+      "min": 0.01,
+      "max": 0.2,
+      "disable_when": "top_surface == 0"
+    },
+    {
+      "name": "bevel",
+      "label": "Bevel Edges",
+      "type": "toggle",
+      "default": 1,
+      "folder": "Detail",
+      "tooltip": "Bevel the flat and recessed bands"
+    },
+    {
+      "name": "bevel_size",
+      "label": "Bevel Size",
+      "type": "float",
+      "default": 0.02,
+      "folder": "Detail",
+      "tooltip": "Bevel distance, metres",
+      "min": 0.001,
+      "max": 0.1,
+      "disable_when": "bevel == 0"
+    },
+    {
+      "name": "plinth_mat",
+      "label": "Plinth Material",
+      "type": "menu",
+      "default": 0,
+      "folder": "Material",
+      "tooltip": "Material tag on the tiers",
+      "menu": [
+        "sandstone",
+        "marble"
+      ]
+    },
+    {
+      "name": "top_mat",
+      "label": "Top Material",
+      "type": "menu",
+      "default": 0,
+      "folder": "Material",
+      "tooltip": "Material tag on the top slab",
+      "menu": [
+        "marble",
+        "sandstone",
+        "gold"
+      ],
+      "disable_when": "top_surface == 0"
+    },
+    {
+      "name": "story_state",
+      "label": "Story State",
+      "type": "menu",
+      "default": 0,
+      "folder": "State",
+      "tooltip": "Written to the detail attribute state for surfacing",
+      "menu": [
+        "radiant",
+        "drained"
+      ]
+    },
+    {
+      "name": "detail",
+      "label": "Detail Level",
+      "type": "int",
+      "default": 1,
+      "folder": "Output",
+      "tooltip": "Written to the detail attribute lod",
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "seed",
+      "label": "Variation Seed",
+      "type": "int",
+      "default": 0,
+      "folder": "Output",
+      "tooltip": "Seed for the per-primitive variation attribute",
+      "min": 0,
+      "max": 999
+    }
+  ],
+  "build": [
+    "Tier boxes: tiers 1, 3 and 4 are boxes inset from the footprint by 0, 2 and 1.5 times proj; tier 2 is the kumuda band, a core box with four edge cylinders and four corner spheres inset by 0.5 proj, radius half its height; tiers stack from y=0 and each is switched on by tiers",
+    "Top slab: thin box of top_h on the top tier, inset to its footprint, behind top_surface",
+    "Bevel the tier boxes when bevel is on; normals with a 40 degree cusp; UV unwrap at world scale",
+    "Attributes: prim name (tier, kumuda, top) and material, prim variation from seed, detail lod and state",
+    "Outputs: 0 render, 1 proxy (box of the full footprint and height), 2 collision (bounding box of render)"
+  ],
+  "outputs": [
+    {
+      "index": 0,
+      "name": "render"
+    },
+    {
+      "index": 1,
+      "name": "proxy"
+    },
+    {
+      "index": 2,
+      "name": "collision"
+    }
+  ],
+  "attributes": [
+    "name",
+    "material",
+    "variation",
+    "lod",
+    "state",
+    "uv",
+    "N"
+  ],
+  "budget": {
+    "render": 8000,
+    "proxy": 12,
+    "collision": 6
+  },
+  "tests": [
+    {
+      "id": "default",
+      "parms": {}
+    },
+    {
+      "id": "dais",
+      "parms": {
+        "width": 14,
+        "depth": 8,
+        "tiers": 3,
+        "tier1_h": 0.4,
+        "proj": 0.15,
+        "plinth_mat": 1,
+        "top_mat": 2
+      }
+    },
+    {
+      "id": "min",
+      "parms": {
+        "width": 2,
+        "depth": 2,
+        "tiers": 1,
+        "tier1_h": 0.05,
+        "proj": 0.01,
+        "top_surface": 0,
+        "bevel": 0
+      }
+    },
+    {
+      "id": "max",
+      "parms": {
+        "width": 40,
+        "depth": 40,
+        "tiers": 4,
+        "tier1_h": 0.8,
+        "tier2_h": 0.8,
+        "tier3_h": 0.8,
+        "tier4_h": 0.8,
+        "proj": 0.4,
+        "bevel_size": 0.1,
+        "top_h": 0.2
+      }
+    },
+    {
+      "id": "drained_seed7",
+      "parms": {
+        "story_state": 1,
+        "seed": 7,
+        "detail": 2,
+        "tiers": 2,
+        "top_surface": 0
+      }
+    }
+  ],
+  "hash": "5123872e37b128d42c724ac3b67cc9f635d2110d"
+}

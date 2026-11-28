@@ -1,0 +1,16 @@
+{
+  "hda": "lk::plinth::1.0",
+  "spec_hash": "5123872e37b128d42c724ac3b67cc9f635d2110d",
+  "node_count": 43,
+  "polys_default": 386,
+  "files": {
+    "working_hda": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_plinth_work_v001.hda",
+    "working_hip": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_plinth_work_v001.hip",
+    "released_hda": "$PROJ/templates/houdini/hda/architecture/lk_plinth_1.0.hda"
+  },
+  "not_built": [
+    "help card (set_hda_section_content is not available in this MCP setup)",
+    "tiers are boxes plus one rounded kumuda band (core box, edge cylinders, corner spheres); no carved profile, no corner offsets or pilasters",
+    "top slab is a plain thin box, no paving pattern"
+  ]
+}
