@@ -58,3 +58,7 @@
 | 2026-11-28 | - | asset-hda-builder | lk::dressing::1.0, 136 nodes |
 | 2026-11-28 | - | asset-hda-tester | 9/9 sets pass |
 | 2026-11-28 | - | asset-publisher | lk_dressing_1.0.hda released to templates |
+| 2026-11-28 | - | asset-spec-writer | lk_arcade spec rev 1 |
+| 2026-11-28 | - | asset-hda-builder | lk::arcade::1.0, 37 nodes |
+| 2026-11-28 | - | asset-hda-tester | 5/5 sets pass |
+| 2026-11-28 | - | asset-publisher | lk_arcade_1.0.hda released to templates |

@@ -1,0 +1,266 @@
+{
+  "operator": "lk::arcade::1.0",
+  "category": "architecture",
+  "label": "LK Arcade",
+  "revision": 1,
+  "description": "A run of bays along +Z from the origin built from released kit HDAs: lk::pillar at each bay line, lk::beam_cornice spanning between the pillars at the abacus tops, lk::ceiling_bay in each bay on the beams behind the row (toward -X), and with the outer preset lk::yali_bracket at the ends of the pillar yali_mount arms facing outward. Inner and outer pillar presets, an open-pillar list, and a mirrored second row. Pivot: first pillar centre at the origin, floor at y=0, front (cornice side) toward +X.",
+  "parms": [
+    {
+      "name": "preset",
+      "label": "Pillar Preset",
+      "type": "menu",
+      "default": 0,
+      "folder": "Shape",
+      "tooltip": "Inner: height 8, flower bracket, crystal shaft and gold trim. Outer: height 11.5, yali_mount arms with lk::yali_bracket at the arm ends, stone and stone",
+      "menu": [
+        "inner",
+        "outer"
+      ]
+    },
+    {
+      "name": "bays",
+      "label": "Bay Count",
+      "type": "int",
+      "default": 12,
+      "folder": "Shape",
+      "tooltip": "Number of bays along +Z; bays + 1 pillar lines, the first at the origin",
+      "min": 1,
+      "max": 40
+    },
+    {
+      "name": "spacing",
+      "label": "Bay Spacing",
+      "type": "float",
+      "default": 6.0,
+      "folder": "Shape",
+      "tooltip": "Pillar-to-pillar distance along Z, metres (also the beam length and ceiling bay depth)",
+      "min": 2,
+      "max": 12
+    },
+    {
+      "name": "bay_depth",
+      "label": "Gallery Depth",
+      "type": "float",
+      "default": 6.0,
+      "folder": "Shape",
+      "tooltip": "Width of each ceiling bay behind the row, along -X; with Mirror the second row stands this far from the first",
+      "min": 2,
+      "max": 12
+    },
+    {
+      "name": "height",
+      "label": "Height Override",
+      "type": "float",
+      "default": 0.0,
+      "folder": "Shape",
+      "tooltip": "Floor to abacus top in metres; 0 uses the preset (8 inner, 11.5 outer)",
+      "min": 0,
+      "max": 30
+    },
+    {
+      "name": "open_bays",
+      "label": "Open Pillars",
+      "type": "string",
+      "default": "",
+      "folder": "Detail",
+      "tooltip": "Space-separated pillar indices (0 = first) left out of the run, e.g. 3 7; ranges like 2-4 work"
+    },
+    {
+      "name": "mirror",
+      "label": "Mirror Row",
+      "type": "toggle",
+      "default": 0,
+      "folder": "Detail",
+      "tooltip": "Add the same row mirrored at the far side of the gallery (x = -Gallery Depth); the ceiling bays span between the two rows"
+    },
+    {
+      "name": "beams_on",
+      "label": "Beams",
+      "type": "toggle",
+      "default": 1,
+      "folder": "Detail",
+      "tooltip": "lk::beam_cornice spanning between pillars"
+    },
+    {
+      "name": "ceiling_on",
+      "label": "Ceiling Bays",
+      "type": "toggle",
+      "default": 1,
+      "folder": "Detail",
+      "tooltip": "lk::ceiling_bay in each bay, on top of the beams, behind the row"
+    },
+    {
+      "name": "yali_arm",
+      "label": "Yali Arm Length",
+      "type": "float",
+      "default": 0.5,
+      "folder": "Detail",
+      "tooltip": "Arm length of each lk::yali_bracket past the pillar arm end (outer preset only)",
+      "min": 0.4,
+      "max": 2,
+      "disable_when": "preset == 0"
+    },
+    {
+      "name": "yali_tail",
+      "label": "Yali Tail",
+      "type": "toggle",
+      "default": 0,
+      "folder": "Detail",
+      "tooltip": "Curled tail on each yali; adds about 770 polys per yali (outer preset only)",
+      "disable_when": "preset == 0"
+    },
+    {
+      "name": "bevel",
+      "label": "Bevel Edges",
+      "type": "toggle",
+      "default": 1,
+      "folder": "Detail",
+      "tooltip": "Forwarded to every child bevel toggle"
+    },
+    {
+      "name": "beam_mat",
+      "label": "Beam Material",
+      "type": "menu",
+      "default": 0,
+      "folder": "Material",
+      "tooltip": "Material tag on beams and ceiling frames",
+      "menu": [
+        "sandstone",
+        "teak"
+      ]
+    },
+    {
+      "name": "medal_mat",
+      "label": "Medallion Material",
+      "type": "menu",
+      "default": 0,
+      "folder": "Material",
+      "tooltip": "Material tag on the ceiling lotus medallions",
+      "menu": [
+        "gold",
+        "crystal"
+      ]
+    },
+    {
+      "name": "story_state",
+      "label": "Story State",
+      "type": "menu",
+      "default": 0,
+      "folder": "State",
+      "tooltip": "Forwarded to every child; written to the detail attribute state for surfacing",
+      "menu": [
+        "radiant",
+        "drained"
+      ]
+    },
+    {
+      "name": "detail",
+      "label": "Detail Level",
+      "type": "int",
+      "default": 1,
+      "folder": "Output",
+      "tooltip": "Forwarded to every child; written to the detail attribute lod",
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "seed",
+      "label": "Variation Seed",
+      "type": "int",
+      "default": 0,
+      "folder": "Output",
+      "tooltip": "Forwarded to every child for the per-primitive variation attribute",
+      "min": 0,
+      "max": 999
+    }
+  ],
+  "build": [
+    "Pillar points: a line of bays + 1 points along +Z at spacing; the open-pillar list deletes points by index with a pattern",
+    "Pillars: one lk::pillar child with preset expressions (inner 8 m flower crystal/gold; outer 11.5 m yali_mount stone/stone) copied to the points",
+    "Beams: one lk::beam_cornice child, length = spacing, turned 90 degrees so its front faces +X, raised to the abacus top, copied to the bay centre points",
+    "Ceiling bays: one lk::ceiling_bay child, bay_w = gallery depth, bay_d = spacing, sat on the beam tops and shifted back half a gallery depth, copied to the bay centres",
+    "Yalis (outer only): two lk::yali_bracket children (+X and mirrored -X) at the pillar arm ends, on the arm tops, copied to the pillar points",
+    "Mirror: the pillar, beam and yali row scaled -1 in X about x = -gallery depth and reversed; the ceiling bays are not duplicated",
+    "Every child receives story_state, detail, seed, bevel and materials through ch() expressions",
+    "Attributes: prim name, material, variation, vertex uv and N come from the children; detail lod and state are written again at the end",
+    "Outputs: 0 render, 1 proxy (bounding box), 2 collision (bounding box of render)"
+  ],
+  "outputs": [
+    {
+      "index": 0,
+      "name": "render"
+    },
+    {
+      "index": 1,
+      "name": "proxy"
+    },
+    {
+      "index": 2,
+      "name": "collision"
+    }
+  ],
+  "attributes": [
+    "name",
+    "material",
+    "variation",
+    "lod",
+    "state",
+    "uv",
+    "N"
+  ],
+  "budget": {
+    "render": 60000,
+    "proxy": 12,
+    "collision": 6
+  },
+  "tests": [
+    {
+      "id": "default",
+      "parms": {}
+    },
+    {
+      "id": "outer",
+      "parms": {
+        "preset": 1,
+        "bays": 9,
+        "spacing": 8.25,
+        "bay_depth": 8,
+        "bevel": 1
+      }
+    },
+    {
+      "id": "min",
+      "parms": {
+        "bays": 1,
+        "spacing": 2,
+        "bay_depth": 2,
+        "beams_on": 0,
+        "ceiling_on": 0,
+        "bevel": 0
+      }
+    },
+    {
+      "id": "max",
+      "parms": {
+        "bays": 40,
+        "spacing": 12,
+        "bay_depth": 12,
+        "mirror": 1,
+        "bevel": 0
+      }
+    },
+    {
+      "id": "drained_open_mirror",
+      "parms": {
+        "story_state": 1,
+        "seed": 7,
+        "detail": 2,
+        "open_bays": "3 7",
+        "mirror": 1,
+        "beam_mat": 1,
+        "medal_mat": 1
+      }
+    }
+  ],
+  "hash": "c6d15f399e55d3f88a11a836a624f1ae59d8082e"
+}

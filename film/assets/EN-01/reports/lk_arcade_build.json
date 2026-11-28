@@ -1,0 +1,23 @@
+{
+  "hda": "lk::arcade::1.0",
+  "spec_hash": "c6d15f399e55d3f88a11a836a624f1ae59d8082e",
+  "node_count": 37,
+  "polys_default": 25512,
+  "files": {
+    "working_hda": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_arcade_work_v001.hda",
+    "working_hip": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_arcade_work_v001.hip",
+    "released_hda": "$PROJ/templates/houdini/hda/architecture/lk_arcade_1.0.hda"
+  },
+  "children": [
+    "lk::pillar::1.0",
+    "lk::beam_cornice::1.0",
+    "lk::ceiling_bay::1.0",
+    "lk::yali_bracket::1.0"
+  ],
+  "not_built": [
+    "help card (set_hda_section_content is not available in this MCP setup)",
+    "proxy and collision are both bounding boxes of the whole run (proxy subdivided 2x2x2)",
+    "prim names repeat across copies (part names, not per-bay unique)",
+    "open-pillar list skips pillars only; beams and ceiling bays stay"
+  ]
+}
