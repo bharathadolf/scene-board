@@ -30,3 +30,7 @@
 | 2026-11-28 | T0020 | asset-hda-builder | lk::jali::1.0, 43 nodes |
 | 2026-11-28 | T0021 | asset-hda-tester | 5/5 sets pass |
 | 2026-11-28 | - | asset-publisher | lk_jali_1.0.hda released to templates |
+| 2026-11-28 | T0022 | asset-spec-writer | lk_torana spec rev 1 |
+| 2026-11-28 | T0023 | asset-hda-builder | lk::torana::1.0, 64 nodes |
+| 2026-11-28 | T0024 | asset-hda-tester | 5/5 sets pass |
+| 2026-11-28 | - | asset-publisher | lk_torana_1.0.hda released to templates |

@@ -1,0 +1,265 @@
+{
+  "operator": "lk::torana::1.0",
+  "category": "architecture",
+  "label": "LK Torana",
+  "revision": 1,
+  "description": "Ceremonial gateway (torana) in the XY plane: two posts on bases with capitals, a tie beam at the springing, a circular-segment arched beam swept over the opening, makara terminals at both arch ends and an apex finial. Pivot: centre of the opening on the floor, y=0, depth centred on z=0.",
+  "parms": [
+    {
+      "name": "clear_w",
+      "label": "Clear Width",
+      "type": "float",
+      "default": 8.0,
+      "folder": "Shape",
+      "tooltip": "Clear opening between the inner faces of the two posts, metres",
+      "min": 2,
+      "max": 20
+    },
+    {
+      "name": "clear_h",
+      "label": "Clear Height",
+      "type": "float",
+      "default": 6.5,
+      "folder": "Shape",
+      "tooltip": "Floor to the underside of the arch at the springing (post top), metres; sized for Airavata with rider",
+      "min": 3,
+      "max": 15
+    },
+    {
+      "name": "post_size",
+      "label": "Post Size",
+      "type": "float",
+      "default": 0.7,
+      "folder": "Shape",
+      "tooltip": "Square section of each post; depth (Z) of the whole gateway",
+      "min": 0.2,
+      "max": 2
+    },
+    {
+      "name": "arch_rise",
+      "label": "Arch Rise",
+      "type": "float",
+      "default": 1.0,
+      "folder": "Shape",
+      "tooltip": "Rise of the arched beam above the springing; limited to half the arch span",
+      "min": 0.1,
+      "max": 4
+    },
+    {
+      "name": "arch_h",
+      "label": "Arch Thickness",
+      "type": "float",
+      "default": 0.5,
+      "folder": "Shape",
+      "tooltip": "Square section of the arched beam",
+      "min": 0.15,
+      "max": 1.5
+    },
+    {
+      "name": "base_h",
+      "label": "Base Height",
+      "type": "float",
+      "default": 0.5,
+      "folder": "Shape",
+      "tooltip": "Height of the block under each post",
+      "min": 0.1,
+      "max": 2
+    },
+    {
+      "name": "makara",
+      "label": "Makara Terminals",
+      "type": "toggle",
+      "default": 1,
+      "folder": "Detail",
+      "tooltip": "Add a makara (curled tail and head block) at both ends of the arch"
+    },
+    {
+      "name": "makara_size",
+      "label": "Makara Size",
+      "type": "float",
+      "default": 0.9,
+      "folder": "Detail",
+      "tooltip": "Size of the makara head block",
+      "min": 0.2,
+      "max": 2
+    },
+    {
+      "name": "finial",
+      "label": "Apex Finial",
+      "type": "toggle",
+      "default": 1,
+      "folder": "Detail",
+      "tooltip": "Sphere finial at the arch apex"
+    },
+    {
+      "name": "bevel",
+      "label": "Bevel Edges",
+      "type": "toggle",
+      "default": 1,
+      "folder": "Detail",
+      "tooltip": "Bevel the block parts"
+    },
+    {
+      "name": "bevel_size",
+      "label": "Bevel Size",
+      "type": "float",
+      "default": 0.02,
+      "folder": "Detail",
+      "tooltip": "Bevel distance, metres",
+      "min": 0.001,
+      "max": 0.1
+    },
+    {
+      "name": "post_mat",
+      "label": "Structure Material",
+      "type": "menu",
+      "default": 0,
+      "folder": "Material",
+      "tooltip": "Material tag on bases, posts, capitals, tie beam and arch",
+      "menu": [
+        "sandstone",
+        "marble"
+      ]
+    },
+    {
+      "name": "trim_mat",
+      "label": "Trim Material",
+      "type": "menu",
+      "default": 0,
+      "folder": "Material",
+      "tooltip": "Material tag on the makara terminals and finial",
+      "menu": [
+        "gold",
+        "sandstone"
+      ]
+    },
+    {
+      "name": "story_state",
+      "label": "Story State",
+      "type": "menu",
+      "default": 0,
+      "folder": "State",
+      "tooltip": "Written to the detail attribute state for surfacing",
+      "menu": [
+        "radiant",
+        "drained"
+      ]
+    },
+    {
+      "name": "detail",
+      "label": "Detail Level",
+      "type": "int",
+      "default": 1,
+      "folder": "Output",
+      "tooltip": "Written to the detail attribute lod",
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "seed",
+      "label": "Variation Seed",
+      "type": "int",
+      "default": 0,
+      "folder": "Output",
+      "tooltip": "Seed for the per-primitive variation attribute",
+      "min": 0,
+      "max": 999
+    }
+  ],
+  "build": [
+    "Posts: two square posts post_size wide at x = +-(clear_w/2 + post_size/2), from the base top to the springing at clear_h minus the capital",
+    "Bases: block 1.4 x post_size wide, base_h tall under each post; capitals: block 1.25 x post_size wide, min(0.5 post_size, 0.15 clear_h) tall below the springing",
+    "Tie beam: box between the post centres just above the springing, 0.35 x arch_h tall, switched always on",
+    "Arch: circle arc through the post centres at clear_h with rise min(arch_rise, half span), swept with a square section arch_h; end caps on",
+    "Makara: per side a head block and a torus curl outward of the arch end, material trim_mat, switched by makara",
+    "Finial: sphere of radius 0.3 post_size above the apex, switched by finial",
+    "Bevel the block parts when bevel is on; normals with a 40 degree cusp; UV unwrap at world scale",
+    "Attributes: prim name (base, post, capital, tiebeam, arch, makara, finial) and material, prim variation from seed, detail lod and state",
+    "Outputs: 0 render, 1 proxy (two post boxes and one lintel box), 2 collision (one bound box per post group)"
+  ],
+  "outputs": [
+    {
+      "index": 0,
+      "name": "render"
+    },
+    {
+      "index": 1,
+      "name": "proxy"
+    },
+    {
+      "index": 2,
+      "name": "collision"
+    }
+  ],
+  "attributes": [
+    "name",
+    "material",
+    "variation",
+    "lod",
+    "state",
+    "uv",
+    "N"
+  ],
+  "budget": {
+    "render": 8000,
+    "proxy": 24,
+    "collision": 12
+  },
+  "tests": [
+    {
+      "id": "default",
+      "parms": {}
+    },
+    {
+      "id": "wide_grand",
+      "parms": {
+        "clear_w": 12,
+        "clear_h": 9,
+        "post_size": 1.0,
+        "arch_rise": 2.0,
+        "arch_h": 0.7,
+        "base_h": 0.8,
+        "makara_size": 1.3,
+        "post_mat": 1
+      }
+    },
+    {
+      "id": "min",
+      "parms": {
+        "clear_w": 2,
+        "clear_h": 3,
+        "post_size": 0.2,
+        "arch_rise": 0.1,
+        "arch_h": 0.15,
+        "base_h": 0.1,
+        "makara": 0,
+        "finial": 0,
+        "bevel": 0,
+        "makara_size": 0.2
+      }
+    },
+    {
+      "id": "max",
+      "parms": {
+        "clear_w": 20,
+        "clear_h": 15,
+        "post_size": 2,
+        "arch_rise": 4,
+        "arch_h": 1.5,
+        "base_h": 2,
+        "makara_size": 2,
+        "bevel_size": 0.1
+      }
+    },
+    {
+      "id": "drained_seed7",
+      "parms": {
+        "story_state": 1,
+        "seed": 7,
+        "detail": 2,
+        "trim_mat": 1
+      }
+    }
+  ],
+  "hash": "e1b727f74665608a6cf24277a5e9d68f1214fe8e"
+}

@@ -87,9 +87,11 @@
     },
     "lk::torana": {
       "kind": "kit_hda",
-      "status": "not_started",
+      "status": "in_review",
       "decision": "build_as_planned",
-      "pass": 0
+      "pass": 1,
+      "version": "1.0",
+      "notes": "Built and released as 1.0, 5/5 test sets pass, 1540 render polys at defaults. Arch is a circular segment (no ogee); makara is stylised block plus curl."
     },
     "lk::pool_channel": {
       "kind": "kit_hda",

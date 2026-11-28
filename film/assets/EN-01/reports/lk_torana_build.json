@@ -1,0 +1,16 @@
+{
+  "hda": "lk::torana::1.0",
+  "spec_hash": "e1b727f74665608a6cf24277a5e9d68f1214fe8e",
+  "node_count": 64,
+  "polys_default": 1540,
+  "files": {
+    "working_hda": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_torana_work_v001.hda",
+    "working_hip": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_torana_work_v001.hip",
+    "released_hda": "$PROJ/templates/houdini/hda/architecture/lk_torana_1.0.hda"
+  },
+  "not_built": [
+    "help card (set_hda_section_content is not available in this MCP setup)",
+    "ogee or curved arch profile (arch is a circular segment with a square section)",
+    "stylised makara is a block head plus a torus curl, no snout or tail detail"
+  ]
+}
