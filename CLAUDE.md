@@ -11,6 +11,8 @@ Read once per session. Keep this file short: it is loaded every time.
 - Agents: `pipeline/agents/` (README = shared rules and contracts; `asset/` = definitions; run
   `python pipeline/agents/sync_agents.py` after editing). Houdini build rules and gotchas:
   `pipeline/agents/hda_build_brief.md`. Released HDAs: `$PROJ/templates/houdini/hda/<category>/`.
+- CI ("build and test") fails if `dist/scene_board.html` is stale: after changing anything under `data/`,
+  `story/` or `src/`, run `npm run build` and commit `dist/` with the change.
 - EN-01 design: Indian temple-hall vocabulary only; no Greek/Roman orders, pediments, domes on drums,
   Mughal arches. Story sources and open questions: the EN-01 plan doc (claude.ai artifact
   WUqGrgT1diQXx7M68BF4bE). The garland scene's setting (court vs road vs Nandana) is still undecided.
