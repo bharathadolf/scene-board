@@ -1,0 +1,16 @@
+{
+  "hda": "lk::yali_bracket::1.0",
+  "spec_hash": "feff7ae0796a96f1d7edefbe17cfa511a8c47eb8",
+  "node_count": 75,
+  "polys_default": 1414,
+  "files": {
+    "working_hda": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_yali_bracket_work_v001.hda",
+    "working_hip": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_yali_bracket_work_v001.hip",
+    "released_hda": "$PROJ/templates/houdini/hda/architecture/lk_yali_bracket_1.0.hda"
+  },
+  "not_built": [
+    "help card (set_hda_section_content is not available in this MCP setup)",
+    "yali is primitives only (no carved anatomy, no ears or eyes)",
+    "placeholder is shifted so the tail clears the attach face; the head can overhang the arm end"
+  ]
+}

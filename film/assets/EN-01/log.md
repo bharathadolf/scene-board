@@ -46,3 +46,7 @@
 | 2026-11-28 | - | asset-hda-builder | lk::relief_screen::1.0, 34 nodes |
 | 2026-11-28 | - | asset-hda-tester | 5/5 sets pass |
 | 2026-11-28 | - | asset-publisher | lk_relief_screen_1.0.hda released to templates |
+| 2026-11-28 | - | asset-spec-writer | lk_yali_bracket spec rev 1 |
+| 2026-11-28 | - | asset-hda-builder | lk::yali_bracket::1.0, 75 nodes |
+| 2026-11-28 | - | asset-hda-tester | 5/5 sets pass |
+| 2026-11-28 | - | asset-publisher | lk_yali_bracket_1.0.hda released to templates |

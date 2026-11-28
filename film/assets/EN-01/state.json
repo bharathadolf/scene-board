@@ -31,9 +31,11 @@
     },
     "lk::yali_bracket": {
       "kind": "kit_hda",
-      "status": "not_started",
+      "status": "in_review",
       "decision": "build_as_planned",
-      "pass": 0
+      "pass": 1,
+      "version": "1.0",
+      "notes": "Built and released as 1.0, 5/5 test sets pass, 1414 render polys at defaults. Yali is primitives (haunch, tilted torso, block head, mane tori, swept tail) on an arm matching the pillar yali_mount arm (0.3 x 0.8); mirror and sculpt override (object_merge) work. Tail is 770 polys."
     },
     "lk::beam_cornice": {
       "kind": "kit_hda",
