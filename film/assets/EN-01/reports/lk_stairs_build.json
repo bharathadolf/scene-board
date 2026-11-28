@@ -1,0 +1,16 @@
+{
+  "hda": "lk::stairs::1.0",
+  "spec_hash": "f5710f4226deee029f0dcd1c4a69397aa1fef1f3",
+  "node_count": 81,
+  "polys_default": 436,
+  "files": {
+    "working_hda": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_stairs_work_v001.hda",
+    "working_hip": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_stairs_work_v001.hip",
+    "released_hda": "$PROJ/templates/houdini/hda/architecture/lk_stairs_1.0.hda"
+  },
+  "not_built": [
+    "help card (set_hda_section_content is not available in this MCP setup)",
+    "hasti-hasta is a sheared slab plus a torus curl at the lower end, not a swept trunk volute",
+    "steps are plain stacked solid blocks without nosing; max 20 steps (one box node per step)"
+  ]
+}

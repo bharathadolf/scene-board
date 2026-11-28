@@ -18,3 +18,7 @@
 | 2026-11-28 | T0011 | asset-hda-builder | lk::plinth::1.0, 43 nodes |
 | 2026-11-28 | T0012 | asset-hda-tester | 5/5 sets pass |
 | 2026-11-28 | - | asset-publisher | lk_plinth_1.0.hda released to templates |
+| 2026-11-28 | T0013 | asset-spec-writer | lk_stairs spec rev 1 |
+| 2026-11-28 | T0014 | asset-hda-builder | lk::stairs::1.0, 81 nodes |
+| 2026-11-28 | T0015 | asset-hda-tester | 5/5 sets pass |
+| 2026-11-28 | - | asset-publisher | lk_stairs_1.0.hda released to templates |

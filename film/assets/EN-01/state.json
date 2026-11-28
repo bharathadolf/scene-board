@@ -67,9 +67,11 @@
     },
     "lk::stairs": {
       "kind": "kit_hda",
-      "status": "not_started",
+      "status": "in_review",
       "decision": "build_as_planned",
-      "pass": 0
+      "pass": 1,
+      "version": "1.0",
+      "notes": "Built and released as 1.0, 5/5 test sets pass, 436 render polys at defaults. Hasti-hasta is a sheared slab with a torus curl at the lower end; no swept trunk volute."
     },
     "lk::throne_canopy": {
       "kind": "kit_hda",
