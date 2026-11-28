@@ -1,0 +1,327 @@
+{
+  "hda": "lk::throne_canopy::1.0",
+  "spec_hash": "e3b8af5b86d5d190afe21108d7220a9c35445882",
+  "pass": true,
+  "sets": [
+    {
+      "id": "default",
+      "pass": true,
+      "polys": {
+        "render": 880,
+        "proxy": 36,
+        "collision": 30
+      },
+      "bbox": [
+        -2.226,
+        0,
+        -1.961,
+        2.226,
+        6.975,
+        1.961
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 880
+        },
+        {
+          "check": "pivot_centre_base",
+          "pass": true,
+          "measured": "min y 0, x/z centred"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "leg",
+            "seat",
+            "back",
+            "back_crest",
+            "arm",
+            "cushion",
+            "post",
+            "post_base",
+            "beam",
+            "roof_slab",
+            "roof_tier",
+            "finial"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "gold",
+            "silk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "double_throne",
+      "pass": true,
+      "polys": {
+        "render": 848,
+        "proxy": 36,
+        "collision": 30
+      },
+      "bbox": [
+        -3.18,
+        0,
+        -1.961,
+        3.18,
+        8.4,
+        1.961
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 848
+        },
+        {
+          "check": "pivot_centre_base",
+          "pass": true,
+          "measured": "min y 0, x/z centred"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "leg",
+            "seat",
+            "back",
+            "back_crest",
+            "arm",
+            "cushion",
+            "post",
+            "post_base",
+            "beam",
+            "roof_slab",
+            "roof_tier",
+            "finial"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "teak",
+            "gold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "min",
+      "pass": true,
+      "polys": {
+        "render": 402,
+        "proxy": 36,
+        "collision": 30
+      },
+      "bbox": [
+        -1.06,
+        0,
+        -1.007,
+        1.06,
+        2.7,
+        1.007
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 402
+        },
+        {
+          "check": "pivot_centre_base",
+          "pass": true,
+          "measured": "min y 0, x/z centred"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "leg",
+            "seat",
+            "back",
+            "back_crest",
+            "arm",
+            "post",
+            "post_base",
+            "beam",
+            "roof_slab",
+            "roof_tier"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "gold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "max",
+      "pass": true,
+      "polys": {
+        "render": 982,
+        "proxy": 36,
+        "collision": 30
+      },
+      "bbox": [
+        -7.738,
+        0,
+        -5.14,
+        7.738,
+        19.825,
+        5.14
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 982
+        },
+        {
+          "check": "pivot_centre_base",
+          "pass": true,
+          "measured": "min y 0, x/z centred"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "leg",
+            "seat",
+            "back",
+            "back_crest",
+            "arm",
+            "cushion",
+            "post",
+            "post_base",
+            "beam",
+            "roof_slab",
+            "roof_tier",
+            "finial"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "gold",
+            "silk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drained_seed7",
+      "pass": true,
+      "polys": {
+        "render": 816,
+        "proxy": 36,
+        "collision": 30
+      },
+      "bbox": [
+        -2.226,
+        0,
+        -1.961,
+        2.226,
+        6.475,
+        1.961
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 816
+        },
+        {
+          "check": "pivot_centre_base",
+          "pass": true,
+          "measured": "min y 0, x/z centred"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "leg",
+            "seat",
+            "back",
+            "back_crest",
+            "arm",
+            "post",
+            "post_base",
+            "beam",
+            "roof_slab",
+            "roof_tier",
+            "finial"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "gold"
+          ]
+        }
+      ]
+    }
+  ]
+}

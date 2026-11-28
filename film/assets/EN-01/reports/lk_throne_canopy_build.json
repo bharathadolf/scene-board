@@ -1,0 +1,18 @@
+{
+  "hda": "lk::throne_canopy::1.0",
+  "spec_hash": "e3b8af5b86d5d190afe21108d7220a9c35445882",
+  "node_count": 119,
+  "polys_default": 880,
+  "files": {
+    "working_hda": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_throne_canopy_work_v001.hda",
+    "working_hip": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_throne_canopy_work_v001.hip",
+    "released_hda": "$PROJ/templates/houdini/hda/props/lk_throne_canopy_1.0.hda"
+  },
+  "not_built": [
+    "help card (set_hda_section_content is not available in this MCP setup)",
+    "lion-foot legs are a paw sphere, tapered tube and top block, no carved claws",
+    "roof tiers are slabs plus four-sided frustums, no curved eaves or corner ornaments",
+    "back, arms and seat are plain blocks; no carving or inlay",
+    "collision is explicit boxes (throne and four posts) rather than a bound of the render"
+  ]
+}

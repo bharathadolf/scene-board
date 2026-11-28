@@ -75,9 +75,11 @@
     },
     "lk::throne_canopy": {
       "kind": "kit_hda",
-      "status": "not_started",
+      "status": "in_review",
       "decision": "build_as_planned",
-      "pass": 0
+      "pass": 1,
+      "version": "1.0",
+      "notes": "Built and released as 1.0, 5/5 test sets pass, 880 render polys at defaults. Lion feet, roof tiers and throne body are simple blocks and frustums; no carving."
     },
     "lk::relief_screen": {
       "kind": "kit_hda",

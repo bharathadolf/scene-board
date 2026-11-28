@@ -1,0 +1,356 @@
+{
+  "operator": "lk::throne_canopy::1.0",
+  "category": "props",
+  "label": "LK Throne Canopy",
+  "revision": 1,
+  "description": "Royal throne for one or two seated figures under a four-post canopy: seat block on lion-foot legs, backrest with crest, arm blocks, two cushions per seat, stepped pyramidal roof of up to five tiers and a kalasha, spire or no finial. Pivot: centre of the throne footprint at y=0; the throne faces +Z, back at -Z.",
+  "parms": [
+    {
+      "name": "seats",
+      "label": "Seats",
+      "type": "int",
+      "default": 1,
+      "folder": "Shape",
+      "tooltip": "One seat or a double throne for two",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "name": "seat_w",
+      "label": "Seat Width",
+      "type": "float",
+      "default": 1.8,
+      "folder": "Shape",
+      "tooltip": "Width of one seat, metres",
+      "min": 0.8,
+      "max": 4
+    },
+    {
+      "name": "seat_d",
+      "label": "Seat Depth",
+      "type": "float",
+      "default": 1.3,
+      "folder": "Shape",
+      "tooltip": "Front to back depth of the seat block",
+      "min": 0.7,
+      "max": 3
+    },
+    {
+      "name": "leg_h",
+      "label": "Leg Height",
+      "type": "float",
+      "default": 0.3,
+      "folder": "Shape",
+      "tooltip": "Height of the lion-foot legs under the seat block",
+      "min": 0.15,
+      "max": 1
+    },
+    {
+      "name": "seat_block_h",
+      "label": "Seat Block Height",
+      "type": "float",
+      "default": 0.35,
+      "folder": "Shape",
+      "tooltip": "Height of the seat block above the legs",
+      "min": 0.1,
+      "max": 1
+    },
+    {
+      "name": "back_h",
+      "label": "Back Height",
+      "type": "float",
+      "default": 1.3,
+      "folder": "Shape",
+      "tooltip": "Height of the backrest above the seat top",
+      "min": 0.4,
+      "max": 3
+    },
+    {
+      "name": "arm_h",
+      "label": "Arm Height",
+      "type": "float",
+      "default": 0.3,
+      "folder": "Shape",
+      "tooltip": "Height of the arm blocks above the seat top",
+      "min": 0.1,
+      "max": 0.8
+    },
+    {
+      "name": "canopy_h",
+      "label": "Canopy Height",
+      "type": "float",
+      "default": 4.2,
+      "folder": "Shape",
+      "tooltip": "Floor to the underside of the roof (post height); keep above seat height plus back height",
+      "min": 2.5,
+      "max": 10
+    },
+    {
+      "name": "canopy_margin",
+      "label": "Canopy Margin",
+      "type": "float",
+      "default": 0.9,
+      "folder": "Shape",
+      "tooltip": "How far the posts stand outside the seat footprint",
+      "min": 0.3,
+      "max": 3
+    },
+    {
+      "name": "tiers",
+      "label": "Roof Tiers",
+      "type": "int",
+      "default": 3,
+      "folder": "Shape",
+      "tooltip": "Stepped pyramidal roof tiers",
+      "min": 1,
+      "max": 5
+    },
+    {
+      "name": "tier_h",
+      "label": "Tier Height",
+      "type": "float",
+      "default": 0.5,
+      "folder": "Shape",
+      "tooltip": "Height of each roof tier",
+      "min": 0.2,
+      "max": 1.2
+    },
+    {
+      "name": "finial_type",
+      "label": "Finial",
+      "type": "menu",
+      "default": 0,
+      "folder": "Detail",
+      "tooltip": "Top ornament: kalasha pot, tapering spire, or none",
+      "menu": [
+        "kalasha",
+        "spire",
+        "none"
+      ]
+    },
+    {
+      "name": "finial_size",
+      "label": "Finial Size",
+      "type": "float",
+      "default": 1.0,
+      "folder": "Detail",
+      "tooltip": "Scale of the finial",
+      "min": 0.3,
+      "max": 3,
+      "disable_when": "finial_type == 2"
+    },
+    {
+      "name": "post_r",
+      "label": "Post Radius",
+      "type": "float",
+      "default": 0.11,
+      "folder": "Detail",
+      "tooltip": "Radius of the four canopy posts",
+      "min": 0.04,
+      "max": 0.4
+    },
+    {
+      "name": "cushions",
+      "label": "Cushions",
+      "type": "toggle",
+      "default": 1,
+      "folder": "Detail",
+      "tooltip": "Seat and back cushion on each seat"
+    },
+    {
+      "name": "bevel",
+      "label": "Bevel Edges",
+      "type": "toggle",
+      "default": 1,
+      "folder": "Detail",
+      "tooltip": "Bevel the block parts"
+    },
+    {
+      "name": "bevel_size",
+      "label": "Bevel Size",
+      "type": "float",
+      "default": 0.02,
+      "folder": "Detail",
+      "tooltip": "Bevel distance, metres",
+      "min": 0.001,
+      "max": 0.1,
+      "disable_when": "bevel == 0"
+    },
+    {
+      "name": "throne_mat",
+      "label": "Throne Material",
+      "type": "menu",
+      "default": 0,
+      "folder": "Material",
+      "tooltip": "Material tag on the seat, legs, back and arms",
+      "menu": [
+        "gold",
+        "teak"
+      ]
+    },
+    {
+      "name": "canopy_mat",
+      "label": "Canopy Material",
+      "type": "menu",
+      "default": 0,
+      "folder": "Material",
+      "tooltip": "Material tag on posts, beams, roof and finial",
+      "menu": [
+        "gold",
+        "teak"
+      ]
+    },
+    {
+      "name": "cushion_mat",
+      "label": "Cushion Material",
+      "type": "menu",
+      "default": 0,
+      "folder": "Material",
+      "tooltip": "Material tag on the cushions",
+      "menu": [
+        "silk",
+        "gold"
+      ],
+      "disable_when": "cushions == 0"
+    },
+    {
+      "name": "story_state",
+      "label": "Story State",
+      "type": "menu",
+      "default": 0,
+      "folder": "State",
+      "tooltip": "Written to the detail attribute state for surfacing",
+      "menu": [
+        "radiant",
+        "drained"
+      ]
+    },
+    {
+      "name": "detail",
+      "label": "Detail Level",
+      "type": "int",
+      "default": 1,
+      "folder": "Output",
+      "tooltip": "Written to the detail attribute lod",
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "seed",
+      "label": "Variation Seed",
+      "type": "int",
+      "default": 0,
+      "folder": "Output",
+      "tooltip": "Seed for the per-primitive variation attribute",
+      "min": 0,
+      "max": 999
+    }
+  ],
+  "build": [
+    "Legs: four lion-foot legs (paw sphere, tapering shin, top block) copied to the seat corners with copytopoints",
+    "Seat: box seats x seat_w wide on the legs; back box with a wider crest on top at the rear; arm blocks at both ends and between seats when seats is 2",
+    "Cushions: one seat cushion and one back cushion per seat, behind the cushions toggle",
+    "Canopy: four posts with base and cap blocks at canopy_margin outside the seat footprint, four beams joining the post tops",
+    "Roof: tiers stepped slabs each topped by a four-sided frustum, shrinking to 25 percent of the eave size, built unit-sized then scaled to the rectangular footprint",
+    "Finial: switch of a kalasha (stacked cylinders, spheres and a cone tip), a spire cone, or nothing, scaled by finial_size on the roof top",
+    "Bevel block parts when bevel is on; normals with a 40 degree cusp; UV unwrap at world scale",
+    "Attributes: prim name and material per part, prim variation from seed, detail lod and state",
+    "Outputs: 0 render, 1 proxy (throne box, four post boxes, roof box), 2 collision (throne box and four post boxes)"
+  ],
+  "outputs": [
+    {
+      "index": 0,
+      "name": "render"
+    },
+    {
+      "index": 1,
+      "name": "proxy"
+    },
+    {
+      "index": 2,
+      "name": "collision"
+    }
+  ],
+  "attributes": [
+    "name",
+    "material",
+    "variation",
+    "lod",
+    "state",
+    "uv",
+    "N"
+  ],
+  "budget": {
+    "render": 8000,
+    "proxy": 60,
+    "collision": 40
+  },
+  "tests": [
+    {
+      "id": "default",
+      "parms": {}
+    },
+    {
+      "id": "double_throne",
+      "parms": {
+        "seats": 2,
+        "canopy_h": 5,
+        "tiers": 4,
+        "finial_type": 1,
+        "cushion_mat": 1,
+        "throne_mat": 1,
+        "canopy_mat": 1
+      }
+    },
+    {
+      "id": "min",
+      "parms": {
+        "seats": 1,
+        "seat_w": 0.8,
+        "seat_d": 0.7,
+        "leg_h": 0.15,
+        "seat_block_h": 0.1,
+        "back_h": 0.4,
+        "arm_h": 0.1,
+        "canopy_h": 2.5,
+        "canopy_margin": 0.3,
+        "tiers": 1,
+        "tier_h": 0.2,
+        "finial_type": 2,
+        "post_r": 0.04,
+        "cushions": 0,
+        "bevel": 0
+      }
+    },
+    {
+      "id": "max",
+      "parms": {
+        "seats": 2,
+        "seat_w": 4,
+        "seat_d": 3,
+        "leg_h": 1,
+        "seat_block_h": 1,
+        "back_h": 3,
+        "arm_h": 0.8,
+        "canopy_h": 10,
+        "canopy_margin": 3,
+        "tiers": 5,
+        "tier_h": 1.2,
+        "finial_size": 3,
+        "post_r": 0.4,
+        "bevel_size": 0.1
+      }
+    },
+    {
+      "id": "drained_seed7",
+      "parms": {
+        "story_state": 1,
+        "seed": 7,
+        "detail": 2,
+        "tiers": 2,
+        "cushions": 0
+      }
+    }
+  ],
+  "hash": "e3b8af5b86d5d190afe21108d7220a9c35445882"
+}
