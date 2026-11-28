@@ -34,3 +34,7 @@
 | 2026-11-28 | T0023 | asset-hda-builder | lk::torana::1.0, 64 nodes |
 | 2026-11-28 | T0024 | asset-hda-tester | 5/5 sets pass |
 | 2026-11-28 | - | asset-publisher | lk_torana_1.0.hda released to templates |
+| 2026-11-28 | - | asset-spec-writer | lk_pool_channel spec rev 1 |
+| 2026-11-28 | - | asset-hda-builder | lk::pool_channel::1.0, 122 nodes |
+| 2026-11-28 | - | asset-hda-tester | 5/5 sets pass |
+| 2026-11-28 | - | asset-publisher | lk_pool_channel_1.0.hda released to templates |

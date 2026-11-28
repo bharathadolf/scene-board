@@ -95,9 +95,11 @@
     },
     "lk::pool_channel": {
       "kind": "kit_hda",
-      "status": "not_started",
+      "status": "in_review",
       "decision": "build_as_planned",
-      "pass": 0
+      "pass": 1,
+      "version": "1.0",
+      "notes": "Built and released as 1.0 (nature), 5/5 test sets pass, 567 render polys at defaults. Rect or round basin, solid stepped rings, coping, water prim level follows story_state, flat disc lotus pads when radiant. Pool sunk below y=0."
     },
     "lk::floor_inlay": {
       "kind": "kit_hda",

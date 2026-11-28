@@ -1,0 +1,319 @@
+{
+  "operator": "lk::pool_channel::1.0",
+  "category": "nature",
+  "label": "LK Pool Channel",
+  "revision": 1,
+  "description": "Lotus pool for the Sudharma court: a rectangular channel or round basin sunk below y=0, stepped edges, stone coping at floor level, a water surface prim whose level follows story_state (radiant: at the brim, drained: low) and lotus pads scattered on the water when radiant. Pivot: centre at floor level y=0; the pool floor is at y=-depth and the coping rises to coping_h.",
+  "parms": [
+    {
+      "name": "mode",
+      "label": "Basin Mode",
+      "type": "menu",
+      "default": 0,
+      "folder": "Shape",
+      "tooltip": "Rectangular channel (length x width) or round basin (radius)",
+      "menu": [
+        "rect",
+        "round"
+      ]
+    },
+    {
+      "name": "length",
+      "label": "Length",
+      "type": "float",
+      "default": 12.0,
+      "folder": "Shape",
+      "tooltip": "Rectangular mode: opening length along X, metres (inside the coping)",
+      "min": 3,
+      "max": 60
+    },
+    {
+      "name": "width",
+      "label": "Width",
+      "type": "float",
+      "default": 3.0,
+      "folder": "Shape",
+      "tooltip": "Rectangular mode: opening width along Z, metres (inside the coping)",
+      "min": 1.5,
+      "max": 20
+    },
+    {
+      "name": "radius",
+      "label": "Radius",
+      "type": "float",
+      "default": 4.0,
+      "folder": "Shape",
+      "tooltip": "Round mode: opening radius, metres (inside the coping)",
+      "min": 1,
+      "max": 20
+    },
+    {
+      "name": "depth",
+      "label": "Depth",
+      "type": "float",
+      "default": 1.2,
+      "folder": "Shape",
+      "tooltip": "Floor of the pool below y=0, metres",
+      "min": 0.3,
+      "max": 3
+    },
+    {
+      "name": "steps",
+      "label": "Step Count",
+      "type": "int",
+      "default": 3,
+      "folder": "Shape",
+      "tooltip": "Number of stepped ledges going down the edge",
+      "min": 0,
+      "max": 6
+    },
+    {
+      "name": "step_w",
+      "label": "Step Depth",
+      "type": "float",
+      "default": 0.3,
+      "folder": "Shape",
+      "tooltip": "Horizontal width of each step (reduced automatically if the pool is too small)",
+      "min": 0.1,
+      "max": 0.6
+    },
+    {
+      "name": "coping_w",
+      "label": "Coping Width",
+      "type": "float",
+      "default": 0.35,
+      "folder": "Shape",
+      "tooltip": "Width of the stone coping around the opening",
+      "min": 0.1,
+      "max": 1
+    },
+    {
+      "name": "coping_h",
+      "label": "Coping Height",
+      "type": "float",
+      "default": 0.15,
+      "folder": "Shape",
+      "tooltip": "Height of the coping above y=0",
+      "min": 0.05,
+      "max": 0.5
+    },
+    {
+      "name": "brim_gap",
+      "label": "Brim Gap",
+      "type": "float",
+      "default": 0.08,
+      "folder": "Detail",
+      "tooltip": "Radiant state: water surface this far below y=0",
+      "min": 0,
+      "max": 0.3
+    },
+    {
+      "name": "drain_frac",
+      "label": "Drained Level",
+      "type": "float",
+      "default": 0.8,
+      "folder": "Detail",
+      "tooltip": "Drained state: water surface at this fraction of the depth below y=0",
+      "min": 0.2,
+      "max": 0.9
+    },
+    {
+      "name": "pads",
+      "label": "Lotus Pads",
+      "type": "int",
+      "default": 12,
+      "folder": "Detail",
+      "tooltip": "Number of lotus pads scattered on the water (radiant state only)",
+      "min": 0,
+      "max": 60
+    },
+    {
+      "name": "pad_r",
+      "label": "Pad Radius",
+      "type": "float",
+      "default": 0.35,
+      "folder": "Detail",
+      "tooltip": "Average radius of a lotus pad, metres",
+      "min": 0.1,
+      "max": 0.8
+    },
+    {
+      "name": "divs",
+      "label": "Round Divisions",
+      "type": "int",
+      "default": 32,
+      "folder": "Detail",
+      "tooltip": "Segments around a round basin",
+      "min": 8,
+      "max": 64
+    },
+    {
+      "name": "bevel",
+      "label": "Bevel Edges",
+      "type": "toggle",
+      "default": 1,
+      "folder": "Detail",
+      "tooltip": "Bevel the coping and step blocks (rectangular mode)"
+    },
+    {
+      "name": "bevel_size",
+      "label": "Bevel Size",
+      "type": "float",
+      "default": 0.01,
+      "folder": "Detail",
+      "tooltip": "Bevel distance, metres",
+      "min": 0.001,
+      "max": 0.03
+    },
+    {
+      "name": "stone_mat",
+      "label": "Step Material",
+      "type": "menu",
+      "default": 0,
+      "folder": "Material",
+      "tooltip": "Material tag on steps and floor",
+      "menu": [
+        "sandstone",
+        "marble"
+      ]
+    },
+    {
+      "name": "coping_mat",
+      "label": "Coping Material",
+      "type": "menu",
+      "default": 0,
+      "folder": "Material",
+      "tooltip": "Material tag on the coping",
+      "menu": [
+        "sandstone",
+        "marble"
+      ]
+    },
+    {
+      "name": "story_state",
+      "label": "Story State",
+      "type": "menu",
+      "default": 0,
+      "folder": "State",
+      "tooltip": "Radiant: water at the brim with lotus pads. Drained: low water, no pads. Written to the detail attribute state",
+      "menu": [
+        "radiant",
+        "drained"
+      ]
+    },
+    {
+      "name": "detail",
+      "label": "Detail Level",
+      "type": "int",
+      "default": 1,
+      "folder": "Output",
+      "tooltip": "Written to the detail attribute lod",
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "seed",
+      "label": "Variation Seed",
+      "type": "int",
+      "default": 0,
+      "folder": "Output",
+      "tooltip": "Seed for pad placement and the per-primitive variation attribute",
+      "min": 0,
+      "max": 999
+    }
+  ],
+  "build": [
+    "Step size: effective step depth is min(step_w, (half of the smaller opening - 0.25)/steps); rise = depth/(steps+1)",
+    "Rectangular mode: for each step i (up to 6, switched on by steps) a ring of four boxes whose outer edge is inset i x step depth, top at -(i+1) x rise, bottom at -depth; floor slab of the remaining opening; coping ring of four boxes around the opening from -rise up to coping_h",
+    "Round mode: the same profile as line segments (treads, risers, coping faces) revolved around Y with divs segments; floor is a polygon disc",
+    "Water: one flat polygon at y = -brim_gap (radiant) or -depth x drain_frac (drained), shrunk to the step edge it meets",
+    "Lotus pads: when radiant, pads points scattered on the water shrunk by the pad margin, random pscale 0.7-1.3, a 10-sided flat disc of pad_r copied to each",
+    "Bevel rectangular blocks when bevel is on; normals with a 40 degree cusp; UV unwrap at world scale",
+    "Attributes: prim name (step, floor, coping, water, pad) and material, prim variation from seed, detail lod and state",
+    "Outputs: 0 render, 1 proxy (box or 8-sided tube of the outer footprint from -depth to coping_h), 2 collision (bounding box of render)"
+  ],
+  "outputs": [
+    {
+      "index": 0,
+      "name": "render"
+    },
+    {
+      "index": 1,
+      "name": "proxy"
+    },
+    {
+      "index": 2,
+      "name": "collision"
+    }
+  ],
+  "attributes": [
+    "name",
+    "material",
+    "variation",
+    "lod",
+    "state",
+    "uv",
+    "N"
+  ],
+  "budget": {
+    "render": 8000,
+    "proxy": 40,
+    "collision": 12
+  },
+  "tests": [
+    {
+      "id": "default",
+      "parms": {}
+    },
+    {
+      "id": "round_basin",
+      "parms": {
+        "mode": 1,
+        "radius": 5,
+        "steps": 4,
+        "step_w": 0.35,
+        "depth": 1.5,
+        "pads": 20,
+        "stone_mat": 1,
+        "coping_mat": 1
+      }
+    },
+    {
+      "id": "min",
+      "parms": {
+        "length": 3,
+        "width": 1.5,
+        "depth": 0.3,
+        "steps": 0,
+        "coping_w": 0.1,
+        "coping_h": 0.05,
+        "pads": 0,
+        "bevel": 0
+      }
+    },
+    {
+      "id": "max",
+      "parms": {
+        "length": 60,
+        "width": 20,
+        "depth": 3,
+        "steps": 6,
+        "step_w": 0.6,
+        "coping_w": 1,
+        "coping_h": 0.5,
+        "pads": 60,
+        "pad_r": 0.8,
+        "bevel_size": 0.03
+      }
+    },
+    {
+      "id": "drained_seed7",
+      "parms": {
+        "story_state": 1,
+        "seed": 7,
+        "detail": 2
+      }
+    }
+  ],
+  "hash": "a44527fc7a3d338f68549750e3c02543dc8af3ea"
+}

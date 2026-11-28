@@ -1,0 +1,259 @@
+{
+  "hda": "lk::pool_channel::1.0",
+  "spec_hash": "a44527fc7a3d338f68549750e3c02543dc8af3ea",
+  "pass": true,
+  "sets": [
+    {
+      "id": "default",
+      "pass": true,
+      "polys": {
+        "render": 567,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -6.35,
+        -1.3,
+        -1.85,
+        6.35,
+        0.15,
+        1.85
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 567
+        },
+        {
+          "check": "pivot_centre_floor_level",
+          "pass": true,
+          "measured": "x/z symmetric, top of coping at coping_h, pool floor at -depth"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "step",
+            "pad",
+            "coping",
+            "floor",
+            "water"
+          ]
+        },
+        {
+          "check": "water_level",
+          "pass": true,
+          "measured": "y=-0.08 at brim, 12 pads"
+        }
+      ],
+      "still": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/tests/lk_pool_channel_default.png"
+    },
+    {
+      "id": "round_basin",
+      "pass": true,
+      "polys": {
+        "render": 594,
+        "proxy": 14,
+        "collision": 6
+      },
+      "bbox": [
+        -5.35,
+        -1.5,
+        -5.35,
+        5.35,
+        0.15,
+        5.35
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 594
+        },
+        {
+          "check": "pivot_centre_floor_level",
+          "pass": true,
+          "measured": "x/z symmetric, top of coping at coping_h, pool floor at -depth"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "step",
+            "pad",
+            "coping",
+            "floor",
+            "water"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "marble",
+            "foliage",
+            "water"
+          ]
+        }
+      ],
+      "still": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/tests/lk_pool_channel_round.png"
+    },
+    {
+      "id": "min",
+      "pass": true,
+      "polys": {
+        "render": 31
+      },
+      "bbox": [
+        -1.6,
+        -0.4,
+        -0.85,
+        1.6,
+        0.05,
+        0.85
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 31
+        },
+        {
+          "check": "pivot_centre_floor_level",
+          "pass": true,
+          "measured": "x/z symmetric, top of coping at coping_h, pool floor at -depth"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "parts_off",
+          "pass": true,
+          "measured": "no steps, no pads"
+        }
+      ]
+    },
+    {
+      "id": "max",
+      "pass": true,
+      "polys": {
+        "render": 1455
+      },
+      "bbox": [
+        -31,
+        -3.1,
+        -11,
+        31,
+        0.5,
+        11
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 1455
+        },
+        {
+          "check": "pivot_centre_floor_level",
+          "pass": true,
+          "measured": "x/z symmetric, top of coping at coping_h, pool floor at -depth"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "pad",
+            "step",
+            "coping",
+            "floor",
+            "water"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drained_seed7",
+      "pass": true,
+      "polys": {
+        "render": 423
+      },
+      "bbox": [
+        -6.35,
+        -1.3,
+        -1.85,
+        6.35,
+        0.15,
+        1.85
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "detail_state",
+          "pass": true,
+          "measured": 1
+        },
+        {
+          "check": "detail_lod",
+          "pass": true,
+          "measured": 2
+        },
+        {
+          "check": "water_level",
+          "pass": true,
+          "measured": "y=-0.96, size 10.2 x 1.2"
+        },
+        {
+          "check": "pads_off",
+          "pass": true,
+          "measured": "no pad prims"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Pool is sunk below y=0 by design (floor at -depth), so min y is not 0.",
+    "Collision is a bounding box of the whole pool incl. its depth; a walkable-floor variant is not provided."
+  ]
+}

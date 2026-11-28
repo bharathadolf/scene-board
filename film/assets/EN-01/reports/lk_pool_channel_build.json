@@ -1,0 +1,17 @@
+{
+  "hda": "lk::pool_channel::1.0",
+  "spec_hash": "a44527fc7a3d338f68549750e3c02543dc8af3ea",
+  "node_count": 122,
+  "polys_default": 567,
+  "files": {
+    "working_hda": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_pool_channel_work_v001.hda",
+    "working_hip": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_pool_channel_work_v001.hip",
+    "released_hda": "$PROJ/templates/houdini/hda/nature/lk_pool_channel_1.0.hda"
+  },
+  "not_built": [
+    "help card (set_hda_section_content is not available in this MCP setup)",
+    "radiant/drained presets (state is a parameter)",
+    "pool sides below y=0 are solid rings; no outer wall below the coping",
+    "lotus pads are flat 10-sided discs, no petals or notches; pads may overlap each other"
+  ]
+}
