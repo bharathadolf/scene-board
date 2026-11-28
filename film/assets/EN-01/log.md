@@ -10,3 +10,7 @@
 | 2026-11-28 | T0005 | asset-hda-builder | lk::beam_cornice::1.0, 45 nodes |
 | 2026-11-28 | T0006 | asset-hda-tester | 5/5 sets pass |
 | 2026-11-28 | - | asset-publisher | lk_beam_cornice_1.0.hda released to templates |
+| 2026-11-28 | T0007 | asset-spec-writer | lk_ceiling_bay spec rev 1 |
+| 2026-11-28 | T0008 | asset-hda-builder | lk::ceiling_bay::1.0, 69 nodes |
+| 2026-11-28 | T0009 | asset-hda-tester | 5/5 sets pass |
+| 2026-11-28 | - | asset-publisher | lk_ceiling_bay_1.0.hda released to templates |

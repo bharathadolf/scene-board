@@ -1,0 +1,258 @@
+{
+  "operator": "lk::ceiling_bay::1.0",
+  "category": "architecture",
+  "label": "LK Ceiling Bay",
+  "revision": 1,
+  "description": "Corbelled lantern ceiling for one bay seen from below: 3-6 square frames stepping inward and up, each rotated 45 degrees from the last, sealed by a slab and closed by a hanging lotus medallion (petal rings). Pivot: bay centre, lowest frame bottom at y=0, built upward.",
+  "parms": [
+    {
+      "name": "bay_w",
+      "label": "Bay Width",
+      "type": "float",
+      "default": 6.0,
+      "folder": "Shape",
+      "tooltip": "Bay size along X, metres (outer frame)",
+      "min": 2,
+      "max": 12
+    },
+    {
+      "name": "bay_d",
+      "label": "Bay Depth",
+      "type": "float",
+      "default": 6.0,
+      "folder": "Shape",
+      "tooltip": "Bay size along Z, metres (outer frame); inner frames follow the smaller of width and depth",
+      "min": 2,
+      "max": 12
+    },
+    {
+      "name": "steps",
+      "label": "Step Count",
+      "type": "int",
+      "default": 4,
+      "folder": "Shape",
+      "tooltip": "Number of corbelled frames, each rotated 45 degrees from the last",
+      "min": 3,
+      "max": 6
+    },
+    {
+      "name": "step_h",
+      "label": "Step Height",
+      "type": "float",
+      "default": 0.35,
+      "folder": "Shape",
+      "tooltip": "Height of each frame step",
+      "min": 0.2,
+      "max": 0.8
+    },
+    {
+      "name": "band",
+      "label": "Frame Band",
+      "type": "float",
+      "default": 0.16,
+      "folder": "Shape",
+      "tooltip": "Width of each frame ring as a fraction of its side",
+      "min": 0.08,
+      "max": 0.3
+    },
+    {
+      "name": "petal_rings",
+      "label": "Petal Rings",
+      "type": "int",
+      "default": 2,
+      "folder": "Shape",
+      "tooltip": "Number of concentric petal rings in the lotus medallion",
+      "min": 1,
+      "max": 4
+    },
+    {
+      "name": "petals",
+      "label": "Petals Per Ring",
+      "type": "int",
+      "default": 12,
+      "folder": "Shape",
+      "tooltip": "Petals in each ring",
+      "min": 6,
+      "max": 24
+    },
+    {
+      "name": "drop",
+      "label": "Medallion Drop",
+      "type": "float",
+      "default": 0.5,
+      "folder": "Shape",
+      "tooltip": "How far the lotus hangs below the sealing slab (limited so nothing goes below y=0)",
+      "min": 0.1,
+      "max": 1.5
+    },
+    {
+      "name": "bevel",
+      "label": "Bevel Edges",
+      "type": "toggle",
+      "default": 1,
+      "folder": "Detail",
+      "tooltip": "Bevel the frame and slab blocks"
+    },
+    {
+      "name": "bevel_size",
+      "label": "Bevel Size",
+      "type": "float",
+      "default": 0.015,
+      "folder": "Detail",
+      "tooltip": "Bevel distance, metres",
+      "min": 0.001,
+      "max": 0.05
+    },
+    {
+      "name": "ceil_mat",
+      "label": "Frame Material",
+      "type": "menu",
+      "default": 0,
+      "folder": "Material",
+      "tooltip": "Material tag on frames and the sealing slab",
+      "menu": [
+        "sandstone",
+        "teak"
+      ]
+    },
+    {
+      "name": "medal_mat",
+      "label": "Medallion Material",
+      "type": "menu",
+      "default": 0,
+      "folder": "Material",
+      "tooltip": "Material tag on the lotus petals and boss",
+      "menu": [
+        "gold",
+        "crystal"
+      ]
+    },
+    {
+      "name": "story_state",
+      "label": "Story State",
+      "type": "menu",
+      "default": 0,
+      "folder": "State",
+      "tooltip": "Written to the detail attribute state for surfacing",
+      "menu": [
+        "radiant",
+        "drained"
+      ]
+    },
+    {
+      "name": "detail",
+      "label": "Detail Level",
+      "type": "int",
+      "default": 1,
+      "folder": "Output",
+      "tooltip": "Written to the detail attribute lod",
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "seed",
+      "label": "Variation Seed",
+      "type": "int",
+      "default": 0,
+      "folder": "Output",
+      "tooltip": "Seed for the per-primitive variation attribute",
+      "min": 0,
+      "max": 999
+    }
+  ],
+  "build": [
+    "Unit frame ring: four boxes forming a square ring of side 1, band width fraction band, height 1",
+    "Frames: up to 6 copies of the ring, each switched on by steps; frame 0 scaled to bay_w x bay_d, frame i scaled to min(bay_w,bay_d)*0.7071^i, step_h high, rotated 45*i degrees about Y, stacked from y=0",
+    "Seal: a thin slab the size of the last frame closing the top, rotated like the last frame",
+    "Medallion: central flattened boss plus petal_rings rings of flattened rhombus petals (tube with 4 columns scaled), petals per ring duplicated around Y, alternate rings offset by half a petal, inside the inscribed circle of the last frame opening, hanging down by drop (clamped so y stays above 0)",
+    "Bevel frames and slab when bevel is on; normals with a 40 degree cusp; UV unwrap at world scale",
+    "Attributes: prim name (frame, seal, petal, boss) and material, prim variation from seed, detail lod and state",
+    "Outputs: 0 render, 1 proxy (box of the bay footprint and full height), 2 collision (bounding box of render)"
+  ],
+  "outputs": [
+    {
+      "index": 0,
+      "name": "render"
+    },
+    {
+      "index": 1,
+      "name": "proxy"
+    },
+    {
+      "index": 2,
+      "name": "collision"
+    }
+  ],
+  "attributes": [
+    "name",
+    "material",
+    "variation",
+    "lod",
+    "state",
+    "uv",
+    "N"
+  ],
+  "budget": {
+    "render": 8000,
+    "proxy": 12,
+    "collision": 6
+  },
+  "tests": [
+    {
+      "id": "default",
+      "parms": {}
+    },
+    {
+      "id": "rect_bay",
+      "parms": {
+        "bay_w": 8.25,
+        "bay_d": 5.5,
+        "steps": 5,
+        "step_h": 0.4,
+        "petal_rings": 3,
+        "petals": 16,
+        "drop": 0.7,
+        "ceil_mat": 1,
+        "medal_mat": 1
+      }
+    },
+    {
+      "id": "min",
+      "parms": {
+        "bay_w": 2,
+        "bay_d": 2,
+        "steps": 3,
+        "step_h": 0.2,
+        "band": 0.08,
+        "petal_rings": 1,
+        "petals": 6,
+        "drop": 0.1,
+        "bevel": 0
+      }
+    },
+    {
+      "id": "max",
+      "parms": {
+        "bay_w": 12,
+        "bay_d": 12,
+        "steps": 6,
+        "step_h": 0.8,
+        "band": 0.3,
+        "petal_rings": 4,
+        "petals": 24,
+        "drop": 1.5,
+        "bevel_size": 0.05
+      }
+    },
+    {
+      "id": "drained_seed7",
+      "parms": {
+        "story_state": 1,
+        "seed": 7,
+        "detail": 2,
+        "steps": 3
+      }
+    }
+  ],
+  "hash": "45063f241b198a5bd1b431d6ddd6a90aa92364f6"
+}

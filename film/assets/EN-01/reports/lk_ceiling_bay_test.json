@@ -1,0 +1,274 @@
+{
+  "hda": "lk::ceiling_bay::1.0",
+  "spec_hash": "45063f241b198a5bd1b431d6ddd6a90aa92364f6",
+  "pass": true,
+  "sets": [
+    {
+      "id": "default",
+      "pass": true,
+      "polys": {
+        "render": 646,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -3,
+        0,
+        -3,
+        3,
+        1.4,
+        3
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 646
+        },
+        {
+          "check": "pivot_bay_centre",
+          "pass": true,
+          "measured": "min y 0, x/z centred on bay"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "frame",
+            "seal",
+            "petal",
+            "boss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rect_bay",
+      "pass": true,
+      "polys": {
+        "render": 894,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -4.125,
+        0,
+        -2.75,
+        4.125,
+        2.0,
+        2.75
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 894
+        },
+        {
+          "check": "pivot_bay_centre",
+          "pass": true,
+          "measured": "min y 0, x/z centred on bay"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "frame",
+            "seal",
+            "petal",
+            "boss"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "teak",
+            "crystal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "min",
+      "pass": true,
+      "polys": {
+        "render": 174,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -1,
+        0,
+        -1,
+        1,
+        0.6,
+        1
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 174
+        },
+        {
+          "check": "pivot_bay_centre",
+          "pass": true,
+          "measured": "min y 0, x/z centred on bay"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "frame",
+            "seal",
+            "petal",
+            "boss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "max",
+      "pass": true,
+      "polys": {
+        "render": 1286,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -6,
+        0,
+        -6,
+        6,
+        4.8,
+        6
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 1286
+        },
+        {
+          "check": "pivot_bay_centre",
+          "pass": true,
+          "measured": "min y 0, x/z centred on bay"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "frame",
+            "seal",
+            "petal",
+            "boss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drained_seed7",
+      "pass": true,
+      "polys": {
+        "render": 554,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -3,
+        0,
+        -3,
+        3,
+        1.05,
+        3
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 554
+        },
+        {
+          "check": "pivot_bay_centre",
+          "pass": true,
+          "measured": "min y 0, x/z centred on bay"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "frame",
+            "seal",
+            "petal",
+            "boss"
+          ]
+        },
+        {
+          "check": "detail_state",
+          "pass": true,
+          "measured": 1
+        },
+        {
+          "check": "detail_lod",
+          "pass": true,
+          "measured": 2
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Petal ring count uses duplicate with ncy = petals - 1 (Duplicate makes ncy extra copies).",
+    "Medallion drop is clamped so the lowest part stays above y=0; pivot is the bay centre with the lowest frame bottom at y=0."
+  ]
+}

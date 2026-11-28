@@ -1,0 +1,16 @@
+{
+  "hda": "lk::ceiling_bay::1.0",
+  "spec_hash": "45063f241b198a5bd1b431d6ddd6a90aa92364f6",
+  "node_count": 69,
+  "polys_default": 646,
+  "files": {
+    "working_hda": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_ceiling_bay_work_v001.hda",
+    "working_hip": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_ceiling_bay_work_v001.hip",
+    "released_hda": "$PROJ/templates/houdini/hda/architecture/lk_ceiling_bay_1.0.hda"
+  },
+  "not_built": [
+    "help card (set_hda_section_content is not available in this MCP setup)",
+    "frames are plain square rings; no corbel profile or per-step moulding",
+    "medallion petals are flat rhombus prisms, not curved lotus petals"
+  ]
+}
