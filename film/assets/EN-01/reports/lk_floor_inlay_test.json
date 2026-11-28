@@ -1,0 +1,283 @@
+{
+  "hda": "lk::floor_inlay::1.0",
+  "spec_hash": "d9d696f19ca09ee0f4235b0a47838690da14172d",
+  "pass": true,
+  "sets": [
+    {
+      "id": "default",
+      "pass": true,
+      "polys": {
+        "render": 4262,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -5.99,
+        -0.06,
+        -8,
+        5.99,
+        0,
+        8
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 4262
+        },
+        {
+          "check": "pivot_centre_top",
+          "pass": true,
+          "measured": "max y 0, x/z centred"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation wear lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "tile",
+            "inlay_band",
+            "inlay_pattern"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "marble",
+            "gold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nave_lozenge",
+      "pass": true,
+      "polys": {
+        "render": 3168,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -9.99,
+        -0.06,
+        -15,
+        9.99,
+        0,
+        15
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 3168
+        },
+        {
+          "check": "pivot_centre_top",
+          "pass": true,
+          "measured": "max y 0, x/z centred"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation wear lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "tile",
+            "inlay_band",
+            "inlay_pattern"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "sandstone",
+            "bronze"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "min",
+      "pass": true,
+      "polys": {
+        "render": 96,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -3.99,
+        -0.06,
+        -3.99,
+        3.99,
+        0,
+        3.99
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 96
+        },
+        {
+          "check": "pivot_centre_top",
+          "pass": true,
+          "measured": "max y 0, x/z centred"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation wear lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "tile"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "marble"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "max",
+      "pass": true,
+      "polys": {
+        "render": 5406,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -31.9,
+        -0.3,
+        -45,
+        31.9,
+        0,
+        45
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 5406
+        },
+        {
+          "check": "pivot_centre_top",
+          "pass": true,
+          "measured": "max y 0, x/z centred"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation wear lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "tile",
+            "inlay_band",
+            "inlay_pattern"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "marble",
+            "gold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drained_seed7",
+      "pass": true,
+      "polys": {
+        "render": 262,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -5.99,
+        -0.06,
+        -8,
+        5.99,
+        0,
+        8
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 262
+        },
+        {
+          "check": "pivot_centre_top",
+          "pass": true,
+          "measured": "max y 0, x/z centred"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation wear lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "tile",
+            "inlay_band"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "marble",
+            "gold"
+          ]
+        }
+      ]
+    }
+  ]
+}

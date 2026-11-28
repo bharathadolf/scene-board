@@ -99,9 +99,11 @@
     },
     "lk::floor_inlay": {
       "kind": "kit_hda",
-      "status": "not_started",
+      "status": "in_review",
       "decision": "build_as_planned",
-      "pass": 0
+      "pass": 1,
+      "version": "1.0",
+      "notes": "Built and released as 1.0, 5/5 test sets pass, 4262 render polys at defaults (12 x 16 m). Auto mode switches to flat quads in one mesh above 600 tiles: full 64 x 90 court at 1 m is 5406 polys. Tiles are bevelled boxes, aisle motif is chevron or lozenge; wear is a per-tile prim float."
     },
     "lk::jali": {
       "kind": "kit_hda",

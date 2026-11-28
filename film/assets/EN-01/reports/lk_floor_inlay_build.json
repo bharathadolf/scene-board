@@ -1,0 +1,18 @@
+{
+  "hda": "lk::floor_inlay::1.0",
+  "spec_hash": "d9d696f19ca09ee0f4235b0a47838690da14172d",
+  "node_count": 43,
+  "polys_default": 4262,
+  "files": {
+    "working_hda": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_floor_inlay_work_v001.hda",
+    "working_hip": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_floor_inlay_work_v001.hip",
+    "released_hda": "$PROJ/templates/houdini/hda/architecture/lk_floor_inlay_1.0.hda"
+  },
+  "not_built": [
+    "help card (set_hda_section_content is not available in this MCP setup)",
+    "tiles are plain bevelled boxes (or flat quads in heavy mode); no paving pattern, cracks or wear geometry, wear is only a prim float",
+    "chevron is two skewed boxes, lozenge a four-sided prism; no lotus motif",
+    "aisle band is the full length of the tile area, no end caps or border line",
+    "budget: full 64 x 90 court at 1 m tile is 5406 polys in flat-quad mode; below about 1 m tile it exceeds 8000"
+  ]
+}

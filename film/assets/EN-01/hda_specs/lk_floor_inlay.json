@@ -1,0 +1,275 @@
+{
+  "operator": "lk::floor_inlay::1.0",
+  "category": "architecture",
+  "label": "LK Floor Inlay",
+  "revision": 1,
+  "description": "Hall floor: square thin tiles on a grid with a joint gap, either side of a gold inlay aisle band running along Z with a repeating chevron or lozenge motif. Per-tile prim float wear for drained shading. Pivot: floor centre, top surface at y=0. Heavy floors switch from solid bevelled tiles to a single mesh of flat quads with gaps.",
+  "parms": [
+    {
+      "name": "width",
+      "label": "Width",
+      "type": "float",
+      "default": 12.0,
+      "folder": "Shape",
+      "tooltip": "Floor size along X, metres (64 for the full court)",
+      "min": 8,
+      "max": 64
+    },
+    {
+      "name": "depth",
+      "label": "Depth",
+      "type": "float",
+      "default": 16.0,
+      "folder": "Shape",
+      "tooltip": "Floor size along Z, metres (90 for the full court)",
+      "min": 8,
+      "max": 100
+    },
+    {
+      "name": "tile",
+      "label": "Tile Size",
+      "type": "float",
+      "default": 1.0,
+      "folder": "Shape",
+      "tooltip": "Edge length of one square tile incl. gap; shrunk automatically so each side of the aisle holds at least 4 columns. Keep at 1 m or more on big floors to stay in budget",
+      "min": 0.25,
+      "max": 4
+    },
+    {
+      "name": "gap",
+      "label": "Tile Gap",
+      "type": "float",
+      "default": 0.02,
+      "folder": "Shape",
+      "tooltip": "Joint width between tiles, metres",
+      "min": 0,
+      "max": 0.2
+    },
+    {
+      "name": "thick",
+      "label": "Tile Thickness",
+      "type": "float",
+      "default": 0.06,
+      "folder": "Shape",
+      "tooltip": "Slab thickness below the top surface (y=0)",
+      "min": 0.02,
+      "max": 0.3
+    },
+    {
+      "name": "aisle",
+      "label": "Aisle Width",
+      "type": "float",
+      "default": 2.0,
+      "folder": "Shape",
+      "tooltip": "Width of the gold inlay band down the centre along Z; 0 removes it",
+      "min": 0,
+      "max": 6
+    },
+    {
+      "name": "pattern",
+      "label": "Inlay Pattern",
+      "type": "menu",
+      "default": 0,
+      "folder": "Detail",
+      "tooltip": "Repeating motif laid along the aisle band",
+      "menu": [
+        "chevron",
+        "lozenge",
+        "none"
+      ],
+      "disable_when": "aisle < 0.05"
+    },
+    {
+      "name": "tile_mode",
+      "label": "Tile Mode",
+      "type": "menu",
+      "default": 0,
+      "folder": "Detail",
+      "tooltip": "auto: solid tiles up to the solid limit, otherwise flat quads in one mesh; solid: bevelled thin boxes; flat: one quad per tile",
+      "menu": [
+        "auto",
+        "solid",
+        "flat"
+      ]
+    },
+    {
+      "name": "solid_limit",
+      "label": "Solid Tile Limit",
+      "type": "int",
+      "default": 600,
+      "folder": "Detail",
+      "tooltip": "Auto mode uses solid tiles up to this many tiles, beyond it one flat quad per tile",
+      "min": 0,
+      "max": 5000,
+      "disable_when": "tile_mode != 0"
+    },
+    {
+      "name": "bevel",
+      "label": "Bevel Edges",
+      "type": "toggle",
+      "default": 1,
+      "folder": "Detail",
+      "tooltip": "Bevel the solid tile edges",
+      "disable_when": "tile_mode == 2"
+    },
+    {
+      "name": "bevel_size",
+      "label": "Bevel Size",
+      "type": "float",
+      "default": 0.01,
+      "folder": "Detail",
+      "tooltip": "Bevel distance, metres (clamped under half the thickness)",
+      "min": 0.001,
+      "max": 0.05,
+      "disable_when": "bevel == 0 || tile_mode == 2"
+    },
+    {
+      "name": "tile_mat",
+      "label": "Tile Material",
+      "type": "menu",
+      "default": 0,
+      "folder": "Material",
+      "tooltip": "Material tag on the floor tiles",
+      "menu": [
+        "marble",
+        "sandstone"
+      ]
+    },
+    {
+      "name": "inlay_mat",
+      "label": "Inlay Material",
+      "type": "menu",
+      "default": 0,
+      "folder": "Material",
+      "tooltip": "Material tag on the aisle band and pattern",
+      "menu": [
+        "gold",
+        "bronze"
+      ],
+      "disable_when": "aisle < 0.05"
+    },
+    {
+      "name": "story_state",
+      "label": "Story State",
+      "type": "menu",
+      "default": 0,
+      "folder": "State",
+      "tooltip": "Written to the detail attribute state for surfacing",
+      "menu": [
+        "radiant",
+        "drained"
+      ]
+    },
+    {
+      "name": "detail",
+      "label": "Detail Level",
+      "type": "int",
+      "default": 1,
+      "folder": "Output",
+      "tooltip": "Written to the detail attribute lod",
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "seed",
+      "label": "Variation Seed",
+      "type": "int",
+      "default": 0,
+      "folder": "Output",
+      "tooltip": "Seed for the per-tile wear and per-primitive variation",
+      "min": 0,
+      "max": 999
+    }
+  ],
+  "build": [
+    "Tile size is clamped so each side of the aisle holds at least 4 columns; columns fill each side outward from the aisle edge, rows fill Z from the centre",
+    "Tile centre points from two grids (left and right of the aisle); a per-point random wear is promoted to a primitive float so every prim of a tile shares one value",
+    "Tile shape switch: bevelled thin box (solid) or a single flat quad (flat); auto picks solid up to solid_limit tiles; copytopoints puts one on every point",
+    "Aisle band: gold box of aisle width under the top surface; motif (two skewed arm boxes for chevron, a four-sided prism for lozenge) copied along a line of points at one band width pitch, top flush at y=0",
+    "Normals with a 40 degree cusp, UV unwrap at world scale; prim name (tile, inlay_band, inlay_pattern), material, variation, wear; detail lod and state",
+    "Outputs: 0 render, 1 proxy (one slab over the tiled area), 2 collision (bounding box of render)",
+    "Budget: 8000 render polys. Defaults 12 x 16 at 1 m = 160 solid tiles; the full 64 x 90 court at 1 m switches to ~5.2k flat quads. Below about 1 m tile on the full court the budget is exceeded"
+  ],
+  "outputs": [
+    {
+      "index": 0,
+      "name": "render"
+    },
+    {
+      "index": 1,
+      "name": "proxy"
+    },
+    {
+      "index": 2,
+      "name": "collision"
+    }
+  ],
+  "attributes": [
+    "name",
+    "material",
+    "variation",
+    "wear",
+    "lod",
+    "state",
+    "uv",
+    "N"
+  ],
+  "budget": {
+    "render": 8000,
+    "proxy": 12,
+    "collision": 6
+  },
+  "tests": [
+    {
+      "id": "default",
+      "parms": {}
+    },
+    {
+      "id": "nave_lozenge",
+      "parms": {
+        "width": 20,
+        "depth": 30,
+        "tile": 2,
+        "aisle": 4,
+        "pattern": 1,
+        "inlay_mat": 1,
+        "tile_mat": 1
+      }
+    },
+    {
+      "id": "min",
+      "parms": {
+        "width": 8,
+        "depth": 8,
+        "tile": 4,
+        "aisle": 0,
+        "pattern": 2,
+        "bevel": 0,
+        "gap": 0
+      }
+    },
+    {
+      "id": "max",
+      "parms": {
+        "width": 64,
+        "depth": 90,
+        "tile": 1,
+        "aisle": 6,
+        "thick": 0.3,
+        "gap": 0.2,
+        "bevel_size": 0.05
+      }
+    },
+    {
+      "id": "drained_seed7",
+      "parms": {
+        "story_state": 1,
+        "seed": 7,
+        "detail": 2,
+        "tile_mode": 2,
+        "pattern": 0
+      }
+    }
+  ],
+  "hash": "d9d696f19ca09ee0f4235b0a47838690da14172d"
+}
