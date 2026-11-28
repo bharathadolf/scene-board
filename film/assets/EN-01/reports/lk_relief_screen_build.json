@@ -1,0 +1,17 @@
+{
+  "hda": "lk::relief_screen::1.0",
+  "spec_hash": "d3f724b3b6ac7e12133cd1a02c7cc32c84f08a12",
+  "node_count": 34,
+  "polys_default": 4042,
+  "files": {
+    "working_hda": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_relief_screen_work_v001.hda",
+    "working_hip": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_relief_screen_work_v001.hip",
+    "released_hda": "$PROJ/templates/houdini/hda/architecture/lk_relief_screen_1.0.hda"
+  },
+  "not_built": [
+    "help card (set_hda_section_content is not available in this MCP setup)",
+    "relief is plain fBm noise from a mountain SOP, not carved figures; it is not faded at panel edges and is not centred on its base plane (sits about 0 to -0.23 m at defaults, always behind the frame front)",
+    "panels are open single-sided grids recessed in the frame; no back skin, so the screen reads as open from behind",
+    "the frame outer bars sit inside the overall width and height, so panel pitch is (total - frame width) / count, slightly under panel width"
+  ]
+}

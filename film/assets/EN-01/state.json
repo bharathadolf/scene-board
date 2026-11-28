@@ -83,9 +83,11 @@
     },
     "lk::relief_screen": {
       "kind": "kit_hda",
-      "status": "not_started",
+      "status": "in_review",
       "decision": "build_as_planned",
-      "pass": 0
+      "pass": 1,
+      "version": "1.0",
+      "notes": "Built and released as 1.0, 5/5 test sets pass, 4042 render polys at defaults (6 x 2 panels, 60 x 16 x 1.2 m). Frame bars plus noise-relief panels with prim panel_id (frame -1). Relief is placeholder fBm, no carving."
     },
     "lk::torana": {
       "kind": "kit_hda",

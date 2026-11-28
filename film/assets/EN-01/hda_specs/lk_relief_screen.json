@@ -1,0 +1,277 @@
+{
+  "operator": "lk::relief_screen::1.0",
+  "category": "architecture",
+  "label": "LK Relief Screen",
+  "revision": 1,
+  "description": "Back screen as a grid of framed panels: a frame of bars around and between panels, each panel a subdivided grid displaced by noise as a relief placeholder, with prim int panel_id for a later displacement map. Default 60 x 16 x 1.2 m matches the blockout back screen. Pivot: bottom centre at y=0, screen in the XY plane, depth along Z centred.",
+  "parms": [
+    {
+      "name": "columns",
+      "label": "Columns",
+      "type": "int",
+      "default": 6,
+      "folder": "Shape",
+      "tooltip": "Number of framed panels across",
+      "min": 1,
+      "max": 16
+    },
+    {
+      "name": "rows",
+      "label": "Rows",
+      "type": "int",
+      "default": 2,
+      "folder": "Shape",
+      "tooltip": "Number of framed panels up",
+      "min": 1,
+      "max": 6
+    },
+    {
+      "name": "panel_w",
+      "label": "Panel Width",
+      "type": "float",
+      "default": 10.0,
+      "folder": "Shape",
+      "tooltip": "Pitch of one panel across, metres; total width is columns x panel width",
+      "min": 1,
+      "max": 20
+    },
+    {
+      "name": "panel_h",
+      "label": "Panel Height",
+      "type": "float",
+      "default": 8.0,
+      "folder": "Shape",
+      "tooltip": "Pitch of one panel up, metres; total height is rows x panel height. The screen stands on y=0",
+      "min": 1,
+      "max": 16
+    },
+    {
+      "name": "frame_w",
+      "label": "Frame Width",
+      "type": "float",
+      "default": 0.4,
+      "folder": "Shape",
+      "tooltip": "Width of the frame bars between and around panels, metres (limited to 30 percent of the smaller panel side)",
+      "min": 0.05,
+      "max": 2
+    },
+    {
+      "name": "frame_d",
+      "label": "Frame Depth",
+      "type": "float",
+      "default": 1.2,
+      "folder": "Shape",
+      "tooltip": "Depth of the frame bars along Z, metres; the screen is centred on z=0",
+      "min": 0.1,
+      "max": 3
+    },
+    {
+      "name": "relief",
+      "label": "Relief Depth",
+      "type": "float",
+      "default": 0.3,
+      "folder": "Detail",
+      "tooltip": "Height of the noise relief on each panel, metres (limited to 80 percent of the frame depth); panels sit slightly behind the front of the frame",
+      "min": 0,
+      "max": 1.5
+    },
+    {
+      "name": "relief_size",
+      "label": "Relief Feature Size",
+      "type": "float",
+      "default": 1.5,
+      "folder": "Detail",
+      "tooltip": "Size of the noise features of the relief, metres",
+      "min": 0.2,
+      "max": 6,
+      "disable_when": "relief == 0"
+    },
+    {
+      "name": "res",
+      "label": "Panel Resolution",
+      "type": "float",
+      "default": 2.0,
+      "folder": "Detail",
+      "tooltip": "Grid divisions per metre on each panel. High values with many panels exceed the poly budget",
+      "min": 0.5,
+      "max": 4
+    },
+    {
+      "name": "bevel",
+      "label": "Bevel Frame",
+      "type": "toggle",
+      "default": 1,
+      "folder": "Detail",
+      "tooltip": "Bevel the frame bars"
+    },
+    {
+      "name": "bevel_size",
+      "label": "Bevel Size",
+      "type": "float",
+      "default": 0.03,
+      "folder": "Detail",
+      "tooltip": "Bevel distance, metres (limited to 30 percent of the frame width)",
+      "min": 0.002,
+      "max": 0.2,
+      "disable_when": "bevel == 0"
+    },
+    {
+      "name": "panel_mat",
+      "label": "Panel Material",
+      "type": "menu",
+      "default": 0,
+      "folder": "Material",
+      "tooltip": "Material tag on the relief panels",
+      "menu": [
+        "sandstone",
+        "gold",
+        "marble"
+      ]
+    },
+    {
+      "name": "frame_mat",
+      "label": "Frame Material",
+      "type": "menu",
+      "default": 0,
+      "folder": "Material",
+      "tooltip": "Material tag on the frame",
+      "menu": [
+        "sandstone",
+        "teak",
+        "marble"
+      ]
+    },
+    {
+      "name": "story_state",
+      "label": "Story State",
+      "type": "menu",
+      "default": 0,
+      "folder": "State",
+      "tooltip": "Written to the detail attribute state for surfacing",
+      "menu": [
+        "radiant",
+        "drained"
+      ]
+    },
+    {
+      "name": "detail",
+      "label": "Detail Level",
+      "type": "int",
+      "default": 1,
+      "folder": "Output",
+      "tooltip": "Written to the detail attribute lod",
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "seed",
+      "label": "Noise Seed",
+      "type": "int",
+      "default": 0,
+      "folder": "Output",
+      "tooltip": "Seed for the relief noise and the per-primitive variation attribute",
+      "min": 0,
+      "max": 999
+    }
+  ],
+  "build": [
+    "Frame: horizontal bars (rows+1) as one box copied to a line of points, vertical bars (columns+1 per row) as one box copied to a point grid, optional bevel; outer bars sit inside the overall width and height",
+    "Panels: one subdivided grid per opening copied to a point grid (one point per panel, carrying panel_id), recessed behind the frame front, displaced by noise (mountain) along Z for the relief",
+    "panel_id point attribute promoted to a primitive int (frame prims get -1); prim name (frame, relief), material (frame_mat, panel_mat), variation; detail lod and state",
+    "Normals with 40 degree cusp, UV unwrap at world scale",
+    "Outputs: 0 render, 1 proxy (one box), 2 collision (bounding box of render)",
+    "Budget: 8000 render polys; default 6 x 2 panels of 10 x 8 m (60 x 16 m)"
+  ],
+  "outputs": [
+    {
+      "index": 0,
+      "name": "render"
+    },
+    {
+      "index": 1,
+      "name": "proxy"
+    },
+    {
+      "index": 2,
+      "name": "collision"
+    }
+  ],
+  "attributes": [
+    "name",
+    "material",
+    "variation",
+    "panel_id",
+    "lod",
+    "state",
+    "uv",
+    "N"
+  ],
+  "budget": {
+    "render": 8000,
+    "proxy": 12,
+    "collision": 6
+  },
+  "tests": [
+    {
+      "id": "default",
+      "parms": {}
+    },
+    {
+      "id": "min",
+      "parms": {
+        "columns": 1,
+        "rows": 1,
+        "panel_w": 1,
+        "panel_h": 1,
+        "frame_w": 0.05,
+        "frame_d": 0.1,
+        "relief": 0,
+        "res": 0.5,
+        "bevel": 0
+      }
+    },
+    {
+      "id": "max",
+      "parms": {
+        "columns": 8,
+        "rows": 3,
+        "panel_w": 8,
+        "panel_h": 6,
+        "frame_w": 1,
+        "frame_d": 2,
+        "relief": 1.5,
+        "relief_size": 3,
+        "res": 2,
+        "bevel_size": 0.1
+      }
+    },
+    {
+      "id": "gold_teak_seed7",
+      "parms": {
+        "columns": 4,
+        "rows": 3,
+        "panel_w": 6,
+        "panel_h": 5,
+        "panel_mat": 1,
+        "frame_mat": 1,
+        "seed": 7,
+        "res": 3
+      }
+    },
+    {
+      "id": "drained_detail2",
+      "parms": {
+        "story_state": 1,
+        "detail": 2,
+        "columns": 3,
+        "rows": 4,
+        "panel_w": 5,
+        "panel_h": 4,
+        "panel_mat": 2,
+        "frame_mat": 2,
+        "relief": 0.6
+      }
+    }
+  ],
+  "hash": "d3f724b3b6ac7e12133cd1a02c7cc32c84f08a12"
+}

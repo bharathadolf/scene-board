@@ -1,0 +1,278 @@
+{
+  "hda": "lk::relief_screen::1.0",
+  "spec_hash": "d3f724b3b6ac7e12133cd1a02c7cc32c84f08a12",
+  "pass": true,
+  "sets": [
+    {
+      "id": "default",
+      "pass": true,
+      "polys": {
+        "render": 4042,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -30,
+        0,
+        -0.6,
+        30,
+        16,
+        0.6
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 4042
+        },
+        {
+          "check": "pivot_bottom_centre",
+          "pass": true,
+          "measured": "min y 0, x/z centred"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation panel_id lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "frame",
+            "relief"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "sandstone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "min",
+      "pass": true,
+      "polys": {
+        "render": 25,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -0.5,
+        0,
+        -0.05,
+        0.5,
+        1,
+        0.05
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 25
+        },
+        {
+          "check": "pivot_bottom_centre",
+          "pass": true,
+          "measured": "min y 0, x/z centred"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation panel_id lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "frame",
+            "relief"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "sandstone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "max",
+      "pass": true,
+      "polys": {
+        "render": 4166,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -32,
+        0,
+        -1,
+        32,
+        18,
+        1
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 4166
+        },
+        {
+          "check": "pivot_bottom_centre",
+          "pass": true,
+          "measured": "min y 0, x/z centred"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation panel_id lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "frame",
+            "relief"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "sandstone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gold_teak_seed7",
+      "pass": true,
+      "polys": {
+        "render": 3350,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -12,
+        0,
+        -0.6,
+        12,
+        15,
+        0.6
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 3350
+        },
+        {
+          "check": "pivot_bottom_centre",
+          "pass": true,
+          "measured": "min y 0, x/z centred"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation panel_id lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "frame",
+            "relief"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "gold",
+            "teak"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drained_detail2",
+      "pass": true,
+      "polys": {
+        "render": 1302,
+        "proxy": 6,
+        "collision": 6
+      },
+      "bbox": [
+        -7.5,
+        0,
+        -0.6,
+        7.5,
+        16,
+        0.6
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 1302
+        },
+        {
+          "check": "pivot_bottom_centre",
+          "pass": true,
+          "measured": "min y 0, x/z centred"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation panel_id lod state uv N"
+        },
+        {
+          "check": "names",
+          "pass": true,
+          "measured": [
+            "frame",
+            "relief"
+          ]
+        },
+        {
+          "check": "materials",
+          "pass": true,
+          "measured": [
+            "marble"
+          ]
+        }
+      ]
+    }
+  ]
+}

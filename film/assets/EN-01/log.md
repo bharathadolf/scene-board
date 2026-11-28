@@ -42,3 +42,7 @@
 | 2026-11-28 | - | asset-hda-builder | lk::throne_canopy::1.0, 119 nodes |
 | 2026-11-28 | - | asset-hda-tester | 5/5 sets pass |
 | 2026-11-28 | - | asset-publisher | lk_throne_canopy_1.0.hda released to templates |
+| 2026-11-28 | - | asset-spec-writer | lk_relief_screen spec rev 1 |
+| 2026-11-28 | - | asset-hda-builder | lk::relief_screen::1.0, 34 nodes |
+| 2026-11-28 | - | asset-hda-tester | 5/5 sets pass |
+| 2026-11-28 | - | asset-publisher | lk_relief_screen_1.0.hda released to templates |
