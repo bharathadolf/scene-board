@@ -1,0 +1,18 @@
+{
+  "hda": "lk::planter_tree::1.0",
+  "spec_hash": "528d3a50e8b2e813c4969e8b2e059c767a22109e",
+  "node_count": 67,
+  "polys_default": 2592,
+  "files": {
+    "working_hda": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_planter_tree_work_v001.hda",
+    "working_hip": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_planter_tree_work_v001.hip",
+    "released_hda": "$PROJ/templates/houdini/hda/nature/lk_planter_tree_1.0.hda"
+  },
+  "not_built": [
+    "help card (set_hda_section_content is not available in this MCP setup)",
+    "trunk is a tapered tube (not a sweep along a curve) and branches are straight tapered tubes",
+    "canopy clusters are overlapping noisy spheres; no leaf cards",
+    "streamers are thin 4-sided tubes hung from points under the canopy, no flower beads",
+    "branch directions are random per seed, so the silhouette is slightly off-centre (a few tenths of a metre)"
+  ]
+}

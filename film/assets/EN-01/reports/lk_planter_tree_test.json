@@ -1,0 +1,207 @@
+{
+  "hda": "lk::planter_tree::1.0",
+  "spec_hash": "528d3a50e8b2e813c4969e8b2e059c767a22109e",
+  "pass": true,
+  "sets": [
+    {
+      "id": "default",
+      "pass": true,
+      "polys": {
+        "render": 2592,
+        "proxy": 46,
+        "collision": 12
+      },
+      "bbox": [
+        -2.33,
+        0.0,
+        -2.64,
+        2.89,
+        7.09,
+        2.29
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 2592
+        },
+        {
+          "check": "pivot_planter_centre_floor",
+          "pass": true,
+          "measured": "min y 0, planter centred, canopy within 0.3 m of centred"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        }
+      ]
+    },
+    {
+      "id": "asoka_tall",
+      "pass": true,
+      "polys": {
+        "render": 3040,
+        "proxy": 46,
+        "collision": 12
+      },
+      "bbox": [
+        -0.9,
+        0.0,
+        -0.86,
+        1.05,
+        10.0,
+        0.93
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 3040
+        },
+        {
+          "check": "pivot_planter_centre_floor",
+          "pass": true,
+          "measured": "min y 0, columnar canopy, top at height 10"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        }
+      ]
+    },
+    {
+      "id": "min",
+      "pass": true,
+      "polys": {
+        "render": 660,
+        "proxy": 46,
+        "collision": 12
+      },
+      "bbox": [
+        -0.54,
+        0.0,
+        -0.58,
+        0.45,
+        2.49,
+        0.55
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 660
+        },
+        {
+          "check": "pivot_planter_centre_floor",
+          "pass": true,
+          "measured": "min y 0, planter centred; bloom 0 and streamers 0 give no blossom or streamer prims"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        }
+      ]
+    },
+    {
+      "id": "max",
+      "pass": true,
+      "polys": {
+        "render": 10928,
+        "proxy": 46,
+        "collision": 12
+      },
+      "bbox": [
+        -7.34,
+        0.0,
+        -7.03,
+        8.37,
+        20.28,
+        6.6
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 10928
+        },
+        {
+          "check": "pivot_planter_centre_floor",
+          "pass": true,
+          "measured": "min y 0, 11k polys under 15k budget"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        }
+      ]
+    },
+    {
+      "id": "drained_seed7",
+      "pass": true,
+      "polys": {
+        "render": 216,
+        "proxy": 46,
+        "collision": 12
+      },
+      "bbox": [
+        -1.62,
+        0.0,
+        -1.75,
+        1.66,
+        5.59,
+        1.54
+      ],
+      "checks": [
+        {
+          "check": "no_cook_errors",
+          "pass": true,
+          "measured": 0
+        },
+        {
+          "check": "within_budget",
+          "pass": true,
+          "measured": 216
+        },
+        {
+          "check": "pivot_planter_centre_floor",
+          "pass": true,
+          "measured": "min y 0, bare trunk and branches only, no canopy, blossom or streamer prims, lod 2 state 1 marble planter"
+        },
+        {
+          "check": "attributes",
+          "pass": true,
+          "measured": "name material variation lod state uv N"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Collision is the planter box plus a trunk box (12 prims), not the canopy, so characters can walk under it.",
+    "Random branch directions make the bounds a few tenths of a metre off-centre in x/z; the planter is exactly centred.",
+    "Canopy noise can lift the top up to about 0.1 m above the height parm."
+  ]
+}

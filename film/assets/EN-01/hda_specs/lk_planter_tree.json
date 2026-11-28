@@ -1,0 +1,277 @@
+{
+  "operator": "lk::planter_tree::1.0",
+  "category": "nature",
+  "label": "LK Planter Tree",
+  "revision": 1,
+  "description": "Stone planter with a procedural tree for the Sudharma court: kalpavriksha (broad dome with hanging streamers), asoka (tall narrow column) or flowering (round, blossom-heavy). Tapered trunk, 4-10 branches copied onto points up the trunk, noisy sphere canopy clusters at the branch tips, blossoms scattered on the canopy. Radiant: full canopy; drained: bare trunk and branches. Pivot: planter centre at y=0.",
+  "parms": [
+    {
+      "name": "species",
+      "label": "Species",
+      "type": "menu",
+      "default": 0,
+      "folder": "Shape",
+      "tooltip": "kalpavriksha: broad dome with hanging streamers; asoka: tall narrow columnar; flowering: round and blossom-heavy",
+      "menu": [
+        "kalpavriksha",
+        "asoka",
+        "flowering"
+      ]
+    },
+    {
+      "name": "height",
+      "label": "Tree Height",
+      "type": "float",
+      "default": 7.0,
+      "folder": "Shape",
+      "tooltip": "Floor to the top of the canopy, metres, planter included",
+      "min": 2,
+      "max": 20
+    },
+    {
+      "name": "canopy_r",
+      "label": "Canopy Radius",
+      "type": "float",
+      "default": 2.2,
+      "folder": "Shape",
+      "tooltip": "Canopy radius for a full-width species; asoka uses 40 percent, flowering 80 percent of it",
+      "min": 0.5,
+      "max": 8
+    },
+    {
+      "name": "trunk_r",
+      "label": "Trunk Radius",
+      "type": "float",
+      "default": 0.22,
+      "folder": "Shape",
+      "tooltip": "Trunk radius at the base (tapers to about a third at the crown)",
+      "min": 0.05,
+      "max": 1
+    },
+    {
+      "name": "branches",
+      "label": "Branch Count",
+      "type": "int",
+      "default": 6,
+      "folder": "Shape",
+      "tooltip": "Branches leaving the upper trunk, each ending in a canopy cluster",
+      "min": 4,
+      "max": 10
+    },
+    {
+      "name": "planter_w",
+      "label": "Planter Width",
+      "type": "float",
+      "default": 2.0,
+      "folder": "Shape",
+      "tooltip": "Outer width of the square stone planter",
+      "min": 0.8,
+      "max": 6
+    },
+    {
+      "name": "planter_h",
+      "label": "Planter Height",
+      "type": "float",
+      "default": 0.6,
+      "folder": "Shape",
+      "tooltip": "Planter height; the tree starts here",
+      "min": 0.2,
+      "max": 2
+    },
+    {
+      "name": "wall",
+      "label": "Planter Wall",
+      "type": "float",
+      "default": 0.18,
+      "folder": "Shape",
+      "tooltip": "Planter wall thickness",
+      "min": 0.05,
+      "max": 0.5
+    },
+    {
+      "name": "bloom",
+      "label": "Bloom Amount",
+      "type": "int",
+      "default": 60,
+      "folder": "Detail",
+      "tooltip": "Blossom count on the canopy (kalpavriksha and asoka get 40 percent of it); only when radiant",
+      "min": 0,
+      "max": 300,
+      "disable_when": "story_state == 1"
+    },
+    {
+      "name": "streamers",
+      "label": "Streamers",
+      "type": "int",
+      "default": 24,
+      "folder": "Detail",
+      "tooltip": "Hanging garland-like streamers under the canopy (kalpavriksha only, radiant only)",
+      "min": 0,
+      "max": 60,
+      "disable_when": "species != 0 || story_state == 1"
+    },
+    {
+      "name": "bevel",
+      "label": "Bevel Planter",
+      "type": "toggle",
+      "default": 1,
+      "folder": "Detail",
+      "tooltip": "Bevel the planter blocks"
+    },
+    {
+      "name": "bevel_size",
+      "label": "Bevel Size",
+      "type": "float",
+      "default": 0.02,
+      "folder": "Detail",
+      "tooltip": "Bevel distance, metres",
+      "min": 0.001,
+      "max": 0.05,
+      "disable_when": "bevel == 0"
+    },
+    {
+      "name": "planter_mat",
+      "label": "Planter Material",
+      "type": "menu",
+      "default": 0,
+      "folder": "Material",
+      "tooltip": "Material tag on the planter",
+      "menu": [
+        "sandstone",
+        "marble"
+      ]
+    },
+    {
+      "name": "story_state",
+      "label": "Story State",
+      "type": "menu",
+      "default": 0,
+      "folder": "State",
+      "tooltip": "Radiant: full canopy, blossoms and streamers. Drained: bare branches only. Written to the detail attribute state",
+      "menu": [
+        "radiant",
+        "drained"
+      ]
+    },
+    {
+      "name": "detail",
+      "label": "Detail Level",
+      "type": "int",
+      "default": 1,
+      "folder": "Output",
+      "tooltip": "Written to the detail attribute lod; also sets the canopy sphere resolution",
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "seed",
+      "label": "Variation Seed",
+      "type": "int",
+      "default": 0,
+      "folder": "Output",
+      "tooltip": "Seed for branch directions, cluster sizes, blossom and streamer placement and the per-primitive variation attribute",
+      "min": 0,
+      "max": 999
+    }
+  ],
+  "build": [
+    "Derived values (CALC): trunk height share, canopy width, canopy half-height, canopy centre, branch tilt range, branch length and cluster radius by species",
+    "Planter: four wall boxes, a rim and a soil slab; bevel toggle",
+    "Trunk: tapered tube from the planter up to the canopy centre",
+    "Branches: points along the upper trunk with random upward-biased N, a tapered tube copied onto each (copytopoints); peak along N gives the tip points",
+    "Canopy: a flattened sphere plus one noisy sphere cluster per branch tip (random pscale), merged and displaced by mountain::2.0; empty when drained",
+    "Blossoms: small spheres copied onto points scattered on the canopy surface; radiant only",
+    "Streamers: thin tubes hung from scattered points under the canopy; kalpavriksha and radiant only",
+    "Normals with a 40 degree cusp, UV unwrap at world scale; prim name (planter, soil, trunk, branch, canopy, blossom, streamer), material, variation; detail lod and state",
+    "Outputs: 0 render, 1 proxy (planter box, trunk tube, canopy ellipsoid), 2 collision (planter box and trunk box)",
+    "Budget: 15000 render polys"
+  ],
+  "outputs": [
+    {
+      "index": 0,
+      "name": "render"
+    },
+    {
+      "index": 1,
+      "name": "proxy"
+    },
+    {
+      "index": 2,
+      "name": "collision"
+    }
+  ],
+  "attributes": [
+    "name",
+    "material",
+    "variation",
+    "lod",
+    "state",
+    "uv",
+    "N"
+  ],
+  "budget": {
+    "render": 15000,
+    "proxy": 60,
+    "collision": 12
+  },
+  "tests": [
+    {
+      "id": "default",
+      "parms": {}
+    },
+    {
+      "id": "asoka_tall",
+      "parms": {
+        "species": 1,
+        "height": 10,
+        "canopy_r": 1.5,
+        "branches": 8,
+        "planter_w": 1.6
+      }
+    },
+    {
+      "id": "min",
+      "parms": {
+        "height": 2.5,
+        "canopy_r": 0.5,
+        "trunk_r": 0.08,
+        "branches": 4,
+        "planter_w": 0.8,
+        "planter_h": 0.3,
+        "wall": 0.08,
+        "bloom": 0,
+        "streamers": 0,
+        "bevel": 0,
+        "detail": 0
+      }
+    },
+    {
+      "id": "max",
+      "parms": {
+        "species": 2,
+        "height": 20,
+        "canopy_r": 8,
+        "trunk_r": 1,
+        "branches": 10,
+        "planter_w": 6,
+        "planter_h": 2,
+        "wall": 0.5,
+        "bloom": 300,
+        "streamers": 60,
+        "detail": 2,
+        "bevel_size": 0.05
+      }
+    },
+    {
+      "id": "drained_seed7",
+      "parms": {
+        "species": 0,
+        "story_state": 1,
+        "seed": 7,
+        "detail": 2,
+        "planter_mat": 1
+      }
+    }
+  ],
+  "hash": "528d3a50e8b2e813c4969e8b2e059c767a22109e"
+}

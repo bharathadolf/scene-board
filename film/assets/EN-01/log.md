@@ -50,3 +50,7 @@
 | 2026-11-28 | - | asset-hda-builder | lk::yali_bracket::1.0, 75 nodes |
 | 2026-11-28 | - | asset-hda-tester | 5/5 sets pass |
 | 2026-11-28 | - | asset-publisher | lk_yali_bracket_1.0.hda released to templates |
+| 2026-11-28 | - | asset-spec-writer | lk_planter_tree spec rev 1 |
+| 2026-11-28 | - | asset-hda-builder | lk::planter_tree::1.0, 67 nodes |
+| 2026-11-28 | - | asset-hda-tester | 5/5 sets pass |
+| 2026-11-28 | - | asset-publisher | lk_planter_tree_1.0.hda released to templates |

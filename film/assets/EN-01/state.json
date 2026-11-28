@@ -125,9 +125,11 @@
     },
     "lk::planter_tree": {
       "kind": "kit_hda",
-      "status": "not_started",
+      "status": "in_review",
       "decision": "build_as_planned",
-      "pass": 0
+      "pass": 1,
+      "version": "1.0",
+      "notes": "Built and released as 1.0 (nature), 5/5 test sets pass, 2592 render polys at defaults (max 10928). Species kalpavriksha/asoka/flowering; tapered trunk, random-direction branches, noisy sphere canopy, blossoms and streamers when radiant, bare branches when drained."
     },
     "lk::dressing": {
       "kind": "kit_hda",
