@@ -1,0 +1,501 @@
+{
+ "operator": "lk::set_sudharma::1.0",
+ "category": "sets",
+ "label": "LK Set Sudharma",
+ "revision": 1,
+ "description": "Assembles the EN-01 Amaravati court from released kit HDAs at the blockout layout (film/env/specs/EN-01.json; Houdini (x,y,z)=(Bx,Bz,-By)): floor, four arcade rows, dais plinth and steps, throne, relief back screen, two fountains and two aisle channels, entrance torana, trees, lamp rows and a fallen garland on the aisle in the drained state. Prim names are /EN_01/<group>/<element>/<part>. Pivot: hall centre, floor y=0.",
+ "parms": [
+  {
+   "name": "hall_w",
+   "label": "Hall Width",
+   "type": "float",
+   "default": 64,
+   "folder": "Shape",
+   "tooltip": "Hall floor width along X (m)",
+   "min": 20,
+   "max": 120
+  },
+  {
+   "name": "hall_d",
+   "label": "Hall Depth",
+   "type": "float",
+   "default": 90,
+   "folder": "Shape",
+   "tooltip": "Hall floor depth along Z (m)",
+   "min": 40,
+   "max": 160
+  },
+  {
+   "name": "aisle_clear",
+   "label": "Clear Aisle Width",
+   "type": "float",
+   "default": 6.5,
+   "folder": "Shape",
+   "tooltip": "Clear processional aisle",
+   "min": 3.5,
+   "max": 10
+  },
+  {
+   "name": "inner_x",
+   "label": "Inner Row X",
+   "type": "float",
+   "default": 12,
+   "folder": "Shape",
+   "tooltip": "X of inner arcade rows",
+   "min": 6,
+   "max": 30
+  },
+  {
+   "name": "outer_x",
+   "label": "Outer Row X",
+   "type": "float",
+   "default": 24,
+   "folder": "Shape",
+   "tooltip": "X of outer arcade rows",
+   "min": 14,
+   "max": 40
+  },
+  {
+   "name": "inner_bays",
+   "label": "Inner Bays",
+   "type": "int",
+   "default": 11,
+   "folder": "Shape",
+   "tooltip": "Bays per inner arcade (bays+1 pillar lines)",
+   "min": 1,
+   "max": 30
+  },
+  {
+   "name": "outer_bays",
+   "label": "Outer Bays",
+   "type": "int",
+   "default": 8,
+   "folder": "Shape",
+   "tooltip": "Bays per outer arcade",
+   "min": 1,
+   "max": 30
+  },
+  {
+   "name": "col_z0",
+   "label": "Colonnade Start Z",
+   "type": "float",
+   "default": -30,
+   "folder": "Shape",
+   "tooltip": "Z of first pillar line",
+   "min": -60,
+   "max": 0
+  },
+  {
+   "name": "col_z1",
+   "label": "Colonnade End Z",
+   "type": "float",
+   "default": 36,
+   "folder": "Shape",
+   "tooltip": "Z of last pillar line",
+   "min": 0,
+   "max": 60
+  },
+  {
+   "name": "dais_w",
+   "label": "Dais Width",
+   "type": "float",
+   "default": 22,
+   "folder": "Shape",
+   "tooltip": "Dais Width",
+   "min": 6,
+   "max": 40
+  },
+  {
+   "name": "dais_d",
+   "label": "Dais Depth",
+   "type": "float",
+   "default": 10,
+   "folder": "Shape",
+   "tooltip": "Dais Depth",
+   "min": 4,
+   "max": 20
+  },
+  {
+   "name": "dais_h",
+   "label": "Dais Height",
+   "type": "float",
+   "default": 1.5,
+   "folder": "Shape",
+   "tooltip": "Dais Height",
+   "min": 0.5,
+   "max": 3
+  },
+  {
+   "name": "step_n",
+   "label": "Dais Steps",
+   "type": "int",
+   "default": 6,
+   "folder": "Shape",
+   "tooltip": "Dais Steps",
+   "min": 2,
+   "max": 12
+  },
+  {
+   "name": "step_run",
+   "label": "Step Run",
+   "type": "float",
+   "default": 0.6,
+   "folder": "Shape",
+   "tooltip": "Step Run",
+   "min": 0.3,
+   "max": 1.2
+  },
+  {
+   "name": "step_w",
+   "label": "Step Width",
+   "type": "float",
+   "default": 18,
+   "folder": "Shape",
+   "tooltip": "Step Width",
+   "min": 4,
+   "max": 30
+  },
+  {
+   "name": "fountain_x",
+   "label": "Fountain X",
+   "type": "float",
+   "default": 7,
+   "folder": "Shape",
+   "tooltip": "Fountain X",
+   "min": 4,
+   "max": 12
+  },
+  {
+   "name": "fountain_z",
+   "label": "Fountain Z",
+   "type": "float",
+   "default": 8,
+   "folder": "Shape",
+   "tooltip": "Fountain Z",
+   "min": -30,
+   "max": 30
+  },
+  {
+   "name": "fountain_r",
+   "label": "Fountain Opening Radius",
+   "type": "float",
+   "default": 2.25,
+   "folder": "Shape",
+   "tooltip": "Fountain Opening Radius",
+   "min": 1,
+   "max": 4
+  },
+  {
+   "name": "chan_w",
+   "label": "Channel Width",
+   "type": "float",
+   "default": 1.4,
+   "folder": "Shape",
+   "tooltip": "Channel Width",
+   "min": 0.8,
+   "max": 3
+  },
+  {
+   "name": "chan_len",
+   "label": "Channel Length",
+   "type": "float",
+   "default": 24,
+   "folder": "Shape",
+   "tooltip": "Channel Length",
+   "min": 4,
+   "max": 50
+  },
+  {
+   "name": "chan_z",
+   "label": "Channel Centre Z",
+   "type": "float",
+   "default": -14,
+   "folder": "Shape",
+   "tooltip": "Channel Centre Z",
+   "min": -40,
+   "max": 40
+  },
+  {
+   "name": "lamp_x",
+   "label": "Lamp Row X",
+   "type": "float",
+   "default": 9.5,
+   "folder": "Shape",
+   "tooltip": "Lamp Row X",
+   "min": 4,
+   "max": 11
+  },
+  {
+   "name": "lamp_n",
+   "label": "Lamps per Row",
+   "type": "int",
+   "default": 5,
+   "folder": "Shape",
+   "tooltip": "Lamps per Row",
+   "min": 2,
+   "max": 12
+  },
+  {
+   "name": "lamp_z0",
+   "label": "Lamp Row Start Z",
+   "type": "float",
+   "default": 30,
+   "folder": "Shape",
+   "tooltip": "Lamp Row Start Z",
+   "min": -40,
+   "max": 40
+  },
+  {
+   "name": "lamp_z1",
+   "label": "Lamp Row End Z",
+   "type": "float",
+   "default": -24,
+   "folder": "Shape",
+   "tooltip": "Lamp Row End Z",
+   "min": -40,
+   "max": 40
+  },
+  {
+   "name": "garland_z",
+   "label": "Fallen Garland Z",
+   "type": "float",
+   "default": 18.5,
+   "folder": "Shape",
+   "tooltip": "Fallen Garland Z",
+   "min": -40,
+   "max": 40
+  },
+  {
+   "name": "build_floor",
+   "label": "Build Floor",
+   "type": "toggle",
+   "default": 1,
+   "folder": "Detail",
+   "tooltip": "Build Floor"
+  },
+  {
+   "name": "build_arcades",
+   "label": "Build Arcades",
+   "type": "toggle",
+   "default": 1,
+   "folder": "Detail",
+   "tooltip": "Build Arcades"
+  },
+  {
+   "name": "build_dais",
+   "label": "Build Dais and Steps",
+   "type": "toggle",
+   "default": 1,
+   "folder": "Detail",
+   "tooltip": "Build Dais and Steps"
+  },
+  {
+   "name": "build_throne",
+   "label": "Build Throne",
+   "type": "toggle",
+   "default": 1,
+   "folder": "Detail",
+   "tooltip": "Build Throne"
+  },
+  {
+   "name": "build_screen",
+   "label": "Build Back Screen",
+   "type": "toggle",
+   "default": 1,
+   "folder": "Detail",
+   "tooltip": "Build Back Screen"
+  },
+  {
+   "name": "build_pools",
+   "label": "Build Fountains and Channels",
+   "type": "toggle",
+   "default": 1,
+   "folder": "Detail",
+   "tooltip": "Build Fountains and Channels"
+  },
+  {
+   "name": "build_torana",
+   "label": "Build Torana",
+   "type": "toggle",
+   "default": 1,
+   "folder": "Detail",
+   "tooltip": "Build Torana"
+  },
+  {
+   "name": "build_trees",
+   "label": "Build Trees",
+   "type": "toggle",
+   "default": 1,
+   "folder": "Detail",
+   "tooltip": "Build Trees"
+  },
+  {
+   "name": "build_lamps",
+   "label": "Build Lamps",
+   "type": "toggle",
+   "default": 1,
+   "folder": "Detail",
+   "tooltip": "Build Lamps"
+  },
+  {
+   "name": "build_garland",
+   "label": "Build Fallen Garland",
+   "type": "toggle",
+   "default": 1,
+   "folder": "Detail",
+   "tooltip": "Build Fallen Garland"
+  },
+  {
+   "name": "bevel",
+   "label": "Bevel Edges",
+   "type": "toggle",
+   "default": 1,
+   "folder": "Detail",
+   "tooltip": "Bevel Edges"
+  },
+  {
+   "name": "yali_tail",
+   "label": "Yali Tails",
+   "type": "toggle",
+   "default": 0,
+   "folder": "Detail",
+   "tooltip": "Yali Tails"
+  },
+  {
+   "name": "tree_species",
+   "label": "Gallery Tree Species",
+   "type": "menu",
+   "default": 2,
+   "folder": "Detail",
+   "tooltip": "Gallery Tree Species",
+   "menu": [
+    "kalpavriksha",
+    "asoka",
+    "flowering"
+   ]
+  },
+  {
+   "name": "story_state",
+   "label": "Story State",
+   "type": "menu",
+   "default": 0,
+   "folder": "State",
+   "tooltip": "Story State",
+   "menu": [
+    "radiant",
+    "drained"
+   ]
+  },
+  {
+   "name": "seed",
+   "label": "Variation Seed",
+   "type": "int",
+   "default": 0,
+   "folder": "Output",
+   "tooltip": "Variation Seed",
+   "min": 0,
+   "max": 999
+  },
+  {
+   "name": "detail",
+   "label": "Detail Level",
+   "type": "int",
+   "default": 1,
+   "folder": "Output",
+   "tooltip": "Detail Level",
+   "min": 0,
+   "max": 2
+  }
+ ],
+ "build": [
+  "One kit HDA instance (or a copytopoints row) per element, each placed by a transform with ch() expressions on the set parms",
+  "Floor tiles inside fountain and channel openings are deleted by a delete SOP expression so the sunk pools show",
+  "Each element sits behind a switch driven by its build toggle (garland also needs story_state drained)",
+  "attribstringedit prefixes the part name with /EN_01/<group>/<element>/",
+  "Proxy and collision outputs: one bound box per element (collision omits trees, lamps and garland)",
+  "story_state, detail, seed and bevel fan out to every child; detail attributes lod and state rewritten at the end"
+ ],
+ "outputs": [
+  {
+   "index": 0,
+   "name": "render"
+  },
+  {
+   "index": 1,
+   "name": "proxy"
+  },
+  {
+   "index": 2,
+   "name": "collision"
+  }
+ ],
+ "attributes": [
+  "name",
+  "material",
+  "variation",
+  "lod",
+  "state",
+  "uv",
+  "N"
+ ],
+ "budget": {
+  "render": 600000,
+  "proxy": 200,
+  "collision": 200
+ },
+ "tests": [
+  {
+   "id": "default",
+   "parms": {}
+  },
+  {
+   "id": "drained",
+   "parms": {
+    "story_state": 1
+   }
+  },
+  {
+   "id": "all_off",
+   "parms": {
+    "build_floor": 0,
+    "build_arcades": 0,
+    "build_dais": 0,
+    "build_throne": 0,
+    "build_screen": 0,
+    "build_pools": 0,
+    "build_torana": 0,
+    "build_trees": 0,
+    "build_lamps": 0,
+    "build_garland": 0
+   }
+  },
+  {
+   "id": "min",
+   "parms": {
+    "hall_w": 40,
+    "hall_d": 60,
+    "inner_bays": 2,
+    "outer_bays": 2,
+    "col_z0": -10,
+    "col_z1": 14,
+    "inner_x": 8,
+    "outer_x": 16,
+    "detail": 0,
+    "story_state": 1
+   }
+  },
+  {
+   "id": "max",
+   "parms": {
+    "hall_w": 120,
+    "hall_d": 160,
+    "inner_bays": 30,
+    "outer_bays": 30,
+    "col_z0": -60,
+    "col_z1": 60,
+    "detail": 2
+   }
+  }
+ ],
+ "hash": "4d7991f6e461715a77b00db4c503922c14f25505"
+}

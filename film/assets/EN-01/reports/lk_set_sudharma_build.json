@@ -1,0 +1,31 @@
+{
+ "hda": "lk::set_sudharma::1.0",
+ "spec_hash": "4d7991f6e461715a77b00db4c503922c14f25505",
+ "node_count": 148,
+ "polys_default": 148722,
+ "polys_drained": 124202,
+ "files": {
+  "working_hda": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_set_sudharma_work_v001.hda",
+  "working_hip": "$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_set_sudharma_work_v001.hip",
+  "released_hda": "$PROJ/templates/houdini/hda/sets/lk_set_sudharma_1.0.hda",
+  "asset_hip": "$PROJ/FILM/E01/env/EN-01/houdini/EN-01_asset_v001.hip",
+  "publish_usd": "$PROJ/FILM/E01/env/EN-01/publish/EN-01_set_v001.usd"
+ },
+ "children": [
+  "lk::floor_inlay",
+  "lk::arcade",
+  "lk::plinth",
+  "lk::stairs",
+  "lk::throne_canopy",
+  "lk::relief_screen",
+  "lk::pool_channel",
+  "lk::torana",
+  "lk::planter_tree",
+  "lk::dressing"
+ ],
+ "not_built": [
+  "help card (set_hda_section_content unavailable)",
+  "proxy/collision are per-element bound boxes",
+  "pillar part names come from the arcade parts (shaft/capital/plinth ...), not a single 'pillar' name"
+ ]
+}

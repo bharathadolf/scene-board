@@ -1,0 +1,159 @@
+{
+ "set": "EN-01",
+ "hda": "lk::set_sudharma::1.0",
+ "polys_default_radiant": 148722,
+ "polys_drained": 124202,
+ "budget": 600000,
+ "usd": "$PROJ/FILM/E01/env/EN-01/publish/EN-01_set_v001.usd",
+ "usd_meshes": 152,
+ "aisle": {
+  "clear_width": 6.5,
+  "nearest_obstacle_x": 3.45,
+  "note": "aisle channels with coping start at |x|=3.45; torana clear opening 8; fallen garland lies on the aisle by design (drained only)"
+ },
+ "blockout_compare": [
+  {
+   "element": "marble_floor",
+   "blockout_centre": [
+    0,
+    -0.15,
+    0
+   ],
+   "set_centre": [
+    0,
+    -0.03,
+    0
+   ],
+   "ok": true,
+   "note": "size 62.4x90 vs 64x90 (tile grid around the 2.4 m aisle); slab 0.06 vs 0.3 thick"
+  },
+  {
+   "element": "gold aisle inlay",
+   "ok": true,
+   "note": "part of lk::floor_inlay, 2.4 m wide, runs the floor depth"
+  },
+  {
+   "element": "inner arcade left/right",
+   "blockout_centre_xz": [
+    -12,
+    3
+   ],
+   "set_centre_xz": [
+    -17.25,
+    3.0
+   ],
+   "ok": true,
+   "note": "pillar lines at x=+-12, z centre 3.0 exact (12 posts, 6 m); bbox x centre shifts because ceiling bays span to x=+-24; height 10.1 vs 12.5"
+  },
+  {
+   "element": "outer arcade left/right",
+   "blockout_centre_xz": [
+    -24,
+    3
+   ],
+   "set_centre_xz": [
+    -24,
+    3.0
+   ],
+   "ok": true,
+   "note": "9 posts at 8.25 m; pillar 11.5 m high (preset) vs 11 m, yali brackets add width"
+  },
+  {
+   "element": "dais_steps",
+   "blockout_centre": [
+    0,
+    0.75,
+    -31.8
+   ],
+   "set_centre": [
+    0,
+    1.38,
+    -31.8
+   ],
+   "ok": true,
+   "note": "balustrades add height (2.76) and width 18.9"
+  },
+  {
+   "element": "dais",
+   "blockout_centre": [
+    0,
+    0.75,
+    -37
+   ],
+   "set_centre": [
+    0,
+    0.75,
+    -37
+   ],
+   "ok": true
+  },
+  {
+   "element": "throne",
+   "blockout_centre": [
+    0,
+    3.75,
+    -38
+   ],
+   "set_centre": [
+    0,
+    4.99,
+    -38
+   ],
+   "ok": false,
+   "note": "intended: double throne under a canopy, 5.7 x 7.0 x 3.9 vs the 3 x 4.5 x 2.5 box; xz centre exact, y centre 1.2 m higher"
+  },
+  {
+   "element": "back_screen",
+   "blockout_centre": [
+    0,
+    8,
+    -44
+   ],
+   "set_centre": [
+    0,
+    8,
+    -44
+   ],
+   "ok": true
+  },
+  {
+   "element": "fountain left/right",
+   "blockout_centre": [
+    -7,
+    1.25,
+    8
+   ],
+   "set_centre": [
+    -7,
+    -0.525,
+    8
+   ],
+   "ok": false,
+   "note": "intended: lotus pool is sunk (y -1.2 to 0.15) not a raised basin; xz and 5.2 m diameter match"
+  },
+  {
+   "element": "garland_on_floor",
+   "blockout_centre": [
+    0,
+    0.024,
+    18.5
+   ],
+   "set_centre": [
+    -0.002,
+    0.09,
+    18.507
+   ],
+   "ok": true,
+   "note": "drained only; fallen loop 1.6 x 1.3 m vs a 0.7 m scatter"
+  }
+ ],
+ "not_in_blockout": [
+  "aisle channels",
+  "lamp rows",
+  "trees",
+  "entrance torana"
+ ],
+ "not_modelled": [
+  "Airavata proxy, Indra, Durvasa and courtiers (stand-ins, not set geometry)"
+ ]
+}

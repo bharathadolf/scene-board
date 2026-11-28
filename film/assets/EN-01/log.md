@@ -62,3 +62,8 @@
 | 2026-11-28 | - | asset-hda-builder | lk::arcade::1.0, 37 nodes |
 | 2026-11-28 | - | asset-hda-tester | 5/5 sets pass |
 | 2026-11-28 | - | asset-publisher | lk_arcade_1.0.hda released to templates |
+| 2026-11-28 | - | asset-spec-writer | lk_set_sudharma spec rev 1 |
+| 2026-11-28 | - | asset-hda-builder | lk::set_sudharma::1.0, 148 nodes |
+| 2026-11-28 | - | asset-hda-tester | 5/5 sets pass |
+| 2026-11-28 | - | asset-publisher | lk_set_sudharma_1.0.hda released to templates |
+| 2026-11-28 | - | asset-set-assembler | EN-01_set_v001.usd published, set_assembly.json written |

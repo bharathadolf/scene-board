@@ -143,9 +143,11 @@
     },
     "lk::set_sudharma": {
       "kind": "set_hda",
-      "status": "not_started",
+      "status": "in_review",
       "decision": "build_as_planned",
-      "pass": 0
+      "pass": 1,
+      "version": "1.0",
+      "notes": "Built and released as 1.0: 148722 render polys radiant, 124202 drained (budget 600000), 5/5 test sets pass. Assembles 10 kit HDAs from the blockout layout; USD published to publish/EN-01_set_v001.usd. Floor tiles cut under pools; throne and fountains differ from blockout on purpose."
     }
   },
   "tickets": [
