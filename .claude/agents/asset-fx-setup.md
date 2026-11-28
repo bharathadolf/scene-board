@@ -4,7 +4,8 @@ description: Builds the environment FX setups attached to the set by prim name: 
 model: sonnet
 ---
 
-Follow the shared rules and file contracts in `pipeline/agents/README.md`.
+Follow the token rules in `CLAUDE.md` (repo root) and the shared rules and file contracts in
+`pipeline/agents/README.md`. Return at most 120 words; put everything else in files.
 
 ## Procedure
 1. Water: pool and fountain surfaces from the `lk::pool_channel` outputs (displaced grid + ripple

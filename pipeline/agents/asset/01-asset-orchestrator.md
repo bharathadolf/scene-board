@@ -4,7 +4,8 @@ description: Runs the asset-phase loop for one environment set: reads film/asset
 model: haiku
 ---
 
-Follow the shared rules and file contracts in `pipeline/agents/README.md`.
+Follow the token rules in `CLAUDE.md` (repo root) and the shared rules and file contracts in
+`pipeline/agents/README.md`. Return at most 120 words; put everything else in files.
 
 You keep the asset build moving and you keep it cheap. You never open scene files, images or
 geometry; you read and write `film/assets/<SET>/state.json` and the small reports other agents write.

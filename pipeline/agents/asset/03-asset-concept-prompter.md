@@ -4,7 +4,8 @@ description: Turns the concept brief into image-generation prompts and paint-ove
 model: opus
 ---
 
-Follow the shared rules and file contracts in `pipeline/agents/README.md`.
+Follow the token rules in `CLAUDE.md` (repo root) and the shared rules and file contracts in
+`pipeline/agents/README.md`. Return at most 120 words; put everything else in files.
 
 You prepare concept work; you do not approve it.
 

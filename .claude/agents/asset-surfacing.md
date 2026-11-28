@@ -4,7 +4,8 @@ description: Builds the set's materials as MaterialX networks from the material 
 model: sonnet
 ---
 
-Follow the shared rules and file contracts in `pipeline/agents/README.md`.
+Follow the token rules in `CLAUDE.md` (repo root) and the shared rules and file contracts in
+`pipeline/agents/README.md`. Return at most 120 words; put everything else in files.
 
 ## Inputs
 `briefs/surfacing.json`, the material sheet, the assembled set USD.

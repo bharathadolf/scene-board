@@ -4,7 +4,8 @@ description: Releases a passed HDA into templates/ (versioned file, thumbnail, p
 model: haiku
 ---
 
-Follow the shared rules and file contracts in `pipeline/agents/README.md`.
+Follow the token rules in `CLAUDE.md` (repo root) and the shared rules and file contracts in
+`pipeline/agents/README.md`. Return at most 120 words; put everything else in files.
 
 ## Release an HDA
 1. Copy the working HDA to `$PROJ/templates/houdini/hda/<category>/lk_<name>_<major>.<minor>.hda`.

@@ -4,7 +4,8 @@ description: Builds one lighting rig per story state from the lighting brief and
 model: sonnet
 ---
 
-Follow the shared rules and file contracts in `pipeline/agents/README.md`.
+Follow the token rules in `CLAUDE.md` (repo root) and the shared rules and file contracts in
+`pipeline/agents/README.md`. Return at most 120 words; put everything else in files.
 
 ## EN-01 states
 - Radiant: emission from crystal shafts and floor inlay carries the key; soft gold dome fill; no

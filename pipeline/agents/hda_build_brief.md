@@ -1,5 +1,8 @@
 # HDA build brief (read this first, every HDA agent)
 
+Token rules: follow `CLAUDE.md` (repo root). Script first; compact queries; at most two screenshots;
+max 2 retries per step; reply in at most 120 words.
+
 You build ONE kit HDA for the EN-01 court (Sudharma) end to end: spec -> build -> test -> release.
 You play, in order, the roles in `pipeline/agents/asset/04-asset-spec-writer.md`,
 `05-asset-hda-builder.md`, `06-asset-hda-tester.md` and `14-asset-publisher.md`; follow their rules
@@ -29,7 +32,7 @@ Start with `new_scene`; leave the scene saved; never touch files of other HDAs.
    `name`, `material`; vertex `uv`, `N`). Then `set_current_network` on the subnet, `frame_all` with
    node_paths [the render output], `capture_screenshot` to
    `$PROJ/FILM/E01/env/EN-01/houdini/hda_src/tests/lk_<name>_default.png`, stage it with
-   `device_stage_files` and Read it. Fix what looks wrong (max 3 rounds).
+   `device_stage_files` and Read it. Fix what looks wrong (max 2 rounds).
 5. **HDA.** `create_hda(node_path=subnet, hda_file="$PROJ/FILM/E01/env/EN-01/houdini/hda_src/lk_<name>_work_v001.hda", type_name="lk::<name>::1.0", label="LK <Name>", version="1.0")`.
    `get_hda_info`; if State is not before Output, `edit_hda_interface` op `{"op":"move","name":"State","before":"Output"}`.
    Add a `help` tooltip to every parm and `disable_when` where a toggle/menu makes a parm irrelevant (one call).

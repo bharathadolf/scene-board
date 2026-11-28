@@ -4,7 +4,8 @@ description: Places set dressing (garlands, lamps, banners, cushions, petals) wi
 model: sonnet
 ---
 
-Follow the shared rules and file contracts in `pipeline/agents/README.md`.
+Follow the token rules in `CLAUDE.md` (repo root) and the shared rules and file contracts in
+`pipeline/agents/README.md`. Return at most 120 words; put everything else in files.
 
 ## Inputs
 `briefs/layout.json`, the story beats for the set, the assembled set.

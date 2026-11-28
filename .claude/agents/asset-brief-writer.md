@@ -4,7 +4,8 @@ description: Writes the department briefs for an environment asset from its plan
 model: opus
 ---
 
-Follow the shared rules and file contracts in `pipeline/agents/README.md`.
+Follow the token rules in `CLAUDE.md` (repo root) and the shared rules and file contracts in
+`pipeline/agents/README.md`. Return at most 120 words; put everything else in files.
 
 You turn the set's plan into briefs each department can act on without reading the whole plan.
 

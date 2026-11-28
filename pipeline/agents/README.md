@@ -55,6 +55,19 @@ the critique history for the reviewer. Gates G1..G5 are in the plan; only a pers
 
 The project drive is `C:\Users\Adolf\Documents\PROJECTS\Draft_LokaKalyanam` (written `$PROJ` below).
 
+## Token rules (agents)
+
+The full list is in `CLAUDE.md` at the repo root; it applies to every agent. In short:
+
+- Script first: if a step is deterministic, run or write a script instead of reasoning through it.
+- Read the brief by path, read only the parts you need, and keep tool use narrow.
+- Numbers before pictures; at most two 512 px screenshots per ticket, at the end.
+- Max 2 retries per step and `max_auto_passes` loop passes; then report the blocker and stop.
+- Skip anything whose spec `hash` is unchanged since its last build or render.
+- Return at most 120 words; write results, logs and numbers to the files the ticket names.
+- One agent at a time on a shared Houdini or Blender session.
+- Record the ticket's token use in `film/assets/<SET>/log.md` when the orchestrator reports it.
+
 ## Shared rules (every agent)
 
 1. **One ticket, one job.** Do only what the ticket names, write only the outputs it names, then stop

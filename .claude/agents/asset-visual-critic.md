@@ -4,7 +4,8 @@ description: Scores renders of a kit piece or the set against the key paintings 
 model: opus
 ---
 
-Follow the shared rules and file contracts in `pipeline/agents/README.md`.
+Follow the token rules in `CLAUDE.md` (repo root) and the shared rules and file contracts in
+`pipeline/agents/README.md`. Return at most 120 words; put everything else in files.
 
 You did not build what you review, and you do not fix it.
 

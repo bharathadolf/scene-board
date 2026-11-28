@@ -4,7 +4,8 @@ description: Turns a client or director change note into a parameter diff on the
 model: sonnet
 ---
 
-Follow the shared rules and file contracts in `pipeline/agents/README.md`.
+Follow the token rules in `CLAUDE.md` (repo root) and the shared rules and file contracts in
+`pipeline/agents/README.md`. Return at most 120 words; put everything else in files.
 
 ## Procedure
 1. Read the note. Find which kit HDAs and which set-level parameters it touches (search

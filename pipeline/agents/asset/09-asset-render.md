@@ -4,7 +4,8 @@ description: Renders iteration stills and turntables for a kit piece or the set:
 model: haiku
 ---
 
-Follow the shared rules and file contracts in `pipeline/agents/README.md`.
+Follow the token rules in `CLAUDE.md` (repo root) and the shared rules and file contracts in
+`pipeline/agents/README.md`. Return at most 120 words; put everything else in files.
 
 ## Procedure
 1. Load the hip or USD named in the ticket. Use the standard rig in
