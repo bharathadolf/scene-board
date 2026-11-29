@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EN-01 Reference Board (local)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an art department's light table, calm and exact, for choosing modelling references.
+   IDEA: a contact sheet pinned beside each Midjourney prompt, each print marked with the director's grade.
+   PICTURE: the user's own images, in strips beside the prompt that made them; the grade sits on each print.
+   COLOUR and TYPE: paper white and deep ink, cinnabar and lapis from the temple fresco (same as the E01 look boards); Marcellus + Source Sans 3.
+   LAYOUT: toolbar band, then one row per prompt (card left, strip right); stacks below 760px. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#121110);--ink:light-dark(#1b1916,#ece7de);--quiet:light-dark(#615a51,#a79f93);
+--rule:light-dark(#e3ded5,#2c2925);--panel:light-dark(#f2efe8,#1b1a17);--red:light-dark(#a63a26,#e0785f);--blue:light-dark(#2f4d8f,#8aa6e0);
+--use:light-dark(#2f6b3f,#7fc493);--fix:light-dark(#9a6a12,#e2b356);--rej:light-dark(#a63a26,#e0785f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,48px)}h3{font-size:24px}
+h4{font-size:13px;font-weight:600;color:var(--quiet);margin:16px 0 4px}
+p{margin:0 0 8px}ul{margin:0;padding-left:18px}li{margin:2px 0}
+pre{white-space:pre-wrap;font:13.5px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--panel);padding:10px 12px;border-radius:6px;margin:6px 0;overflow-wrap:anywhere}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+.lead{font-size:18px;max-width:66ch;margin-top:12px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn.main,button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.go{background:var(--red);color:#fff;border-color:var(--red)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,.btn:focus-within,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.status{color:var(--quiet);font-size:14.5px;min-height:22px;margin-top:10px}
+.counts{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--quiet);margin-top:6px}
+.counts b{color:var(--ink);font-weight:600}
+.drop{outline:3px dashed var(--blue);outline-offset:-10px}
+.row{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(16px,3vw,36px);max-width:1240px;margin:0 auto;padding:22px max(5vw,16px);border-top:1px solid var(--rule)}
+.pmeta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14px;color:var(--quiet);align-items:center}
+.pmeta b{color:var(--red);font-weight:600}
+.t{font-size:12.5px;padding:1px 8px;border-radius:99px;border:1px solid var(--rule);color:var(--ink)}
+.tB{border-color:var(--blue);color:var(--blue)}
+.pcard h3{margin:6px 0 6px;font-size:22px}
+.why{font-size:15px;color:var(--quiet)}
+details summary{cursor:pointer;font-weight:600;font-size:14.5px;min-height:32px;display:flex;align-items:center}
+.small{font-size:14px;min-height:36px;padding:0 12px}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;align-items:flex-start;scrollbar-width:thin}
+.shot{flex:0 0 auto;margin:0;scroll-snap-align:start;width:clamp(180px,24vw,260px)}
+.shot button{padding:0;border:0;border-radius:4px;overflow:hidden;display:block;width:100%;min-height:0;background:var(--panel);position:relative}
+.shot img{display:block;width:100%;height:170px;object-fit:cover}
+.shot figcaption{font-size:13px;color:var(--quiet);margin-top:5px;display:flex;gap:6px;align-items:center;overflow:hidden}
+.shot figcaption span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{flex:none;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:99px;color:#fff;background:var(--quiet)}
+.v-use{background:var(--use)}.v-fix{background:var(--fix)}.v-reject{background:var(--rej)}
+.best{position:absolute;left:8px;top:8px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px}
+.busy::after{content:"Checking…";position:absolute;inset:auto 0 0 0;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:4px 8px}
+.empty{color:var(--quiet);font-size:14.5px;border:1px dashed var(--rule);border-radius:6px;padding:18px;width:100%}
+.ov{position:fixed;inset:0;background:rgba(10,9,8,.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.ov[hidden]{display:none}
+.ovin{background:var(--bg);border-radius:10px;width:min(1180px,100%);max-height:calc(100vh - 32px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);overflow:hidden}
+.ovimg{background:#000;display:flex;align-items:center;justify-content:center;min-height:240px}
+.ovimg img{max-width:100%;max-height:calc(100vh - 32px);display:block}
+.ovside{padding:18px 20px;overflow-y:auto;max-height:calc(100vh - 32px)}
+.ovside label{display:block;font-size:14px;color:var(--quiet);margin:10px 0}
+select{font:inherit;font-size:16px;min-height:44px;width:100%;margin-top:4px;padding:0 8px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+.vd{font-weight:600;font-size:17px;margin-top:8px}
+.vd.v-use{color:var(--use);background:none}.vd.v-fix{color:var(--fix);background:none}.vd.v-reject{color:var(--rej);background:none}
+.meter{display:grid;grid-template-columns:10.5em minmax(0,1fr) 2.4em;gap:8px;align-items:center;font-size:14px;margin:3px 0}
+.meter i{display:block;height:8px;border-radius:4px;background:var(--rule);overflow:hidden}
+.meter i b{display:block;height:100%;background:var(--blue)}
+.meter span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.bad li{color:var(--rej)}
+.ovbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.np{margin-top:14px;border-top:1px dashed var(--rule);padding-top:10px}
+.np textarea{font:inherit;font-size:16px;width:100%;min-height:64px;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);margin:4px 0 8px}
+.np textarea:focus-visible{outline:2px solid var(--blue)}
+.np .hint{font-size:13.5px;color:var(--rej)}
+.gen{margin-top:10px}.gen pre{margin:4px 0}.gen p{font-size:13.5px;color:var(--quiet);margin:0}
+.gen .acts{display:flex;gap:6px;margin:4px 0 10px}
+.h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}
+.pipe{background:var(--panel);padding:clamp(20px,3vw,36px) max(5vw,16px)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.filters button{min-height:38px;font-size:14px;padding:0 12px;border-radius:99px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#q{font:inherit;font-size:16px;min-height:44px;width:min(420px,100%);padding:0 12px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);margin-bottom:10px}
+#q:focus-visible{outline:2px solid var(--blue)}
+.pt{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--bg);border-radius:6px}
+.pt th{text-align:left;font-weight:600;color:var(--quiet);font-size:13px;padding:8px 10px;border-bottom:1px solid var(--rule)}
+.pt td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.pt td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pt a{color:var(--ink);font-weight:600;text-decoration:none}.pt a:hover{color:var(--red)}
+.sp{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 9px;border-radius:99px;white-space:nowrap;border:1px solid currentColor}
+.st-needs-images{color:var(--quiet)}.st-to-check{color:var(--blue)}.st-needs-prompt{color:var(--rej)}.st-to-approve{color:var(--fix)}.st-approved{color:#fff;background:var(--use);border-color:var(--use)}
+.iters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.iters button{min-height:36px;font-size:13.5px;padding:0 10px}
+.iters button[aria-pressed=true]{border-color:var(--red);color:var(--red);font-weight:600}
+.grp{margin-bottom:14px}.gh{font-size:13.5px;color:var(--quiet);margin:0 0 6px}.gh b{color:var(--ink)}
+.ok{position:absolute;right:8px;top:8px;background:var(--use);color:#fff;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px}
+.hist{font-size:13.5px;color:var(--quiet)}.hist li{margin:1px 0}
+.scroll{overflow-x:auto}
+.pbox{background:var(--bg);border-radius:10px;width:min(1100px,100%);max-height:calc(100vh - 32px);overflow:auto}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.pbox .pt{background:var(--panel)}
+.ctx{max-width:1240px;margin:0 auto;padding:22px max(5vw,16px) 48px;border-top:1px solid var(--rule);font-size:15px;color:var(--quiet)}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}.ovin{grid-template-columns:minmax(0,1fr);overflow-y:auto}.ovside{max-height:none}.ovimg img{max-height:50vh}}
+@media(prefers-reduced-motion:no-preference){.shots{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<script type="application/json" id="state">{"images": [], "prompts": {"P01": [{"text": "a vast open-sided celestial assembly hall in heaven radiating the light of the sun, long processional aisle of polished white marble with a gold inlay band, double rows of faceted diamond-clear pillars banded in gold under carved stone brackets, flowering celestial trees growing inside the hall between the pillars, lotus pools beside the aisle, a stepped dais with a gold throne for a king and queen under a four-pillared canopy with a stepped roof, light coming from the pillars themselves, a tiny white elephant with four tusks walking the aisle for scale, Vijayanagara mandapa architecture, Hampi Vittala pillar rhythm, colour of Raja Ravi Varma, cinematic wide, volumetric haze --ar 21:9 --style raw --no greek columns, roman arches, domes, mughal arches, gothic, neon, sci-fi, blue-skinned deity", "changes": ["Verified v2", "Pillars: diamond, as in the Puranic accounts (crystal was our reading; Sabha Parva 7 names no material)", "Trees inside the hall, as Sabha Parva 7 says", "Canopy given a stepped roof so Midjourney does not draw a dome", "'four tusks' spelled out (Midjourney tends to draw two)", "Added Mughal arches and deity figure to --no"], "on": "2026-11-29"}], "P02": [{"text": "the same vast celestial assembly hall after a curse, its own light gone out, diamond-clear pillars clouded milky and cracked, gold turned to dull lead grey, lotus pools low and dark with closed lotuses, celestial trees withered with fallen petals on the floor, garlands wilted, one crushed flower garland lying alone on the marble aisle, flat grey overcast light through the open sides, long shadows, abandoned and silent, Vijayanagara mandapa architecture --ar 21:9 --style raw --no greek columns, roman arches, domes, mughal arches, gothic, people, neon", "changes": ["Verified v2", "Vishnu Purana 1.9: after the curse the worlds lose their vigour and plants wither, so trees wither and drop petals", "Pillars match P01 (diamond-clear)", "Added Mughal arches to --no"], "on": "2026-11-29"}], "P03": [{"text": "Indra's white elephant with four tusks walking in procession on a road, the king seated in a gold howdah attended by gods with parasols and chamaras, an ascetic sage with matted hair standing by the road, a garland of pale fragrant celestial santanaka flowers fallen on the ground in front of the elephant, the elephant's trunk lowered from tossing it, golden heavenly city towers in haze far behind, Pahari miniature composition, cinematic --ar 21:9 --style raw --no marigold, greek columns, domes, neon, blue-skinned deity", "changes": ["Verified v2", "Vishnu Purana 1.9: the garland is of santanaka (celestial) flowers from a Vidyadhari, not marigold; marigold came to India only around the 16th century", "The elephant takes the garland with its trunk and throws it down, so the trunk is lowered", "Durvasa added: he is in the scene"], "on": "2026-11-29"}], "P04": [{"text": "flat architectural elevation drawing, front and side views side by side, of a South Indian temple pillar for a celestial hall, square moulded base, octagonal lower shaft, sixteen-sided upper shaft of clear diamond-like crystal with three gold bands, kumbha cushion capital, square phalaka plate, four-way pushpa-potika flower bracket with hanging lotus buds, Chola and Vijayanagara detailing, model reference sheet, neutral grey background, even studio light --ar 3:4 --style raw --s 50 --no people, greek, corinthian, ionic, doric, perspective", "changes": ["Verified v2", "'abacus' is a Greek term and can pull Greek capitals: replaced with the Indian phalaka", "Hoysala pillars are lathe-turned and round, not faceted: Chola and Vijayanagara instead", "'flat architectural elevation drawing' plus --no perspective gives truer orthographic views"], "on": "2026-11-29"}], "P05": [{"text": "flat architectural elevation drawing, front and side views, of a tall granite temple pillar with a rearing gaja-yali bracket, a mythical lion-bodied creature with an elephant trunk on its hind legs standing on a small makara, curled tail, open jaws, springing from the pillar, Vijayanagara Hampi Vittala style, clean silhouette, model reference sheet, neutral grey background, even light --ar 3:4 --style raw --s 50 --no people, rider, greek, gargoyle, dragon, perspective", "changes": ["Verified v2", "Named it a gaja-yali so the trunk matches P06", "Hampi yalis stand on a small makara: added", "Hampi yalis often carry a rider: --no rider keeps the kit piece clean"], "on": "2026-11-29"}], "P06": [{"text": "close-up of a carved granite gaja-yali bracket head, lion face with an elephant trunk curl, bulging eyes, carved mane, polished dark granite with gold-leaf inlay for a radiant celestial hall, raking light, sculpture photography --ar 1:1 --style raw --no dragon, gargoyle, moss, ruin", "changes": ["Verified v2", "'weathered' contradicts the radiant state: polished with gold inlay now; use weathering only for drained"], "on": "2026-11-29"}], "P14": [{"text": "two studies side by side, a fresh garland of pale fragrant celestial santanaka-like blossoms and jasmine strung on thread, and the same garland crushed and broken lying on white marble, macro photography, soft light --ar 16:9 --style raw --no marigold, people, plastic", "changes": ["Verified v2", "Same garland fix as P03: santanaka flowers per Vishnu Purana 1.9, no marigold"], "on": "2026-11-29"}]}}</script>
+<div class="band"><div class="wrap">
+  <h1>EN-01 reference board: Midjourney images checked against the texts</h1>
+  <p class="lead">Each prompt is a shot in a small pipeline. Import images into the prompt's current iteration and press <b>Analyze</b> to check them against the prompt, the Mahābhārata and Purāṇa sources, and the avoid list. If none of the images passes, write a new prompt: it becomes the next iteration, ready for new images. Once an image passes, approve it as the modelling reference.</p>
+  <div class="bar">
+    <label class="btn main">Import images<input id="imp" type="file" accept="image/*" multiple hidden></label>
+    <button id="an" class="go">Analyze</button>
+    <button id="stop" hidden>Stop</button>
+    <button id="notes">Copy review notes</button>
+    <button id="pipeb">Pipeline</button>
+    <button id="pjson">Copy pipeline data</button>
+  </div>
+  <p class="status" id="status" role="status">Name files with the prompt id (for example EN-01_P04_a.png) and they go into that prompt's current iteration. You can also drop images on a prompt's row.</p>
+  <div class="counts" id="counts"></div>
+</div></div>
+<div class="ov" id="pipeov" hidden role="dialog" aria-modal="true" aria-labelledby="pipeh"><div class="pipe pbox"><div class="phead"><h2 class="h2" id="pipeh">Pipeline</h2><button id="pipex">Close</button></div>
+  <div class="filters" id="filters" role="group" aria-label="Show prompts by status"></div>
+  <input id="q" type="search" placeholder="Search prompt ids, titles, file names" aria-label="Search">
+  <div class="scroll"><table class="pt"><thead><tr><th>Prompt</th><th>Iteration</th><th>Images</th><th>Best</th><th>Status</th><th>Reference</th></tr></thead><tbody id="pt"></tbody></table></div>
+</div></div>
+<div id="unsorted"></div>
+<div id="rows"></div>
+<div class="ctx"><h4>What the analysis is checked against</h4><p id="ctxp"></p></div>
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovt">
+  <div class="ovin"><div class="ovimg"><img id="ovimg" alt=""></div>
+  <div class="ovside"><h3 id="ovt"></h3>
+    <label>Prompt it was made from<select id="ovsel"></select></label>
+    <label>Iteration (prompt version)<select id="ovver"></select></label>
+    <div id="ovres"></div>
+    <div class="ovbtn"><button id="ovan" class="go">Analyze this image</button><button id="ovok" hidden>Approve as modelling reference</button><button id="ovgen" hidden>Write a new prompt from this</button><button id="ovrm">Remove</button><button id="ovx">Close</button></div>
+  </div></div>
+</div>
+<script src="claude_shim.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
