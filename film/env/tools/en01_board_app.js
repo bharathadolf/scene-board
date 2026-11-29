@@ -241,3 +241,12 @@ function init(){if(!(window.claude&&window.claude.use))return false;
   claude.use('sample').then(s=>{sampleFn=s;if(!s)$('#an').disabled=true}).catch(()=>{});return true}
 if(!init())window.addEventListener('load',()=>{if(!init())$('#an').disabled=true});
 }
+{
+const po=document.getElementById('pipeov');let pf=null;
+const openP=()=>{pf=document.activeElement;po.hidden=false;document.getElementById('pipex').focus()};
+const closeP=()=>{if(po.hidden)return;po.hidden=true;if(pf&&document.contains(pf))pf.focus()};
+document.getElementById('pipeb').onclick=openP;
+document.getElementById('pipex').onclick=closeP;
+po.addEventListener('click',e=>{if(e.target===po||e.target.closest('#pt a'))closeP()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});
+}
