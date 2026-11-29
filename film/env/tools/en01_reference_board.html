@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EN-01 Reference Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an art department's light table, calm and exact, for choosing modelling references.
+   IDEA: a contact sheet pinned beside each Midjourney prompt, each print marked with the director's grade.
+   PICTURE: the user's own images, in strips beside the prompt that made them; the grade sits on each print.
+   COLOUR and TYPE: paper white and deep ink, cinnabar and lapis from the temple fresco (same as the E01 look boards); Marcellus + Source Sans 3.
+   LAYOUT: toolbar band, then one row per prompt (card left, strip right); stacks below 760px. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#121110);--ink:light-dark(#1b1916,#ece7de);--quiet:light-dark(#615a51,#a79f93);
+--rule:light-dark(#e3ded5,#2c2925);--panel:light-dark(#f2efe8,#1b1a17);--red:light-dark(#a63a26,#e0785f);--blue:light-dark(#2f4d8f,#8aa6e0);
+--use:light-dark(#2f6b3f,#7fc493);--fix:light-dark(#9a6a12,#e2b356);--rej:light-dark(#a63a26,#e0785f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,48px)}h3{font-size:24px}
+h4{font-size:13px;font-weight:600;color:var(--quiet);margin:16px 0 4px}
+p{margin:0 0 8px}ul{margin:0;padding-left:18px}li{margin:2px 0}
+pre{white-space:pre-wrap;font:13.5px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--panel);padding:10px 12px;border-radius:6px;margin:6px 0;overflow-wrap:anywhere}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+.lead{font-size:18px;max-width:66ch;margin-top:12px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn.main,button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.go{background:var(--red);color:#fff;border-color:var(--red)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,.btn:focus-within,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.status{color:var(--quiet);font-size:14.5px;min-height:22px;margin-top:10px}
+.counts{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--quiet);margin-top:6px}
+.counts b{color:var(--ink);font-weight:600}
+.drop{outline:3px dashed var(--blue);outline-offset:-10px}
+.row{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(16px,3vw,36px);max-width:1240px;margin:0 auto;padding:22px max(5vw,16px);border-top:1px solid var(--rule)}
+.pmeta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14px;color:var(--quiet);align-items:center}
+.pmeta b{color:var(--red);font-weight:600}
+.t{font-size:12.5px;padding:1px 8px;border-radius:99px;border:1px solid var(--rule);color:var(--ink)}
+.tB{border-color:var(--blue);color:var(--blue)}
+.pcard h3{margin:6px 0 6px;font-size:22px}
+.why{font-size:15px;color:var(--quiet)}
+details summary{cursor:pointer;font-weight:600;font-size:14.5px;min-height:32px;display:flex;align-items:center}
+.small{font-size:14px;min-height:36px;padding:0 12px}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;align-items:flex-start;scrollbar-width:thin}
+.shot{flex:0 0 auto;margin:0;scroll-snap-align:start;width:clamp(180px,24vw,260px)}
+.shot button{padding:0;border:0;border-radius:4px;overflow:hidden;display:block;width:100%;min-height:0;background:var(--panel);position:relative}
+.shot img{display:block;width:100%;height:170px;object-fit:cover}
+.shot figcaption{font-size:13px;color:var(--quiet);margin-top:5px;display:flex;gap:6px;align-items:center;overflow:hidden}
+.shot figcaption span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{flex:none;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:99px;color:#fff;background:var(--quiet)}
+.v-use{background:var(--use)}.v-fix{background:var(--fix)}.v-reject{background:var(--rej)}
+.best{position:absolute;left:8px;top:8px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px}
+.busy::after{content:"Checking…";position:absolute;inset:auto 0 0 0;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:4px 8px}
+.empty{color:var(--quiet);font-size:14.5px;border:1px dashed var(--rule);border-radius:6px;padding:18px;width:100%}
+.ov{position:fixed;inset:0;background:rgba(10,9,8,.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.ov[hidden]{display:none}
+.ovin{background:var(--bg);border-radius:10px;width:min(1180px,100%);max-height:calc(100vh - 32px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);overflow:hidden}
+.ovimg{background:#000;display:flex;align-items:center;justify-content:center;min-height:240px}
+.ovimg img{max-width:100%;max-height:calc(100vh - 32px);display:block}
+.ovside{padding:18px 20px;overflow-y:auto;max-height:calc(100vh - 32px)}
+.ovside label{display:block;font-size:14px;color:var(--quiet);margin:10px 0}
+select{font:inherit;font-size:16px;min-height:44px;width:100%;margin-top:4px;padding:0 8px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+.vd{font-weight:600;font-size:17px;margin-top:8px}
+.vd.v-use{color:var(--use);background:none}.vd.v-fix{color:var(--fix);background:none}.vd.v-reject{color:var(--rej);background:none}
+.meter{display:grid;grid-template-columns:10.5em minmax(0,1fr) 2.4em;gap:8px;align-items:center;font-size:14px;margin:3px 0}
+.meter i{display:block;height:8px;border-radius:4px;background:var(--rule);overflow:hidden}
+.meter i b{display:block;height:100%;background:var(--blue)}
+.meter span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.bad li{color:var(--rej)}
+.ovbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ctx{max-width:1240px;margin:0 auto;padding:22px max(5vw,16px) 48px;border-top:1px solid var(--rule);font-size:15px;color:var(--quiet)}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}.ovin{grid-template-columns:minmax(0,1fr);overflow-y:auto}.ovside{max-height:none}.ovimg img{max-height:50vh}}
+@media(prefers-reduced-motion:no-preference){.shots{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<script type="application/json" id="state">{"images":[]}</script>
+<div class="band"><div class="wrap">
+  <h1>EN-01 reference board: Midjourney images checked against the texts</h1>
+  <p class="lead">Import your images for Indra's assembly hall. Each one lands beside the prompt that made it; <b>Analyze</b> grades it against that prompt, the Mahābhārata and Purāṇa sources, and the set's avoid list, then says what a modeller can take from it.</p>
+  <div class="bar">
+    <label class="btn main">Import images<input id="imp" type="file" accept="image/*" multiple hidden></label>
+    <button id="an" class="go">Analyze</button>
+    <button id="stop" hidden>Stop</button>
+    <button id="notes">Copy review notes</button>
+  </div>
+  <p class="status" id="status" role="status">Name files with the prompt id (for example EN-01_P04_v1.png) and they sort themselves. You can also drop images anywhere on the page.</p>
+  <div class="counts" id="counts"></div>
+</div></div>
+<div id="unsorted"></div>
+<div id="rows"></div>
+<div class="ctx"><h4>What the analysis is checked against</h4><p id="ctxp"></p></div>
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovt">
+  <div class="ovin"><div class="ovimg"><img id="ovimg" alt=""></div>
+  <div class="ovside"><h3 id="ovt"></h3>
+    <label>Prompt it was made from<select id="ovsel"></select></label>
+    <div id="ovres"></div>
+    <div class="ovbtn"><button id="ovan" class="go">Analyze this image</button><button id="ovrm">Remove</button><button id="ovx">Close</button></div>
+  </div></div>
+</div>
+<script>
+{
+const P=[
+{id:"P01",type:"A",title:"Radiant court, down the aisle",why:"Key image for the hero state. Opens with the Sabha Parva facts: lustre of the sun, crystal pillars, celestial trees inside the hall, Airāvata for scale.",text:"a vast open-sided celestial assembly hall in heaven, long processional aisle of polished white marble with a gold inlay band, double rows of crystal pillars banded in gold under carved stone brackets, flowering celestial trees growing between the pillars, lotus pools beside the aisle, a stepped dais with a gold canopied throne for two at the far end, light seeming to come from the pillars themselves, tiny white four-tusked elephant walking the aisle for scale, Vijayanagara mandapa architecture, Hampi Vittala pillar rhythm, colour of Raja Ravi Varma, cinematic wide, volumetric haze --ar 21:9 --style raw --no greek columns, roman arches, domes, gothic, neon, sci-fi"},
+{id:"P02",type:"A",title:"Drained court after the curse",why:"Same hall after Durvāsā's curse (Vishnu Purana 1.9): only the state words change, so the two images compare cleanly.",text:"the same vast celestial assembly hall after a curse, crystal pillars clouded milky and cracked, gold turned to dull lead grey, lotus pools low and dark with closed lotuses, celestial trees bare, garlands wilted, one crushed flower garland lying alone on the marble aisle, flat grey overcast light through the open sides, long shadows, abandoned and silent, Vijayanagara mandapa architecture --ar 21:9 --style raw --no greek columns, roman arches, domes, gothic, people, neon"},
+{id:"P03",type:"A",title:"Road version of the garland scene",why:"In the Vishnu Purana the garland is given on Indra's way; in the Padma Purana on the way to Nandana. Run it to decide where the scene is set.",text:"a white four-tusked elephant in procession on a celestial road toward a flowering garden of wish-fulfilling trees, a gold howdah, attendant gods with parasols and chamaras, a crushed marigold and lotus garland on the stone road in front of the elephant, golden heavenly city towers in haze behind, Pahari miniature composition, cinematic --ar 21:9 --style raw --no greek columns, domes, neon"},
+{id:"P04",type:"B",title:"Inner crystal pillar",why:"Modelling callout. Indian pillar parts in order (base, octagonal and sixteen-sided shaft, kumbha, bracket) so the image reads as a buildable section.",text:"orthographic front and side elevation of an Indian temple pillar for a celestial hall, square moulded base, octagonal lower shaft, sixteen-sided upper shaft of clear crystal with three gold bands, cushion-shaped kumbha capital, square abacus, four-way flower bracket with hanging lotus buds, Hoysala and Vijayanagara detailing, model reference sheet, neutral grey background, even studio light, no perspective --ar 3:4 --style raw --s 50 --no people, greek, corinthian, ionic, doric"},
+{id:"P05",type:"B",title:"Outer pillar with yāḷi",why:"Callout for the rearing yāḷi bracket of the Vijayanagara mandapas; clean silhouette for blocking.",text:"orthographic front and side elevation of a tall carved stone temple pillar with a rearing yali bracket, a mythical lion-elephant creature on its hind legs with curled tail and open jaws springing from the pillar, Vijayanagara Hampi style, clean silhouette, model reference sheet, neutral grey background, even light --ar 3:4 --style raw --s 50 --no people, greek, gargoyle, dragon"},
+{id:"P06",type:"C",title:"Yāḷi head detail",why:"Material and carving close-up for sculpt and surfacing; gold traces over granite.",text:"close-up of a carved stone yali bracket head, lion face with elephant trunk curl, rolling eyes, carved mane, weathered granite with traces of gold leaf, raking light, sculpture photography --ar 1:1 --style raw --no dragon, gargoyle"},
+{id:"P07",type:"B",title:"Corbelled ceiling bay",why:"Worm's-eye callout of the rotated-square corbel ceiling closed by a lotus: Indian roofing, never a dome or vault.",text:"worm's-eye orthographic view of a corbelled Indian temple ceiling bay, square frames stepping inward rotated 45 degrees each tier, closed by a carved hanging lotus medallion with three rings of petals, Hoysala lathe-turned detail, model reference, neutral light --ar 1:1 --style raw --s 50 --no dome, vault, gothic, people"},
+{id:"P08",type:"B",title:"Beam and kapota cornice",why:"Callout for the lintel, curved kapota and kūḍu arches, so the cornice is Dravidian and not a Greek entablature.",text:"orthographic front and section of a temple lintel beam with a curved kapota cornice and a row of small horseshoe kudu arches, Dravidian mandapa detail, model reference sheet, neutral grey background --ar 16:9 --style raw --s 50 --no greek entablature, triglyph, dentil"},
+{id:"P09",type:"B",title:"Toraṇa gateway",why:"Entrance callout sized for Airāvata with rider (Vana Parva 42 puts him at the gates).",text:"orthographic front elevation of a monumental Indian torana gateway, two tall carved posts, a curved arched beam with makara (crocodile-elephant) terminals at both ends, opening 8 m wide and 6.5 m high for an elephant with rider, Sanchi and Vijayanagara references, model reference sheet --ar 4:3 --style raw --s 50 --no roman arch, triumphal arch, gothic, people"},
+{id:"P10",type:"B",title:"Throne for two and canopy",why:"Indra sits with Śacī (Sabha Parva 7), so the throne seats two; the canopy is a stepped roof with a kalaśa, not a dome.",text:"orthographic front and side of a gold throne for two under a four-pillared canopy with a stepped pyramidal roof and kalasha finial, lion-foot legs, silk cushions, Indian royal throne, model reference sheet, neutral background --ar 3:4 --style raw --s 50 --no european throne, dome, people"},
+{id:"P11",type:"B",title:"Relief back screen",why:"Frontal view of the long relief wall behind the dais; Hoysala relief density.",text:"a 60 m long carved gold and crystal relief wall behind a throne, framed panels of gods in procession, Hoysala relief density, frontal orthographic view, even light --ar 21:9 --style raw --no greek frieze, roman, people in front"},
+{id:"P12",type:"B",title:"Lotus pool and fountain",why:"Puṣkariṇī plan and section: the text's name Pushkaramalini suggests lotus pools; crystal fountains are in the spec.",text:"orthographic plan and section of an Indian stepped lotus pool (pushkarini) with carved stone coping, a round lotus-basin fountain, lotus pads and buds, Hampi stepped tank reference --ar 1:1 --style raw --s 50 --no greek fountain, statue, people"},
+{id:"P13",type:"C",title:"Floor inlay",why:"Top-down texture reference for the marble and gold floor that must hold the 1 m garland close-up.",text:"top-down view of polished white marble floor with a gold inlay band of repeating lotus lozenges and chevrons, pietra dura technique, even light, texture reference --ar 1:1 --style raw --no people, perspective"},
+{id:"P14",type:"C",title:"Garland, fresh and fallen",why:"The story's key prop: Durvāsā's garland, fresh and then crushed, side by side.",text:"two studies side by side, a fresh garland of marigold, lotus and jasmine strung on thread, and the same garland crushed and broken lying on white marble, macro photography, soft light --ar 16:9 --style raw --no people, plastic"},
+{id:"P15",type:"B",title:"Kalpavṛkṣa tree",why:"The hall is 'adorned with celestial trees'; the wish-fulfilling tree translated from miniature painting into a 3D tree.",text:"orthographic studies of a wish-fulfilling celestial tree in a carved stone planter, broad dome canopy, hanging garland-like streamers and jewel fruits, Indian miniature painting form translated to a 3D tree reference, neutral background --ar 3:4 --style raw --s 75 --no christmas tree, bonsai"},
+{id:"P16",type:"B",title:"Dīpa stambha",why:"Brass lamp pillar for the aisle; oil lamps only.",text:"orthographic front of a South Indian brass lamp pillar, tiers of oil-lamp rings tapering upward, carved base, model reference sheet --ar 2:3 --style raw --s 50 --no candles, electric light"}];
+const TYPE={A:"key view: mood, scale and light",B:"callout: orthographic, neutral light, the modelling reference",C:"detail: material close-up for surfacing"};
+const CTX="Set EN-01, Amaravati court: Indra's assembly hall (Sudharma) in the CG film The Unseen Sun. What the texts say: Mahabharata Sabha Parva 7: the hall is full of lustre, has the splendour of the sun, was built by Indra himself, and is furnished with rooms and seats and adorned with celestial trees; Indra sits there with Sachi, in white robes with many-coloured garlands. Puranic accounts: Amaravati built by Vishvakarma, diamond pillars, gold furniture; the Nandana garden and the Kalpavriksha nearby. Vana Parva 42: the white four-tusked elephant Airavata at the gates. Vishnu Purana 1.9: Durvasa gives Indra a garland; Indra puts it on Airavata's brow, the elephant casts it to the ground, and Durvasa curses Indra's fortune to fall the same way. Film choices: Indian temple-hall architecture only (Vijayanagara, Hoysala, Chalukya), a double colonnade, lotus pools, a 64 x 90 m plan, two states (radiant: gold, crystal, high warm light; drained: gold to lead grey, flat overcast light). The set must: give an aisle wide enough for Airavata (3.4 m tall); gold-leaf colonnades and pearl arches; crystal fountains; a raised throne dais; a polished marble floor that holds a 1 m close-up of the crushed garland. Avoid: Greek or Roman orders, pediments, domes on drums, Mughal arches, Gothic arches, neon or sci-fi glow. Story law: Krishna or Vishnu is never shown as a figure (no blue-skinned deity, no face).";
+document.getElementById('ctxp').textContent=CTX;
+const st=(()=>{try{return JSON.parse(document.getElementById('state').textContent)}catch(e){return{images:[]}}})();
+if(!Array.isArray(st.images))st.images=[];
+const local=new Map();let assets=null,art=null,sampleFn=null,ctl=null,cur=null,busy=new Set();
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const say=t=>{$('#status').textContent=t};
+const num=v=>{v=Number(v);return isFinite(v)?Math.max(0,Math.min(10,v)):0};
+const score=a=>a?((num(a.prompt_match)+num(a.story_fit)+num(a.modelling_use))/3).toFixed(1):'';
+const vcls=a=>a&&['use','fix','reject'].includes(a.verdict)?'v-'+a.verdict:'';
+const VL={use:'Use as reference',fix:'Usable after a fix',reject:'Do not use'};
+const srcOf=im=>im.local||(im.asset?'/_blob/'+encodeURIComponent(im.asset):'');
+const matchP=n=>{const m=String(n).match(/(?:^|[^a-z0-9])P(\d{1,2})(?!\d)/i);if(!m)return null;const id='P'+String(+m[1]).padStart(2,'0');return P.some(p=>p.id===id)?id:null};
+function shotHtml(im,best){const a=im.analysis;return `<figure class="shot"><button data-open="${esc(im.id)}" class="${busy.has(im.id)?'busy':''}" aria-label="Open ${esc(im.name)}"><img loading="lazy" src="${esc(srcOf(im))}" alt="${esc(im.name)}">${best?'<span class="best">Best</span>':''}</button><figcaption>${a?`<span class="pill ${vcls(a)}">${score(a)}</span>`:'<span class="pill">new</span>'}<span>${esc(im.name)}</span></figcaption></figure>`}
+function render(){
+  const ims=st.images,done=ims.filter(i=>i.analysis);
+  const c=k=>done.filter(i=>i.analysis.verdict===k).length;
+  $('#counts').innerHTML=`<span><b>${ims.length}</b> images</span><span><b>${done.length}</b> analysed</span><span><b>${c('use')}</b> use</span><span><b>${c('fix')}</b> fix</span><span><b>${c('reject')}</b> reject</span><span><b>${new Set(ims.map(i=>i.prompt).filter(Boolean)).size}</b> of 16 prompts covered</span>`;
+  const un=ims.filter(i=>!i.prompt);
+  $('#unsorted').innerHTML=un.length?`<section class="row"><div class="pcard"><p class="pmeta"><b>Unsorted</b></p><h3>Images without a prompt id</h3><p class="why">Open one and choose its prompt, or rename the file with P01 to P16 before importing.</p></div><div class="shots">${un.map(i=>shotHtml(i,false)).join('')}</div></section>`:'';
+  $('#rows').innerHTML=P.map(p=>{const mine=ims.filter(i=>i.prompt===p.id);let bid=null,bs=-1;for(const i of mine)if(i.analysis&&+score(i.analysis)>bs){bs=+score(i.analysis);bid=i.id}
+    return `<section class="row" id="${p.id.toLowerCase()}"><div class="pcard"><p class="pmeta"><b>EN-01 ${p.id}</b><span class="t ${p.type==='B'?'tB':''}">${p.type} · ${TYPE[p.type].split(':')[0]}</span><span>${mine.length} image${mine.length===1?'':'s'}</span></p><h3>${esc(p.title)}</h3><p class="why">${esc(p.why)}</p><details><summary>Prompt</summary><pre>${esc(p.text)}</pre><button class="small" data-copy="${p.id}">Copy prompt</button></details><label class="btn small">Add images<input type="file" accept="image/*" multiple hidden data-for="${p.id}"></label></div><div class="shots" tabindex="0" aria-label="${p.id} images">${mine.length?mine.map(i=>shotHtml(i,i.id===bid&&mine.length>1)).join(''):`<p class="empty">No images yet. Name files EN-01_${p.id}_v1.png to sort them here.</p>`}</div></section>`}).join('');
+  if(cur)fillOv();
+}
+async function shrink(file){
+  const url=URL.createObjectURL(file);const img=new Image();img.src=url;await img.decode();
+  const k=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');
+  c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));return{blob,w:c.width,h:c.height};
+}
+async function importFiles(files,forced){
+  files=[...files].filter(f=>f.type.startsWith('image/'));if(!files.length)return;
+  let n=0,failed=0;
+  for(const f of files){
+    say(`Importing ${++n} of ${files.length}: ${f.name}`);
+    try{const {blob,w,h}=await shrink(f);const im={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name:f.name,prompt:forced||matchP(f.name),w,h,added:new Date().toISOString().slice(0,10),analysis:null};
+      if(assets){try{const r=await assets.upload(blob);im.asset=r.id}catch(e){failed++}}
+      local.set(im.id,blob);im.local=URL.createObjectURL(blob);st.images.push(im);render();
+    }catch(e){failed++}
+  }
+  say(`Imported ${files.length-failed} image${files.length===1?'':'s'}.${failed?` ${failed} could not be stored and stay only until you close the page.`:''}${assets?'':' This view cannot store images, so they stay only until you close the page.'}`);
+  save();
+}
+async function blobOf(im){if(local.has(im.id))return local.get(im.id);const r=await fetch(srcOf(im));const b=await r.blob();local.set(im.id,b);return b}
+function ask(im){
+  const p=P.find(x=>x.id===im.prompt);
+  return CTX+"\n\n"+(p?`The attached image was generated in Midjourney from prompt EN-01 ${p.id}, type ${p.type} (${TYPE[p.type]}).\nPrompt: ${p.text}\nWhy this prompt exists: ${p.why}`:"The attached image has no prompt id; judge it against the set as a whole and name the closest of prompts P01 to P16 in prompt_fix.")+
+  "\n\nYou are the art director checking this image as a 3D modelling reference. Judge only what you can see. For type B, also judge whether it is truly orthographic, evenly lit and readable as construction. Midjourney often adds Greek or Mughal forms, domes, text or watermarks: name any you see.\nReturn only JSON, no prose, with these keys: prompt_match (0-10), story_fit (0-10, against the texts and film choices above), modelling_use (0-10), verdict (\"use\", \"fix\" or \"reject\"), summary (one sentence), matches (array of short strings), problems (array of short strings), forbidden (array of avoided elements seen; empty if none), modelling_notes (array: proportions, part counts, mouldings, materials a modeller can take), prompt_fix (a revised Midjourney prompt that fixes the problems, or an empty string).";
+}
+async function analyze(list){
+  if(!sampleFn){say('Analysis is not available in this view. Open the board on claude.ai to use it.');return}
+  try{const lim=await sampleFn.limits();if(lim&&lim.images===false){say('Image analysis is not available for this account.');return}}catch(e){}
+  if(!list.length){say('Nothing to analyse: every image already has a result. Open an image to check it again.');return}
+  ctl=new AbortController();$('#stop').hidden=false;$('#an').disabled=true;let n=0,ok=0;
+  for(const im of list){
+    if(ctl.signal.aborted)break;
+    say(`Analysing ${++n} of ${list.length}: ${im.name}`);busy.add(im.id);render();
+    try{const b=await blobOf(im);const r=await sampleFn(ask(im),{images:[b],signal:ctl.signal,modelTier:'default'});
+      const t=r.text||'';const j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+      j.on=new Date().toISOString().slice(0,10);im.analysis=j;ok++;
+    }catch(e){busy.delete(im.id);render();
+      if(e&&e.code==='not_granted'){say('Analysis was not allowed. Allow Claude access when asked, then press Analyze again.');break}
+      if(e&&e.code==='rate_limited'){say('Too many requests for now. Wait a minute, then press Analyze again; finished results are kept.');break}
+      if(ctl.signal.aborted)break;
+      say(`Could not read the answer for ${im.name}; it was skipped.`);}
+    busy.delete(im.id);render();
+  }
+  $('#stop').hidden=true;$('#an').disabled=false;ctl=null;
+  if(ok){say(`Analysed ${ok} image${ok===1?'':'s'}. Open any print to read its notes.`);save()}
+}
+function meter(l,v){v=num(v);return `<div class="meter"><span>${l}</span><i><b style="width:${v*10}%"></b></i><span>${v}</span></div>`}
+function lst(h,a,c){a=Array.isArray(a)?a.filter(Boolean):[];return a.length?`<h4>${h}</h4><ul class="${c||''}">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+function fillOv(){
+  const im=st.images.find(i=>i.id===cur);if(!im){closeOv();return}const a=im.analysis;
+  $('#ovimg').src=srcOf(im);$('#ovimg').alt=im.name;$('#ovt').textContent=im.name;
+  $('#ovsel').innerHTML='<option value="">Unsorted</option>'+P.map(p=>`<option value="${p.id}"${p.id===im.prompt?' selected':''}>${p.id} · ${esc(p.title)}</option>`).join('');
+  $('#ovres').innerHTML=busy.has(im.id)?'<p class="status">Checking this image…</p>':a?`<p class="vd ${vcls(a)}">${esc(VL[a.verdict]||a.verdict)} · ${score(a)} / 10</p><p>${esc(a.summary)}</p>${meter('Matches the prompt',a.prompt_match)}${meter('Fits the texts',a.story_fit)}${meter('Use for modelling',a.modelling_use)}${lst('Agrees',a.matches)}${lst('Disagrees',a.problems)}${lst('Avoided elements seen',a.forbidden,'bad')}${lst('For the modeller',a.modelling_notes)}${a.prompt_fix?`<h4>Revised prompt</h4><pre>${esc(a.prompt_fix)}</pre><button class="small" data-fix="${esc(im.id)}">Copy revised prompt</button>`:''}<p class="status">Checked ${esc(a.on||'')}</p>`:'<p class="status">Not analysed yet.</p>';
+  $('#ovan').textContent=a?'Check again':'Analyze this image';
+}
+let lastFocus=null;
+function openOv(id){lastFocus=document.activeElement;cur=id;$('#ov').hidden=false;fillOv();$('#ovx').focus()}
+function closeOv(){if($('#ov').hidden)return;$('#ov').hidden=true;cur=null;if(dirty){dirty=false;save()}if(lastFocus)lastFocus.focus()}
+let dirty=false,saveT=null;
+function save(){clearTimeout(saveT);saveT=setTimeout(doSave,1200)}
+async function doSave(){
+  if(!art)return;if(ctl||!$('#ov').hidden){dirty=true;return}
+  const keep=st.images.filter(i=>i.asset).map(({local:_l,...r})=>r);
+  let html='';try{const r=await fetch('index.html',{cache:'no-store'});html=await r.text()}catch(e){}
+  if(!/^\s*<!DOCTYPE html>/i.test(html)||!html.includes('id="state"')){say('Could not save this time; your images are still here.');return}
+  const json=JSON.stringify({images:keep}).replace(/</g,'\\u003c');
+  html=html.replace(/(<script type="application\/json" id="state">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
+  try{await art.publish(html)}catch(e){if(e&&(e.code==='not_granted'||e.code==='not_writer'))say('You can view this board but not save to it.');else if(!(e&&e.code==='conflict'))say('Could not save this time; your images are still here.')}
+}
+function copy(t,btn){const done=()=>{const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1400)};try{navigator.clipboard.writeText(t).then(done,()=>say('Copy was blocked; select the text and copy it by hand.'))}catch(e){say('Copy was blocked; select the text and copy it by hand.')}}
+function notes(){
+  const L=['# EN-01 reference review',''];
+  for(const p of P){const mine=st.images.filter(i=>i.prompt===p.id&&i.analysis).sort((a,b)=>score(b.analysis)-score(a.analysis));if(!mine.length)continue;
+    L.push(`## ${p.id} ${p.title}`);for(const i of mine){const a=i.analysis;L.push(`- ${i.name}: ${a.verdict} ${score(a)}/10. ${a.summary||''}`);
+      if((a.modelling_notes||[]).length)L.push(`  - For the modeller: ${a.modelling_notes.join('; ')}`);if((a.problems||[]).length)L.push(`  - Problems: ${a.problems.join('; ')}`);if((a.forbidden||[]).length)L.push(`  - Avoided elements seen: ${a.forbidden.join('; ')}`);}
+    L.push('');}
+  return L.length>2?L.join('\n'):'';
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.open)openOv(t.dataset.open);
+  else if(t.dataset.copy)copy(P.find(p=>p.id===t.dataset.copy).text,t);
+  else if(t.dataset.fix){const im=st.images.find(i=>i.id===t.dataset.fix);if(im)copy(im.analysis.prompt_fix,t)}
+});
+document.addEventListener('change',e=>{const i=e.target;if(i.type==='file'){importFiles(i.files,i.dataset.for||null);i.value=''}});
+$('#an').onclick=()=>analyze(st.images.filter(i=>!i.analysis));
+$('#stop').onclick=()=>{if(ctl)ctl.abort();say('Stopped. Finished results are kept.')};
+$('#notes').onclick=e=>{const t=notes();if(!t){say('No results yet: analyse some images first.');return}copy(t,e.currentTarget)};
+$('#ovx').onclick=closeOv;
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeOv()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
+$('#ovsel').onchange=e=>{const im=st.images.find(i=>i.id===cur);if(!im)return;im.prompt=e.target.value||null;im.analysis=null;dirty=true;render()};
+$('#ovan').onclick=()=>{const im=st.images.find(i=>i.id===cur);if(im)analyze([im])};
+$('#ovrm').onclick=async()=>{const im=st.images.find(i=>i.id===cur);if(!im)return;
+  st.images=st.images.filter(i=>i!==im);if(im.asset&&assets){try{await assets.delete(im.asset)}catch(e){}}dirty=true;closeOv();render();say(`Removed ${im.name}.`)};
+document.addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drop')});
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drop')});
+document.addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drop');const row=e.target.closest('.row[id]');importFiles(e.dataTransfer.files,row&&/^p\d\d$/.test(row.id)?row.id.toUpperCase():null)});
+render();
+function init(){if(!(window.claude&&window.claude.use))return false;
+  claude.use('assets').then(a=>{assets=a}).catch(()=>{});
+  claude.use('artifact').then(a=>{art=a}).catch(()=>{});
+  claude.use('sample').then(s=>{sampleFn=s;if(!s)$('#an').disabled=true}).catch(()=>{});return true}
+if(!init())window.addEventListener('load',()=>{if(!init())$('#an').disabled=true});
+}
+</script>
+</body>
+</html>
