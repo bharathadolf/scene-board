@@ -18,7 +18,7 @@ const P=[
 {id:"P16",type:"B",title:"Dīpa stambha",why:"Brass lamp pillar for the aisle; oil lamps only.",text:"orthographic front of a South Indian brass lamp pillar, tiers of oil-lamp rings tapering upward, carved base, model reference sheet --ar 2:3 --style raw --s 50 --no candles, electric light"}];
 const TYPE={A:"key view: mood, scale and light",B:"callout: orthographic, neutral light, the modelling reference",C:"detail: material close-up for surfacing"};
 const CTX="Set EN-01, Amaravati court: Indra's assembly hall (Sudharma) in the CG film The Unseen Sun. What the texts say: Mahabharata Sabha Parva 7: the hall is full of lustre, has the splendour of the sun, was built by Indra himself, and is furnished with rooms and seats and adorned with celestial trees; Indra sits there with Sachi, in white robes with many-coloured garlands. Puranic accounts: Amaravati built by Vishvakarma, diamond pillars, gold furniture; the Nandana garden and the Kalpavriksha nearby. Vana Parva 42: the white four-tusked elephant Airavata at the gates. Vishnu Purana 1.9: Durvasa gives Indra a garland; Indra puts it on Airavata's brow, the elephant casts it to the ground, and Durvasa curses Indra's fortune to fall the same way. Film choices: Indian temple-hall architecture only (Vijayanagara, Hoysala, Chalukya), a double colonnade, lotus pools, a 64 x 90 m plan, two states (radiant: gold, crystal, high warm light; drained: gold to lead grey, flat overcast light). The set must: give an aisle wide enough for Airavata (3.4 m tall); gold-leaf colonnades and pearl arches; crystal fountains; a raised throne dais; a polished marble floor that holds a 1 m close-up of the crushed garland. Avoid: Greek or Roman orders, pediments, domes on drums, Mughal arches, Gothic arches, neon or sci-fi glow. Story law: Krishna or Vishnu is never shown as a figure (no blue-skinned deity, no face).";
-document.getElementById('ctxp').textContent=CTX;
+{const c=document.getElementById('ctxp');if(c)c.textContent=CTX}
 const st=(()=>{try{return JSON.parse(document.getElementById('state').textContent)}catch(e){return{}}})();
 if(!Array.isArray(st.images))st.images=[];
 if(!st.prompts||typeof st.prompts!=='object')st.prompts={};
@@ -27,8 +27,15 @@ if(!Array.isArray(st.log))st.log=[];
 for(const pid in st.prompts){const a=st.prompts[pid];if(!Array.isArray(a)){delete st.prompts[pid];continue}
   if(a.some(e=>!e.v))a.slice().reverse().forEach((e,i)=>{e.v=i+2})}
 for(const im of st.images)if(!im.pv)im.pv=1;
+const fmtV=v=>'v'+String(v).padStart(3,'0');
 const maxV=pid=>Math.max(1,...(st.prompts[pid]||[]).map(e=>e.v));
 for(const p of P){const it=st.iter[p.id];if(!it)st.iter[p.id]={active:maxV(p.id),approved:null};else if(!it.active)it.active=maxV(p.id)}
+for(const p of P){const it=st.iter[p.id];it.active=maxV(p.id);if(!it.view||it.view>it.active)it.view=it.active}
+const pad3=n=>String(n).padStart(3,'0');
+function autoName(im){if(!im.prompt){im.name=im.orig||im.name;im.take=null;return}
+  const used=st.images.filter(i=>i!==im&&i.prompt===im.prompt&&i.pv===im.pv).map(i=>+String(i.take||'').replace(/\D/g,'')||0);
+  im.take='t'+pad3(Math.max(0,...used)+1);im.name=`EN-01_${im.prompt}_${fmtV(im.pv)}_${im.take}.jpg`}
+for(const im of st.images){if(!im.orig)im.orig=im.name;if(im.prompt&&!/^EN-01_P\d\d_v\d{3}_t\d{3}\.jpg$/.test(im.name))autoName(im)}
 const local=new Map();let assets=null,art=null,sampleFn=null,ctl=null,cur=null,busy=new Set(),genBusy=new Set(),F='all',Q='';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -73,26 +80,26 @@ function status(pid){
 }
 function visible(p){
   if(F!=='all'&&status(p.id)!==F)return false;if(!Q)return true;
-  const q=Q.toLowerCase();return (p.id+' '+p.title).toLowerCase().includes(q)||st.images.some(i=>i.prompt===p.id&&i.name.toLowerCase().includes(q));
+  const q=Q.toLowerCase();return (p.id+' '+p.title).toLowerCase().includes(q)||st.images.some(i=>i.prompt===p.id&&(i.name+' '+(i.orig||'')).toLowerCase().includes(q));
 }
 function shotHtml(im,isBest,pid){const a=im.analysis,ap=pid&&st.iter[pid].approved===im.id;return `<figure class="shot"><button data-open="${esc(im.id)}" class="${busy.has(im.id)?'busy':''}" aria-label="Open ${esc(im.name)}"><img loading="lazy" src="${esc(srcOf(im))}" alt="${esc(im.name)}">${isBest?'<span class="best">Best</span>':''}${ap?'<span class="ok">Reference</span>':''}</button><figcaption>${a?`<span class="pill ${qcPass(im)?'v-use':'v-reject'}">${score(a)} QC ${qcPass(im)?'pass':'fail'}</span>`:im.failed?'<span class="pill v-reject">failed</span>':'<span class="pill">new</span>'}<span>${esc(im.name)}</span></figcaption></figure>`}
 function npHtml(p,it,mine){
   const c=mine.filter(i=>i.pv===it.active),weak=c.filter(i=>i.failed||(i.analysis&&!qcPass(i))).length;
-  return `<div class="np"><h4>New Midjourney prompt (makes v${maxV(p.id)+1})</h4>${weak?`<p class="hint">${weak} image${weak===1?' in this iteration is':'s in this iteration are'} not good enough or failed the check. A new prompt will fix what the checks found.</p>`:''}<label for="nt-${p.id}" class="why">What to change (optional)</label><textarea id="nt-${p.id}" placeholder="For example: more space between pillars, no figures, stronger gold bands"></textarea><button class="small" data-gen="${p.id}" ${genBusy.has(p.id)?'disabled':''}>${genBusy.has(p.id)?'Writing…':'Write a new prompt'}</button></div>`;
+  return `<details class="np" data-k="np-${p.id}"><summary>Write ${fmtV(maxV(p.id)+1)} by hand</summary>${weak&&st.auto===false?`<p class="hint">${weak} image${weak===1?' in this iteration is':'s in this iteration are'} not good enough or failed the check. A new prompt will fix what the checks found.</p>`:''}<label for="nt-${p.id}" class="why">What to change (optional)</label><textarea id="nt-${p.id}" placeholder="For example: more space between pillars, no figures, stronger gold bands"></textarea><button class="small" data-gen="${p.id}" ${genBusy.has(p.id)?'disabled':''}>${genBusy.has(p.id)?'Writing…':'Write a new prompt'}</button></details>`;
 }
 function bmFields(key,o,ph){return `<div class="bmf">${BK.map(([k,l,mm])=>`<label>${l} (${mm})<input type="number" min="0" max="10" step="0.5" data-bf="${key}:${k}" value="${o[k]??''}" placeholder="${ph?ph[k]:''}"></label>`).join('')}</div><label class="bml">${key==='global'?'QC checks for every image, one per line':'Extra QC checks for this prompt, one per line'}<textarea data-bc="${key}">${esc((o.checks||[]).join('\n'))}</textarea></label>`}
 function bmHtml(pid){const o=st.bench.per[pid]||{},on=!!o.on;return `<details data-k="bm-${pid}"><summary>Benchmark: ${on?'own':'global'}</summary><label class="chk"><input type="checkbox" data-bon="${pid}"${on?' checked':''}> Use its own benchmark for this prompt</label>${on?`<p class="why">Empty boxes use the global value. Its checks are added to the global checks.</p>${bmFields(pid,o,st.bench.global)}`:'<p class="why">Uses the global benchmark.</p>'}</details>`}
 function rowHtml(p){
-  const it=st.iter[p.id],vs=vers(p.id),av=vs.find(v=>v.v===it.active)||vs[vs.length-1],mine=st.images.filter(i=>i.prompt===p.id);
+  const it=st.iter[p.id],vs=vers(p.id),av=vs.find(v=>v.v===it.view)||vs[vs.length-1],mine=st.images.filter(i=>i.prompt===p.id);
   const cnt=v=>mine.filter(i=>i.pv===v).length,s=status(p.id);
-  const chips=vs.map(v=>`<button aria-pressed="${v.v===it.active}" data-act="${p.id}:${v.v}">v${v.v}${v.orig?' original':''} · ${cnt(v.v)}</button>`).join('');
-  const groups=vs.slice().reverse().filter(v=>cnt(v.v)||v.v===it.active).map(v=>{const g=mine.filter(i=>i.pv===v.v),b=best(g);
-    return `<div class="grp"><p class="gh"><b>v${v.v}</b>${v.v===it.active?' · current iteration':''} · ${g.length} image${g.length===1?'':'s'}${b?` · best ${score(b.analysis)}`:''}</p>${g.length?`<div class="shots" tabindex="0" aria-label="${p.id} v${v.v} images">${g.map(i=>shotHtml(i,b===i&&g.length>1,p.id)).join('')}</div>`:`<p class="empty">No images in v${v.v} yet. Run its prompt in Midjourney, then add the images here.</p>`}</div>`}).join('');
+  const chips=vs.map(v=>`<button aria-pressed="${v.v===av.v}" data-act="${p.id}:${v.v}">${fmtV(v.v)}${v.v===it.active?' latest':''} · ${cnt(v.v)}</button>`).join('');
+  const groups=[av].map(v=>{const g=mine.filter(i=>i.pv===v.v),b=best(g);
+    return `<div class="grp"><p class="gh"><b>${fmtV(v.v)}</b>${v.v===it.active?' · latest iteration':' · earlier iteration'} · ${g.length} image${g.length===1?'':'s'}${b?` · best ${score(b.analysis)}`:''}</p>${g.length?`<div class="shots" tabindex="0" aria-label="${p.id} ${fmtV(v.v)} images">${g.map(i=>shotHtml(i,b===i&&g.length>1,p.id)).join('')}</div>`:`<p class="empty">No images in ${fmtV(v.v)} yet. Run its prompt in Midjourney, then add the images here.</p>`}</div>`}).join('');
   const hist=st.log.filter(l=>l.pid===p.id).slice(-30).reverse();
-  return `<section class="row" id="${p.id.toLowerCase()}"><div class="pcard"><p class="pmeta"><b>EN-01 ${p.id}</b><span class="t ${p.type==='B'?'tB':''}">${p.type} · ${TYPE[p.type].split(':')[0]}</span><span class="sp st-${s}">${SL[s]}</span></p><h3>${esc(p.title)}</h3><p class="why">${esc(p.why)}</p>
+  return `<section class="row" id="${p.id.toLowerCase()}"><div class="pcard"><p class="pmeta"><b>EN-01 ${p.id}</b><span class="t ${p.type==='B'?'tB':''}">${p.type} · ${TYPE[p.type].split(':')[0]}</span><span class="sp st-${s}">${SL[s]}</span></p><h3>${esc(p.title)}</h3>
   <div class="iters" role="group" aria-label="Iterations">${chips}</div>
-  <details data-k="pr-${p.id}"><summary>Prompt v${av.v}${av.orig?' (original)':''}</summary><pre>${esc(av.text)}</pre>${!av.orig&&av.changes&&av.changes.length?`<ul class="hist">${av.changes.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}<div class="ovbtn"><button class="small" data-copy="${p.id}:${av.v}">Copy prompt</button>${!av.orig&&!cnt(av.v)?`<button class="small" data-vdel="${p.id}:${av.v}">Delete v${av.v}</button>`:''}</div></details>
-  <label class="btn small">Add images to v${av.v}<input type="file" accept="image/*" multiple hidden data-for="${p.id}"></label>${npHtml(p,it,mine)}
+  <details data-k="pr-${p.id}"><summary>Prompt ${fmtV(av.v)}${av.orig?' (original)':''}</summary><p class="why">${esc(p.why)}</p><pre>${esc(av.text)}</pre>${!av.orig&&av.changes&&av.changes.length?`<ul class="hist">${av.changes.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}<div class="ovbtn"><button class="small" data-copy="${p.id}:${av.v}">Copy prompt</button>${!av.orig&&!cnt(av.v)?`<button class="small" data-vdel="${p.id}:${av.v}">Delete ${fmtV(av.v)}</button>`:''}</div></details>
+  <label class="btn small">Add images to ${fmtV(av.v)}<input type="file" accept="image/*" multiple hidden data-for="${p.id}"></label>${npHtml(p,it,mine)}
   ${bmHtml(p.id)}
   ${hist.length?`<details data-k="hi-${p.id}"><summary>History (${hist.length})</summary><ul class="hist">${hist.map(h=>`<li>${esc(h.at)} · ${esc(h.text)}</li>`).join('')}</ul></details>`:''}</div>
   <div>${groups}</div></section>`;
@@ -104,7 +111,7 @@ function render(){
   $('#filters').innerHTML=[['all','All',16],...Object.keys(SL).map(k=>[k,SL[k],S.filter(x=>x===k).length])].map(([k,l,n])=>`<button data-f="${k}" aria-pressed="${F===k}">${l} · ${n}</button>`).join('');
   const vis=P.filter(visible);
   $('#pt').innerHTML=vis.length?vis.map(p=>{const it=st.iter[p.id],mine=ims.filter(i=>i.prompt===p.id),b=best(mine),s=status(p.id),ap=ims.find(i=>i.id===it.approved);
-    return `<tr><td><a href="#${p.id.toLowerCase()}">${p.id}</a> ${esc(p.title)}</td><td class="n">v${it.active} of ${maxV(p.id)}</td><td class="n">${mine.filter(i=>i.pv===it.active).length} now · ${mine.length} all</td><td class="n">${b?score(b.analysis):'none'}${mine.some(i=>i.analysis&&i.pv===it.active)?` · ${mine.filter(i=>i.pv===it.active&&qcPass(i)).length} of ${mine.filter(i=>i.pv===it.active&&i.analysis).length} pass QC`:''}</td><td><span class="sp st-${s}">${SL[s]}</span></td><td>${ap?esc(ap.name):'none'}</td></tr>`}).join(''):'<tr><td colspan="6">No prompts match.</td></tr>';
+    return `<tr><td><a href="#${p.id.toLowerCase()}">${p.id}</a> ${esc(p.title)}</td><td class="n">${fmtV(it.active)}</td><td class="n">${mine.filter(i=>i.pv===it.active).length} now · ${mine.length} all</td><td class="n">${b?score(b.analysis):'none'}${mine.some(i=>i.analysis&&i.pv===it.active)?` · ${mine.filter(i=>i.pv===it.active&&qcPass(i)).length} of ${mine.filter(i=>i.pv===it.active&&i.analysis).length} pass QC`:''}</td><td><span class="sp st-${s}">${SL[s]}</span></td><td>${ap?esc(ap.name):'none'}</td></tr>`}).join(''):'<tr><td colspan="6">No prompts match.</td></tr>';
   const un=ims.filter(i=>!i.prompt);
   $('#unsorted').innerHTML=un.length?`<section class="row"><div class="pcard"><p class="pmeta"><b>Unsorted</b></p><h3>Images without a prompt id</h3><p class="why">Open one and choose its prompt, or rename the file with P01 to P16 before importing.</p></div><div class="shots">${un.map(i=>shotHtml(i,false,null)).join('')}</div></section>`:'';
   $('#rows').innerHTML=vis.map(rowHtml).join('');
@@ -125,10 +132,10 @@ async function importFiles(files,forced){
   for(const f of files){
     say(`Importing ${++n} of ${files.length}: ${f.name}`);
     try{const {blob,w,h}=await shrink(f);const nm=parseName(f.name),pid=forced||nm.pid;
-      let pv=pid?st.iter[pid].active:1;if(pid&&nm.v&&(!forced||!nm.pid||nm.pid===forced)){if(nm.v<=maxV(pid))pv=nm.v;else bad.push(f.name)}
+      let pv=pid?(forced?st.iter[pid].view:st.iter[pid].active):1;if(pid&&nm.v&&(!forced||!nm.pid||nm.pid===forced)){if(nm.v<=maxV(pid))pv=nm.v;else bad.push(f.name)}
       const im={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name:f.name,prompt:pid,pv,take:nm.take,w,h,added:new Date().toISOString().slice(0,10),analysis:null};
       if(assets){try{const r=await assets.upload(blob);im.asset=r.id}catch(e){failed++}}
-      local.set(im.id,blob);im.local=URL.createObjectURL(blob);st.images.push(im);if(pid)per[pid]=(per[pid]||0)+1;render();
+      im.orig=f.name;if(pid)autoName(im);local.set(im.id,blob);im.local=URL.createObjectURL(blob);st.images.push(im);if(pid)per[pid]=(per[pid]||0)+1;render();
     }catch(e){failed++}
   }
   for(const pid in per)log(pid,`Imported ${per[pid]} image${per[pid]===1?'':'s'}`);
@@ -138,7 +145,7 @@ async function importFiles(files,forced){
 async function blobOf(im){if(local.has(im.id))return local.get(im.id);const r=await fetch(srcOf(im));const b=await r.blob();local.set(im.id,b);return b}
 function ask(im){
   const p=P.find(x=>x.id===im.prompt);
-  return CTX+"\n\n"+(p?`The attached image was generated in Midjourney from prompt EN-01 ${p.id}, iteration v${im.pv}, type ${p.type} (${TYPE[p.type]}).\nPrompt: ${vText(p.id,im.pv)}\nWhy this prompt exists: ${p.why}`:"The attached image has no prompt id; judge it against the set as a whole and name the closest of prompts P01 to P16 in prompt_fix.")+
+  return CTX+"\n\n"+(p?`The attached image was generated in Midjourney from prompt EN-01 ${p.id}, iteration ${fmtV(im.pv)}, type ${p.type} (${TYPE[p.type]}).\nPrompt: ${vText(p.id,im.pv)}\nWhy this prompt exists: ${p.why}`:"The attached image has no prompt id; judge it against the set as a whole and name the closest of prompts P01 to P16 in prompt_fix.")+
   "\n\nYou are the art director checking this image as a 3D modelling reference. Judge only what you can see. For type B, also judge whether it is truly orthographic, evenly lit and readable as construction. Midjourney often adds Greek or Mughal forms, domes, text or watermarks: name any you see.\n\nQC checks: answer each one as pass true or false with a short note, in this order:\n"+checksFor(im).map((c,i)=>(i+1)+'. '+c).join('\n')+"\nReturn only JSON, no prose, with these keys: checks (array, one {\"check\":\"...\",\"pass\":true,\"note\":\"...\"} per QC check, same order), prompt_match (0-10), story_fit (0-10, against the texts and film choices above), modelling_use (0-10), verdict (\"use\", \"fix\" or \"reject\"), summary (one sentence), matches (array of short strings), problems (array of short strings), forbidden (array of avoided elements seen; empty if none), modelling_notes (array: proportions, part counts, mouldings, materials a modeller can take), prompt_fix (a revised Midjourney prompt that fixes the problems, or an empty string).";
 }
 async function analyze(list){
@@ -152,31 +159,37 @@ async function analyze(list){
     try{const b=await blobOf(im);const r=await sampleFn(ask(im),{images:[b],signal:ctl.signal,modelTier:'default'});
       const t=r.text||'';const j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
       j.on=new Date().toISOString().slice(0,10);j.asked=checksFor(im);im.analysis=j;delete im.failed;ok++;
-      if(im.prompt)log(im.prompt,`Checked ${im.name} (v${im.pv}): ${j.verdict} ${score(j)}`);
+      if(im.prompt)log(im.prompt,`Checked ${im.name} (${fmtV(im.pv)}): ${j.verdict} ${score(j)}`);
     }catch(e){busy.delete(im.id);render();
       if(e&&e.code==='not_granted'){say('Analysis was not allowed. Allow Claude access when asked, then press Analyze again.');break}
       if(e&&e.code==='rate_limited'){say('Too many requests for now. Wait a minute, then press Analyze again; finished results are kept.');break}
       if(ctl.signal.aborted)break;
-      im.failed=true;if(im.prompt)log(im.prompt,`Check failed for ${im.name} (v${im.pv})`);say(`Could not check ${im.name}. Its prompt card offers a new prompt.`);}
+      im.failed=true;if(im.prompt)log(im.prompt,`Check failed for ${im.name} (${fmtV(im.pv)})`);say(`Could not check ${im.name}. Its prompt card offers a new prompt.`);}
     busy.delete(im.id);render();
   }
   $('#stop').hidden=true;$('#an').disabled=false;ctl=null;
+  await autoVersion();
   if(ok){const np=P.filter(p=>status(p.id)==='needs-prompt').map(p=>p.id);say(`Analysed ${ok} image${ok===1?'':'s'}.${np.length?` Needs a new prompt: ${np.join(', ')}.`:''}`);}
   save();
 }
+async function autoVersion(){if(st.auto===false||!sampleFn)return;
+  for(const p of P){const it=st.iter[p.id];if(status(p.id)!=='needs-prompt'||it.autoFrom===it.active)continue;
+    const c=st.images.filter(i=>i.prompt===p.id&&i.pv===it.active).length;it.autoFrom=it.active;
+    log(p.id,`All ${c} image${c===1?'':'s'} in ${fmtV(it.active)} failed QC: writing the next iteration automatically`);
+    await genPrompt(p.id,'Every image in this iteration failed QC.')}}
 async function genPrompt(pid,extra){
   if(!sampleFn){say('Writing prompts is not available in this view. Open the board on claude.ai to use it.');return}
   const p=P.find(x=>x.id===pid);if(!p||genBusy.has(pid))return;
   const it=st.iter[pid],base=vText(pid,it.active);
   const ta=document.getElementById('nt-'+pid);const note=(extra||'')+(ta&&ta.value.trim()?'\nThe user asks: '+ta.value.trim():'');
-  const found=st.images.filter(i=>i.prompt===pid).map(i=>i.failed?`- v${i.pv} ${i.name}: the check failed (no result).`:i.analysis?`- v${i.pv} ${i.name}: ${i.analysis.verdict} ${score(i.analysis)}/10. Problems: ${(i.analysis.problems||[]).join('; ')||'none'}. Avoided elements seen: ${(i.analysis.forbidden||[]).join('; ')||'none'}.`:'').filter(Boolean).join('\n');
-  const q=CTX+`\n\nYou write Midjourney prompts for 3D modelling references for this set. Current prompt EN-01 ${p.id} v${it.active}, type ${p.type} (${TYPE[p.type]}):\n${base}\nWhy it exists: ${p.why}\n\nWhat images from this prompt's iterations showed:\n${found||'- no images checked yet.'}${note?'\n'+note:''}\n\nWrite one new Midjourney prompt for the same subject and image type that keeps the story facts above and fixes the problems, keeping what already worked. Rules: subject first, then the concrete facts from the texts, then the Indian building tradition, materials, light, camera; parameters last (--ar, --style raw, --s low for callouts, --no with the avoid list plus anything the images got wrong). Name only historical traditions and public-domain painters, never living artists. Never ask for Krishna or Vishnu as a figure. Return only JSON: {"prompt": "...", "changes": ["short reason for each change"]}.`;
+  const found=st.images.filter(i=>i.prompt===pid).map(i=>i.failed?`- ${fmtV(i.pv)} ${i.name}: the check failed (no result).`:i.analysis?`- ${fmtV(i.pv)} ${i.name}: ${i.analysis.verdict} ${score(i.analysis)}/10. Problems: ${(i.analysis.problems||[]).join('; ')||'none'}. Avoided elements seen: ${(i.analysis.forbidden||[]).join('; ')||'none'}.`:'').filter(Boolean).join('\n');
+  const q=CTX+`\n\nYou write Midjourney prompts for 3D modelling references for this set. Current prompt EN-01 ${p.id} ${fmtV(it.active)}, type ${p.type} (${TYPE[p.type]}):\n${base}\nWhy it exists: ${p.why}\n\nWhat images from this prompt's iterations showed:\n${found||'- no images checked yet.'}${note?'\n'+note:''}\n\nWrite one new Midjourney prompt for the same subject and image type that keeps the story facts above and fixes the problems, keeping what already worked. Rules: subject first, then the concrete facts from the texts, then the Indian building tradition, materials, light, camera; parameters last (--ar, --style raw, --s low for callouts, --no with the avoid list plus anything the images got wrong). Name only historical traditions and public-domain painters, never living artists. Never ask for Krishna or Vishnu as a figure. Return only JSON: {"prompt": "...", "changes": ["short reason for each change"]}.`;
   genBusy.add(pid);render();say(`Writing a new prompt for ${pid}…`);
   try{const r=await sampleFn(q,{modelTier:'default'});const t=r.text||'';const j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
     if(!j.prompt)throw 0;const v=maxV(pid)+1,from=it.active;
     (st.prompts[pid]=st.prompts[pid]||[]).push({v,text:String(j.prompt),changes:Array.isArray(j.changes)?j.changes.map(String):[],on:new Date().toISOString().slice(0,10),from});
-    it.active=v;it.approved=null;log(pid,`Wrote prompt v${v} from v${from}`);if(ta)ta.value='';
-    genBusy.delete(pid);render();say(`${pid} v${v} is ready and is now the current iteration. Copy it, run it in Midjourney, and add the new images.`);save();
+    it.active=v;it.view=v;it.approved=null;log(pid,`Wrote prompt ${fmtV(v)} from ${fmtV(from)}`);if(ta)ta.value='';
+    genBusy.delete(pid);render();say(`${pid} ${fmtV(v)} is ready and is now the current iteration. Copy it, run it in Midjourney, and add the new images.`);save();
   }catch(e){genBusy.delete(pid);render();
     say(e&&e.code==='not_granted'?'Writing was not allowed. Allow Claude access when asked, then try again.':e&&e.code==='rate_limited'?'Too many requests for now. Wait a minute, then try again.':`Could not write a prompt for ${pid}; try again.`)}
 }
@@ -185,9 +198,9 @@ function meter(l,v){v=num(v);return `<div class="meter"><span>${l}</span><i><b s
 function lst(h,a,c){a=Array.isArray(a)?a.filter(Boolean):[];return a.length?`<h4>${h}</h4><ul class="${c||''}">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
 function fillOv(){
   const im=st.images.find(i=>i.id===cur);if(!im){closeOv();return}const a=im.analysis;
-  $('#ovimg').src=srcOf(im);$('#ovimg').alt=im.name;$('#ovt').textContent=im.name;
+  $('#ovimg').src=srcOf(im);$('#ovimg').alt=im.name;$('#ovt').textContent=im.name+(im.orig&&im.orig!==im.name?' (uploaded as '+im.orig+')':'');
   $('#ovsel').innerHTML='<option value="">Unsorted</option>'+P.map(p=>`<option value="${p.id}"${p.id===im.prompt?' selected':''}>${p.id} · ${esc(p.title)}</option>`).join('');
-  $('#ovver').innerHTML=im.prompt?vers(im.prompt).map(v=>`<option value="${v.v}"${v.v===im.pv?' selected':''}>v${v.v}${v.orig?' original':''}</option>`).join(''):'<option>Choose a prompt first</option>';
+  $('#ovver').innerHTML=im.prompt?vers(im.prompt).map(v=>`<option value="${v.v}"${v.v===im.pv?' selected':''}>${fmtV(v.v)}${v.orig?' original':''}</option>`).join(''):'<option>Choose a prompt first</option>';
   $('#ovver').disabled=!im.prompt;
   $('#ovres').innerHTML=busy.has(im.id)?'<p class="status">Checking this image…</p>':a?`<p class="vd ${vcls(a)}">${esc(VL[a.verdict]||a.verdict)} · ${score(a)} / 10</p><p>${esc(a.summary)}</p>${qcHtml(im)}${meter('Matches the prompt',a.prompt_match)}${meter('Fits the texts',a.story_fit)}${meter('Use for modelling',a.modelling_use)}${lst('Agrees',a.matches)}${lst('Disagrees',a.problems)}${lst('Avoided elements seen',a.forbidden,'bad')}${lst('For the modeller',a.modelling_notes)}${a.prompt_fix?`<h4>Revised prompt</h4><pre>${esc(a.prompt_fix)}</pre><button class="small" data-fix="${esc(im.id)}">Copy revised prompt</button>`:''}<p class="status">Checked ${esc(a.on||'')}</p>`:im.failed?'<p class="status">The check failed for this image. Try again, or write a new prompt.</p>':'<p class="status">Not analysed yet.</p>';
   $('#ovgen').hidden=!im.prompt||!(im.failed||(a&&!qcPass(im)));
@@ -204,7 +217,7 @@ async function doSave(){
   const keep=st.images.filter(i=>i.asset).map(({local:_l,...r})=>r);
   let html='';try{const r=await fetch('index.html',{cache:'no-store'});html=await r.text()}catch(e){}
   if(!/^\s*<!DOCTYPE html>/i.test(html)||!html.includes('id="state"')){say('Could not save this time; your images are still here.');return}
-  const json=JSON.stringify({images:keep,prompts:st.prompts,iter:st.iter,log:st.log}).replace(/</g,'\\u003c');
+  const json=JSON.stringify({images:keep,prompts:st.prompts,iter:st.iter,log:st.log,auto:st.auto,bench:st.bench}).replace(/</g,'\\u003c');
   html=html.replace(/(<script type="application\/json" id="state">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
   try{await art.publish(html)}catch(e){if(e&&(e.code==='not_granted'||e.code==='not_writer'))say('You can view this board but not save to it.');else if(!(e&&e.code==='conflict'))say('Could not save this time; your images are still here.')}
 }
@@ -213,9 +226,9 @@ function notes(){
   const L=['# EN-01 reference review',''];
   for(const p of P){const it=st.iter[p.id],mine=st.images.filter(i=>i.prompt===p.id),g=st.prompts[p.id]||[];if(!mine.length&&!g.length)continue;
     const ap=mine.find(i=>i.id===it.approved);
-    L.push(`## ${p.id} ${p.title}`,`Status: ${SL[status(p.id)]}. Current iteration v${it.active}.${ap?` Reference: ${ap.name}.`:''}`);
+    L.push(`## ${p.id} ${p.title}`,`Status: ${SL[status(p.id)]}. Current iteration ${fmtV(it.active)}.${ap?` Reference: ${ap.name}.`:''}`);
     for(const v of vers(p.id)){const gi=mine.filter(i=>i.pv===v.v&&i.analysis).sort((a,b)=>score(b.analysis)-score(a.analysis));if(!gi.length&&v.orig)continue;
-      L.push(`### v${v.v}${v.orig?' (original)':''}`);if(!v.orig)L.push('Prompt: '+v.text);
+      L.push(`### ${fmtV(v.v)}${v.orig?' (original)':''}`);if(!v.orig)L.push('Prompt: '+v.text);
       for(const i of gi){const a=i.analysis;L.push(`- ${i.name}: QC ${qcPass(i)?'pass':'fail'}, ${a.verdict} ${score(a)}/10. ${a.summary||''}`);{const fl=qc(i).R.filter(r=>!r.ok).map(r=>r.k);if(fl.length)L.push(`  - QC failed on: ${fl.join('; ')}`)}
         if((a.modelling_notes||[]).length)L.push(`  - For the modeller: ${a.modelling_notes.join('; ')}`);if((a.problems||[]).length)L.push(`  - Problems: ${a.problems.join('; ')}`);if((a.forbidden||[]).length)L.push(`  - Avoided elements seen: ${a.forbidden.join('; ')}`);}}
     L.push('');}
@@ -233,8 +246,8 @@ document.addEventListener('click',e=>{
   if(d.open)openOv(d.open);
   else if(d.f){F=d.f;render()}
   else if(d.copy){const [pid,v]=d.copy.split(':');copy(vText(pid,+v),t)}
-  else if(d.act){const [pid,v]=d.act.split(':');st.iter[pid].active=+v;log(pid,`Set current iteration to v${v}`);render();save()}
-  else if(d.vdel){const [pid,v]=d.vdel.split(':');if(st.images.some(i=>i.prompt===pid&&i.pv===+v))return;st.prompts[pid]=(st.prompts[pid]||[]).filter(x=>x.v!==+v);if(st.iter[pid].active===+v)st.iter[pid].active=maxV(pid);log(pid,`Deleted prompt v${v}`);render();save()}
+  else if(d.act){const [pid,v]=d.act.split(':');st.iter[pid].view=+v;render()}
+  else if(d.vdel){const [pid,v]=d.vdel.split(':');if(st.images.some(i=>i.prompt===pid&&i.pv===+v))return;st.prompts[pid]=(st.prompts[pid]||[]).filter(x=>x.v!==+v);st.iter[pid].active=maxV(pid);if(st.iter[pid].view===+v)st.iter[pid].view=st.iter[pid].active;log(pid,`Deleted prompt ${fmtV(v)}`);render();save()}
   else if(d.gen)genPrompt(d.gen);
   else if(d.fix){const im=st.images.find(i=>i.id===d.fix);if(im)copy(im.analysis.prompt_fix,t)}
 });
@@ -252,10 +265,10 @@ $('#pjson').onclick=e=>copy(pipeData(),e.currentTarget);
 $('#ovx').onclick=closeOv;
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeOv()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
-$('#ovsel').onchange=e=>{const im=st.images.find(i=>i.id===cur);if(!im)return;if(im.prompt&&st.iter[im.prompt].approved===im.id)st.iter[im.prompt].approved=null;im.prompt=e.target.value||null;im.pv=im.prompt?st.iter[im.prompt].active:1;im.analysis=null;delete im.failed;dirty=true;render()};
-$('#ovver').onchange=e=>{const im=st.images.find(i=>i.id===cur);if(!im||!im.prompt)return;im.pv=+e.target.value;im.analysis=null;delete im.failed;dirty=true;render()};
+$('#ovsel').onchange=e=>{const im=st.images.find(i=>i.id===cur);if(!im)return;if(im.prompt&&st.iter[im.prompt].approved===im.id)st.iter[im.prompt].approved=null;im.prompt=e.target.value||null;im.pv=im.prompt?st.iter[im.prompt].active:1;im.analysis=null;delete im.failed;autoName(im);dirty=true;render()};
+$('#ovver').onchange=e=>{const im=st.images.find(i=>i.id===cur);if(!im||!im.prompt)return;im.pv=+e.target.value;im.analysis=null;delete im.failed;autoName(im);dirty=true;render()};
 $('#ovok').onclick=()=>{const im=st.images.find(i=>i.id===cur);if(!im||!im.prompt)return;const it=st.iter[im.prompt];
-  if(it.approved===im.id){it.approved=null;log(im.prompt,`Removed approval of ${im.name}`)}else{it.approved=im.id;log(im.prompt,`Approved ${im.name} (v${im.pv}) as the modelling reference`)}dirty=true;render()};
+  if(it.approved===im.id){it.approved=null;log(im.prompt,`Removed approval of ${im.name}`)}else{it.approved=im.id;log(im.prompt,`Approved ${im.name} (${fmtV(im.pv)}) as the modelling reference`)}dirty=true;render()};
 $('#ovgen').onclick=()=>{const im=st.images.find(i=>i.id===cur);if(!im||!im.prompt)return;const pid=im.prompt;closeOv();genPrompt(pid,`Focus on fixing image ${im.name}.`);const row=document.getElementById(pid.toLowerCase());if(row)row.scrollIntoView({block:'start'})};
 $('#ovan').onclick=()=>{const im=st.images.find(i=>i.id===cur);if(im)analyze([im])};
 $('#ovrm').onclick=async()=>{const im=st.images.find(i=>i.id===cur);if(!im)return;
@@ -273,8 +286,8 @@ if(!init())window.addEventListener('load',()=>{if(!init())$('#an').disabled=true
 function bStat(){const el=document.getElementById('bmstat');if(!el)return;const all=st.images.filter(i=>i.analysis),ps=all.filter(qcPass).length,mi=all.filter(i=>qc(i).miss).length;
   el.textContent=`${ps} of ${all.length} checked images pass QC.${mi?` ${mi} have not been checked against every QC check yet.`:''}`;const re=document.getElementById('bmre');re.hidden=!mi;re.textContent=`Check those ${mi} again`}
 function renderB(){const box=document.getElementById('bmbody');if(!box)return;
-  box.innerHTML=`<p class="why">Every image is checked against this benchmark unless its prompt uses its own (set that in the prompt's Benchmark section). Changing a number re-grades every image at once; a new check needs the images checked again.</p>${bmFields('global',st.bench.global,null)}<p class="status" id="bmstat"></p><div class="ovbtn"><button class="go" id="bmre" hidden></button><button id="bmdef">Restore default benchmark</button></div>`;
-  bStat();document.getElementById('bmre').onclick=()=>{closeB();analyze(st.images.filter(i=>i.analysis&&qc(i).miss))};
+  box.innerHTML=`<label class="chk"><input type="checkbox" id="autov"${st.auto!==false?' checked':''}> Auto versioning: when every image in an iteration fails QC, write the next iteration's prompt and switch to it</label><p class="why">Every image is checked against this benchmark unless its prompt uses its own (set that in the prompt's Benchmark section). Changing a number re-grades every image at once; a new check needs the images checked again.</p>${bmFields('global',st.bench.global,null)}<p class="status" id="bmstat"></p><div class="ovbtn"><button class="go" id="bmre" hidden></button><button id="bmdef">Restore default benchmark</button></div>`;
+  document.getElementById('autov').onchange=e=>{st.auto=e.target.checked;render();save()};bStat();document.getElementById('bmre').onclick=()=>{closeB();analyze(st.images.filter(i=>i.analysis&&qc(i).miss))};
   document.getElementById('bmdef').onclick=()=>{st.bench.global=JSON.parse(JSON.stringify(DEFB));render();renderB();save()}}
 const bo=document.createElement('div');bo.className='ov';bo.id='bmov';bo.hidden=true;bo.setAttribute('role','dialog');bo.setAttribute('aria-modal','true');bo.setAttribute('aria-labelledby','bmh');
 bo.innerHTML='<div class="pipe pbox"><div class="phead"><h2 class="h2" id="bmh">Global benchmark (QC)</h2><button id="bmx">Close</button></div><div id="bmbody"></div></div>';document.body.appendChild(bo);
@@ -282,8 +295,8 @@ const bb=document.createElement('button');bb.id='bmb';bb.textContent='Benchmarks
 let bf=null;function closeB(){if(bo.hidden)return;bo.hidden=true;if(bf&&document.contains(bf))bf.focus()}
 bb.onclick=()=>{bf=document.activeElement;renderB();bo.hidden=false;document.getElementById('bmx').focus()};
 document.getElementById('bmx').onclick=closeB;bo.addEventListener('click',e=>{if(e.target===bo)closeB()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeB()});
-const cs=document.createElement('style');cs.textContent='.bmf{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:8px 0}.bmf label,.bml{display:block;font-size:13.5px;color:var(--quiet)}.bmf input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:0 8px;margin-top:3px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}.bml textarea{font:inherit;font-size:16px;width:100%;min-height:84px;padding:8px 10px;margin-top:3px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}.chk{display:flex;gap:8px;align-items:center;font-size:14.5px;min-height:36px}.chk input{width:20px;height:20px}.qcl{list-style:none;padding:0;font-size:14px}.qok{color:var(--use)}.qno{color:var(--rej)}.bmf input:focus-visible,.bml textarea:focus-visible{outline:2px solid var(--blue)}';document.head.appendChild(cs);
-say('File names: EN-01_P01_v2_03.png means prompt P01, iteration v2, take 03. Without _v2 the image goes into the prompt\'s current iteration. Takes can be numbers or letters.');
+const cs=document.createElement('style');cs.textContent='#notes,#counts,.ctx{display:none!important}details.np{margin-top:10px;border-top:1px dashed var(--rule);padding-top:6px}.bmf{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:8px 0}.bmf label,.bml{display:block;font-size:13.5px;color:var(--quiet)}.bmf input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:0 8px;margin-top:3px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}.bml textarea{font:inherit;font-size:16px;width:100%;min-height:84px;padding:8px 10px;margin-top:3px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}.chk{display:flex;gap:8px;align-items:center;font-size:14.5px;min-height:36px}.chk input{width:20px;height:20px}.qcl{list-style:none;padding:0;font-size:14px}.qok{color:var(--use)}.qno{color:var(--rej)}.bmf input:focus-visible,.bml textarea:focus-visible{outline:2px solid var(--blue)}';document.head.appendChild(cs);
+say('Import any images: they are renamed for you (EN-01_P01_v001_t001.jpg). Images added on a prompt row go into the iteration shown there; others go into the latest one.');
 }
 {
 const po=document.getElementById('pipeov');let pf=null;
