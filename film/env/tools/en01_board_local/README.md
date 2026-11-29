@@ -42,5 +42,7 @@ It is stage 3 of 5 in the environment pipeline:
 | `docs/BENCHMARK.md` | The QC benchmark in depth |
 | `docs/BENCHMARK_ROADMAP.md` | How to grow the benchmark to every environment in the film |
 | `docs/LOCAL_MODELS.md` | Using Ollama and Qwen, and how to tell a context problem from a Midjourney problem |
+| `docs/BENCHMARK_V2_DIAGNOSIS.md` | Why every image failed QC, and the v2 rules (not visible, severity, allowed fails, manual approval) |
+| `docs/SEGMENTATION_STAGE.md` | Stage 4: object breakdown on the board, SAM 3 in ComfyUI, per-object 3D routes |
 
 Source of truth for the code: the `scene-board` repo, branch `dev`, `film/env/tools/en01_board_app.js`.
