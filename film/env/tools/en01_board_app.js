@@ -117,7 +117,7 @@ function visible(p){
   if(F!=='all'&&status(p.id)!==F)return false;if(!Q)return true;
   const q=Q.toLowerCase();return (p.id+' '+p.title).toLowerCase().includes(q)||st.images.some(i=>i.prompt===p.id&&(i.name+' '+(i.orig||'')).toLowerCase().includes(q));
 }
-function shotHtml(im,isBest,pid){const a=im.analysis,ap=pid&&st.iter[pid].approved===im.id;return `<figure class="shot"><button data-open="${esc(im.id)}" class="${busy.has(im.id)?'busy':''}" aria-label="Open ${esc(im.name)}"><img loading="lazy" src="${esc(srcOf(im))}" alt="${esc(im.name)}">${isBest?'<span class="best">Best</span>':''}${ap?'<span class="ok">Reference</span>':''}</button><figcaption>${a?`<span class="pill ${qc(im).pending?'':qcPass(im)?'v-use':'v-reject'}">${score(a)} ${qc(im).pending?'re-check':'QC '+(qcPass(im)?'pass':'fail')}</span>`:im.failed?'<span class="pill v-reject">failed</span>':'<span class="pill">new</span>'}<span>${esc(im.name)}</span></figcaption></figure>`}
+function shotHtml(im,isBest,pid){const a=im.analysis,ap=pid&&st.iter[pid].approved===im.id;return `<figure class="shot"><button data-open="${esc(im.id)}" class="${busy.has(im.id)?'busy':''}" aria-label="Open ${esc(im.name)}"><img loading="lazy" src="${esc(srcOf(im))}" alt="${esc(im.name)}">${(()=>{const r=failReasons(im);return r.length?`<span class="wf"><b>${im.failed?'Check failed':qc(im).fail?'Failed QC':'Still to check'}</b>${r.slice(0,5).map(x=>`<span>${esc(x)}</span>`).join('')}${r.length>5?`<span>and ${r.length-5} more</span>`:''}</span>`:''})()}${isBest?'<span class="best">Best</span>':''}${ap?'<span class="ok">Reference</span>':''}</button><figcaption>${a?`<span class="pill ${qc(im).pending?'':qcPass(im)?'v-use':'v-reject'}">${score(a)} ${qc(im).pending?'re-check':'QC '+(qcPass(im)?'pass':'fail')}</span>`:im.failed?'<span class="pill v-reject">failed</span>':'<span class="pill">new</span>'}<span>${esc(im.name)}</span></figcaption></figure>`}
 function npHtml(p,it,mine){
   if(status(p.id)!=='needs-prompt')return'';
   const c=mine.filter(i=>i.pv===it.active),weak=c.filter(i=>i.failed||(i.analysis&&!qcPass(i))).length;
@@ -141,7 +141,7 @@ function rowHtml(p){
   <div>${groups}</div></section>`;
 }
 function render(){
-  syncIter();
+  syncIter();renderOverview();
   const fa=document.activeElement,fsel=fa&&fa.dataset?(fa.dataset.bf?`[data-bf="${fa.dataset.bf}"]`:fa.dataset.bc?`[data-bc="${fa.dataset.bc}"]`:fa.dataset.bon?`[data-bon="${fa.dataset.bon}"]`:null):null;const keepO=new Set([...document.querySelectorAll('details[data-k][open]')].map(d=>d.dataset.k));const keepT={};document.querySelectorAll('.np textarea').forEach(t=>{if(t.value)keepT[t.id]=t.value});
   const ims=st.images,done=ims.filter(i=>i.analysis),c=k=>done.filter(i=>i.analysis.verdict===k).length,S=P.map(p=>status(p.id));
   $('#counts').innerHTML=`<span><b>${ims.length}</b> images</span><span><b>${done.length}</b> analysed</span><span><b>${c('use')}</b> use</span><span><b>${c('fix')}</b> fix</span><span><b>${c('reject')}</b> reject</span><span><b>${S.filter(x=>x==='approved').length}</b> of 16 prompts approved</span>`;
@@ -185,37 +185,59 @@ function ask(im){
   return CTX+"\n\n"+(p?`The attached image was generated in Midjourney from prompt EN-01 ${p.id}, iteration ${fmtV(im.pv)}, type ${p.type} (${TYPE[p.type]}).\nPrompt: ${vText(p.id,im.pv)}\nWhy this prompt exists: ${p.why}`:"The attached image has no prompt id; judge it against the set as a whole and name the closest of prompts P01 to P16 in prompt_fix.")+
   "\n\nYou are the art director checking this image as a 3D modelling reference. Judge only what you can see. For type B, also judge whether it is truly orthographic, evenly lit and readable as construction. Midjourney often adds Greek or Mughal forms, domes, text or watermarks: name any you see.\n\nQC checks: answer each one as pass true or false with a short note, in this order:\n"+checksFor(im).map((c,i)=>(i+1)+'. '+c).join('\n')+"\nReturn only JSON, no prose, with these keys: checks (array, one {\"check\":\"...\",\"pass\":true,\"note\":\"...\"} per QC check, same order), prompt_match (0-10), story_fit (0-10, against the texts and film choices above), modelling_use (0-10), verdict (\"use\", \"fix\" or \"reject\"), summary (one sentence), matches (array of short strings), problems (array of short strings), forbidden (array of avoided elements seen; empty if none), modelling_notes (array: proportions, part counts, mouldings, materials a modeller can take), prompt_fix (a revised Midjourney prompt that fixes the problems, or an empty string).";
 }
+let RUN=null;
+function renderOverview(){const el=document.getElementById('ovw');if(!el)return;const ims=st.images;if(!ims.length){el.hidden=true;return}el.hidden=false;
+  const cat=i=>i.failed?'error':!i.analysis?'new':qcPass(i)?'pass':qc(i).fail?'fail':'re';const N={pass:0,fail:0,re:0,new:0,error:0};for(const i of ims)N[cat(i)]++;
+  const L=[['pass','QC pass'],['fail','QC fail'],['re','Re-check'],['new','Not checked'],['error','Check failed']].filter(([k])=>N[k]);
+  const why={};for(const i of ims)if(i.analysis&&qc(i).fail)for(const r of qc(i).R)if(!r.ok&&!r.miss)why[r.k]=(why[r.k]||0)+1;
+  const top=Object.entries(why).sort((a,b)=>b[1]-a[1]).slice(0,6),mx=top.length?top[0][1]:1,nf=N.fail;
+  el.innerHTML=`<div class="ow1"><h4>All ${ims.length} images</h4><div class="seg">${L.map(([k,l])=>`<i class="s-${k}" style="flex:${N[k]}" title="${l}: ${N[k]}"></i>`).join('')}</div><p class="lg">${L.map(([k,l])=>`<span><i class="s-${k}"></i>${l} <b>${N[k]}</b></span>`).join('')}</p></div>${top.length?`<div class="ow2"><h4>Why images fail QC (${nf} failed)</h4>${top.map(([k,n])=>`<div class="wb"><span>${esc(k)}</span><i><b style="width:${Math.round(n/mx*100)}%"></b></i><span class="n">${n}</span></div>`).join('')}</div>`:''}`}
+function failReasons(im){if(im.failed)return['The check could not run: try again'];const q=qc(im);if(!q||q.pass)return[];return q.R.filter(r=>!r.ok&&(!r.miss||!q.fail)).map(r=>r.miss?r.k+' (not checked yet)':r.layer==='Scores'?`${r.k} (${String(r.val).replace(/, [a-z ]+ mark$/,'')})`:r.k)}
+function runAdd(t,kind){if(!RUN)return;RUN.items.push({t,kind:kind||'note'});renderRun()}
+function renderRun(){const el=document.getElementById('runp');if(!el||!RUN)return;el.hidden=false;
+  const done=RUN.items.filter(x=>x.img&&x.state!=='wait'&&x.state!=='busy').length,tot=RUN.total,pct=tot?Math.round(done/tot*100):0;
+  const el_t=(Date.now()-RUN.start)/1000,per=done?el_t/done:0,left=RUN.live&&done?Math.round(per*(tot-done)):null;
+  const c=k=>RUN.items.filter(x=>x.state===k).length;
+  el.innerHTML=`<div class="rh"><b>${RUN.live?'Analysing':'Analysis finished'}</b><span>${done} of ${tot} images · ${c('pass')} pass · ${c('fail')} fail${c('error')?` · ${c('error')} could not run`:''}${left!==null?` · about ${left<60?left+' s':Math.round(left/60)+' min'} left`:''}</span>${RUN.live?'':'<button class="small" id="runx">Hide</button>'}</div>
+  <div class="rbar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${done}"><i style="width:${pct}%"></i></div>
+  <details class="rlog"${RUN.open?' open':''}><summary>Run log (${RUN.items.length})</summary><ol>${RUN.items.slice().reverse().map(x=>x.img?`<li class="r-${x.state}"><b>${esc(x.name)}</b> · ${esc(x.pid||'unsorted')} ${x.v?fmtV(x.v):''} · ${x.state==='wait'?'waiting':x.state==='busy'?esc(x.phase||'Claude is looking at it…'):x.state==='pass'?`QC pass ${x.score}`:x.state==='fail'?`QC fail ${x.score}: ${esc(x.reasons.slice(0,3).join('; '))}${x.reasons.length>3?` and ${x.reasons.length-3} more`:''}`:x.state==='re-check'?`${x.score}, some checks still to run`:esc(x.err||'could not run')}${x.secs?` · ${x.secs} s`:''}</li>`:`<li class="r-note">${esc(x.t)}</li>`).join('')}</ol></details>`;
+  const d=el.querySelector('details');d.ontoggle=()=>{RUN.open=d.open};const x=document.getElementById('runx');if(x)x.onclick=()=>{el.hidden=true}}
 async function analyze(list){
   if(!sampleFn){say('Analysis is not available in this view. Open the board on claude.ai to use it.');return}
   try{const lim=await sampleFn.limits();if(lim&&lim.images===false){say('Image analysis is not available for this account.');return}}catch(e){}
   if(!list.length){say('Nothing to analyse: every image already has a result. Open an image to check it again.');return}
   ctl=new AbortController();$('#stop').hidden=false;$('#an').disabled=true;let n=0,ok=0;
+  RUN={live:true,start:Date.now(),total:list.length,open:RUN?RUN.open:false,items:list.map(im=>({img:true,id:im.id,name:im.name,pid:im.prompt,v:im.pv,state:'wait'}))};renderRun();
   for(const im of list){
-    if(ctl.signal.aborted)break;
-    say(`Analysing ${++n} of ${list.length}: ${im.name}`);busy.add(im.id);render();
-    try{const b=await blobOf(im);const r=await sampleFn(ask(im),{images:[b],signal:ctl.signal,modelTier:'default'});
+    if(ctl.signal.aborted)break;const it=RUN.items.find(x=>x.id===im.id),t0=Date.now();it.state='busy';
+    say(`Analysing ${++n} of ${list.length}: ${im.name}`);busy.add(im.id);render();renderRun();
+    try{const b=await blobOf(im);it.phase='Claude is looking at it…';renderRun();
+      const r=await sampleFn(ask(im),{images:[b],signal:ctl.signal,modelTier:'default',onText:({text})=>{if(text&&it.phase!=='Writing the result…'){it.phase='Writing the result…';renderRun()}}});
       const t=r.text||'';const j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
       j.on=new Date().toISOString().slice(0,10);j.asked=checksFor(im);im.analysis=j;delete im.failed;ok++;
-      if(im.prompt)log(im.prompt,`Checked ${im.name} (${fmtV(im.pv)}): ${j.verdict} ${score(j)}`);
-    }catch(e){busy.delete(im.id);render();
-      if(e&&e.code==='not_granted'){say('Analysis was not allowed. Allow Claude access when asked, then press Analyze again.');break}
-      if(e&&e.code==='rate_limited'){say('Too many requests for now. Wait a minute, then press Analyze again; finished results are kept.');break}
-      if(ctl.signal.aborted)break;
-      im.failed=true;if(im.prompt)log(im.prompt,`Check failed for ${im.name} (${fmtV(im.pv)})`);say(`Could not check ${im.name}. Its prompt card offers a new prompt.`);}
-    busy.delete(im.id);render();
+      const q=qc(im);it.score=score(j);it.state=q.pass?'pass':q.fail?'fail':'re-check';it.reasons=failReasons(im);
+      if(im.prompt)log(im.prompt,`Checked ${im.name}: QC ${q.pass?'pass':'fail'} ${score(j)}`);
+    }catch(e){busy.delete(im.id);it.state='error';
+      if(e&&e.code==='not_granted'){it.err='not allowed';say('Analysis was not allowed. Allow Claude access when asked, then press Analyze again.');break}
+      if(e&&e.code==='rate_limited'){it.err='too many requests';say('Too many requests for now. Wait a minute, then press Analyze again; finished results are kept.');break}
+      if(ctl.signal.aborted){it.state='wait';break}
+      it.err='the check could not run';im.failed=true;if(im.prompt)log(im.prompt,`Check failed for ${im.name}`);say(`Could not check ${im.name}.`);}
+    it.secs=Math.round((Date.now()-t0)/1000);busy.delete(im.id);render();renderRun();
   }
-  $('#stop').hidden=true;$('#an').disabled=false;ctl=null;
+  $('#stop').hidden=true;$('#an').disabled=false;const stopped=ctl.signal.aborted;ctl=null;
+  if(stopped)runAdd('Stopped by you. Finished results are kept.');
   await autoVersion();
+  RUN.live=false;renderRun();
   if(ok){const np=P.filter(p=>status(p.id)==='needs-prompt').map(p=>p.id);say(`Analysed ${ok} image${ok===1?'':'s'}.${np.length?` Needs a new prompt: ${np.join(', ')}.`:''}`);}
   save();
 }
 async function autoVersion(){
   const before={};for(const p of P)before[p.id]=st.iter[p.id].active;syncIter();
-  for(const p of P){const a=st.iter[p.id].active;if(a>before[p.id]){st.iter[p.id].view=a;log(p.id,`Every image in ${fmtV(before[p.id])} failed QC: opened ${fmtV(a)}`)}}
+  for(const p of P){const a=st.iter[p.id].active;if(a>before[p.id]){st.iter[p.id].view=a;log(p.id,`Every image in ${fmtV(before[p.id])} failed QC: opened ${fmtV(a)}`);runAdd(`${p.id}: every image in ${fmtV(before[p.id])} failed QC, so ${fmtV(a)} is open`)}}
   if(st.auto===false||!sampleFn)return;
   syncIter();for(const p of P){const it=st.iter[p.id];if(status(p.id)!=='needs-prompt'||it.autoFrom===it.active||maxV(p.id)>it.active)continue;
     const c=st.images.filter(i=>i.prompt===p.id&&i.pv===it.active).length;it.autoFrom=it.active;
-    log(p.id,`All ${c} image${c===1?'':'s'} in ${fmtV(it.active)} failed QC: writing the next iteration automatically`);
+    log(p.id,`All ${c} image${c===1?'':'s'} in ${fmtV(it.active)} failed QC: writing the next iteration automatically`);runAdd(`${p.id}: all ${c} image${c===1?'':'s'} in ${fmtV(it.active)} failed QC, writing ${fmtV(maxV(p.id)+1)}…`);
     await genPrompt(p.id,'Every image in this iteration failed QC.')}}
 async function genPrompt(pid,extra){
   if(!sampleFn){say('Writing prompts is not available in this view. Open the board on claude.ai to use it.');return}
@@ -351,7 +373,8 @@ let gf=null;const closeG=()=>{if(go.hidden)return;go.hidden=true;try{localStorag
 const openG=()=>{gf=document.activeElement;go.hidden=false;document.getElementById('gx').focus()};
 gb.onclick=openG;document.getElementById('gx').onclick=closeG;go.addEventListener('click',e=>{if(e.target===go)closeG()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeG()});
 try{if(!localStorage.getItem('en01-guide-seen'))openG()}catch(e){}
-const cs=document.createElement('style');cs.textContent='.used{margin-top:10px;padding:10px 12px;border-left:3px solid var(--blue);background:var(--panel);border-radius:0 6px 6px 0}.used pre{background:var(--bg);margin:6px 0 8px}.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;list-style:none;padding:0;margin:18px 0 0;max-width:900px}.flow li{border:1px solid var(--rule);border-radius:6px;padding:8px 10px;font-size:13.5px;color:var(--quiet);line-height:1.3}.flow li b{display:block;color:var(--quiet);font-weight:600}.flow li.on{border-color:var(--red)}.flow li.on b{color:var(--ink)}.steps{padding-left:20px;font-size:15.5px}.steps li{margin:6px 0}.ql{font-weight:600;font-size:13.5px;margin:10px 0 2px}.bmf small{display:block;font-size:12.5px;line-height:1.3;margin-top:3px}@media(max-width:600px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}.vsel{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--quiet);margin:8px 0}.vsel select{width:auto;margin:0}#notes,#counts,.ctx{display:none!important}details.np{margin-top:10px;border-top:1px dashed var(--rule);padding-top:6px}.bmf{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:8px 0}.bmf label,.bml{display:block;font-size:13.5px;color:var(--quiet)}.bmf input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:0 8px;margin-top:3px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}.bml textarea{font:inherit;font-size:16px;width:100%;min-height:84px;padding:8px 10px;margin-top:3px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}.chk{display:flex;gap:8px;align-items:center;font-size:14.5px;min-height:36px}.chk input{width:20px;height:20px}.qcl{list-style:none;padding:0;font-size:14px}.qok{color:var(--use)}.qno{color:var(--rej)}.bmf input:focus-visible,.bml textarea:focus-visible{outline:2px solid var(--blue)}';document.head.appendChild(cs);
+{const bar=document.querySelector('.bar');const rp=document.createElement('div');rp.id='runp';rp.className='runp';rp.hidden=true;rp.setAttribute('aria-live','polite');bar.after(rp);const ow=document.createElement('div');ow.id='ovw';ow.className='ovwb';ow.hidden=true;rp.after(ow);renderOverview()}
+const cs=document.createElement('style');cs.textContent='.runp{margin-top:14px;border:1px solid var(--rule);border-radius:8px;padding:12px 14px;background:var(--panel)}.rh{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14.5px}.rh span{color:var(--quiet)}.rh button{margin-left:auto}.rbar{height:8px;border-radius:4px;background:var(--rule);margin:8px 0;overflow:hidden}.rbar i{display:block;height:100%;background:var(--blue);transition:width .3s}.rlog summary{font-size:14px}.rlog ol{list-style:none;padding:0;margin:6px 0 0;max-height:220px;overflow-y:auto;font-size:13.5px}.rlog li{padding:3px 0;border-bottom:1px solid var(--rule)}.r-pass b{color:var(--use)}.r-fail b,.r-error b{color:var(--rej)}.r-busy b{color:var(--blue)}.r-note{color:var(--quiet);font-style:italic}.ovwb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;margin-top:16px}.seg{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--rule)}.seg i{display:block;min-width:4px}.s-pass{background:var(--use)}.s-fail{background:var(--rej)}.s-re{background:var(--fix)}.s-new{background:var(--quiet);opacity:.45}.s-error{background:#555}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--quiet);margin-top:6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}.lg b{color:var(--ink)}.wb{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:13.5px;margin:3px 0}.wb i{display:block;height:8px;border-radius:4px;background:var(--rule)}.wb i b{display:block;height:100%;background:var(--rej);border-radius:4px}.wb .n{text-align:right;font-variant-numeric:tabular-nums}.wf{position:absolute;inset:0;background:rgba(24,12,8,.86);color:#fff;font-size:12.5px;line-height:1.3;padding:8px 10px;opacity:0;transition:opacity .15s;text-align:left;display:flex;flex-direction:column;gap:3px;overflow:hidden}.wf b{font-size:13px}.shot button:hover .wf,.shot button:focus-visible .wf{opacity:1}.shot button:hover .best,.shot button:hover .ok,.shot button:focus-visible .best{opacity:0}@media(max-width:700px){.ovwb{grid-template-columns:minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){.wf,.rbar i{transition:none}}.used{margin-top:10px;padding:10px 12px;border-left:3px solid var(--blue);background:var(--panel);border-radius:0 6px 6px 0}.used pre{background:var(--bg);margin:6px 0 8px}.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;list-style:none;padding:0;margin:18px 0 0;max-width:900px}.flow li{border:1px solid var(--rule);border-radius:6px;padding:8px 10px;font-size:13.5px;color:var(--quiet);line-height:1.3}.flow li b{display:block;color:var(--quiet);font-weight:600}.flow li.on{border-color:var(--red)}.flow li.on b{color:var(--ink)}.steps{padding-left:20px;font-size:15.5px}.steps li{margin:6px 0}.ql{font-weight:600;font-size:13.5px;margin:10px 0 2px}.bmf small{display:block;font-size:12.5px;line-height:1.3;margin-top:3px}@media(max-width:600px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}.vsel{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--quiet);margin:8px 0}.vsel select{width:auto;margin:0}#notes,#counts,.ctx{display:none!important}details.np{margin-top:10px;border-top:1px dashed var(--rule);padding-top:6px}.bmf{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:8px 0}.bmf label,.bml{display:block;font-size:13.5px;color:var(--quiet)}.bmf input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:0 8px;margin-top:3px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}.bml textarea{font:inherit;font-size:16px;width:100%;min-height:84px;padding:8px 10px;margin-top:3px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}.chk{display:flex;gap:8px;align-items:center;font-size:14.5px;min-height:36px}.chk input{width:20px;height:20px}.qcl{list-style:none;padding:0;font-size:14px}.qok{color:var(--use)}.qno{color:var(--rej)}.bmf input:focus-visible,.bml textarea:focus-visible{outline:2px solid var(--blue)}';document.head.appendChild(cs);
 say('Import any images: they are renamed for you (EN-01_P01_v001_t001.jpg). Images added on a prompt row go into the iteration shown there; others go into the latest one.');
 }
 {
