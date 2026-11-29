@@ -30,9 +30,12 @@ for(const im of st.images)if(!im.pv)im.pv=1;
 const fmtV=v=>'v'+String(v).padStart(3,'0');
 const maxV=pid=>Math.max(1,...(st.prompts[pid]||[]).map(e=>e.v));
 for(const p of P){const it=st.iter[p.id];if(!it)st.iter[p.id]={active:maxV(p.id),approved:null};else if(!it.active)it.active=maxV(p.id)}
-function allFailed(pid,v){const c=st.images.filter(i=>i.prompt===pid&&i.pv===v);return c.length>0&&c.every(i=>i.failed||(i.analysis&&!qc(i).miss&&!qcPass(i)))}
-function visV(pid){const out=[1];for(let v=2;v<=maxV(pid);v++){const has=st.images.some(i=>i.prompt===pid&&i.pv===v);if(has||(out[out.length-1]===v-1&&allFailed(pid,v-1)))out.push(v);else break}return out}
-function syncIter(){for(const p of P){const it=st.iter[p.id],V=visV(p.id),a=V[V.length-1];if(it.active!==a){if(it._seen&&a>it.active){it.view=a;log(p.id,`Every image in ${fmtV(it.active)} failed QC: opened ${fmtV(a)}`)}it.active=a}it._seen=1;if(!V.includes(it.view))it.view=it.active}}
+function allFailed(pid,v){const c=st.images.filter(i=>i.prompt===pid&&i.pv===v);return c.length>0&&c.every(i=>i.failed||(i.analysis&&qc(i).fail))}
+for(const p of P){const it=st.iter[p.id];let o=Math.max(it.opened||0,it.active||0);
+  for(const l of st.log)if(l.pid===p.id){const m=String(l.text).match(/(?:opened|Wrote prompt) v(\d{3})/);if(m)o=Math.max(o,+m[1])}
+  it.opened=Math.min(o,maxV(p.id))}
+function visV(pid){const out=[1];for(let v=2;v<=maxV(pid);v++){const has=st.images.some(i=>i.prompt===pid&&i.pv===v);if(has||v<=(st.iter[pid].opened||0)||(out[out.length-1]===v-1&&allFailed(pid,v-1)))out.push(v);else break}return out}
+function syncIter(){for(const p of P){const it=st.iter[p.id],V=visV(p.id),a=V[V.length-1];it.opened=Math.max(it.opened||0,a);if(it.active!==a){if(it._seen&&a>it.active){it.view=a;log(p.id,`Every image in ${fmtV(it.active)} failed QC: opened ${fmtV(a)}`)}it.active=a}it._seen=1;if(!V.includes(it.view))it.view=it.active}}
 const pad3=n=>String(n).padStart(3,'0');
 function autoName(im){if(!im.prompt){im.name=im.orig||im.name;im.take=null;return}
   const used=st.images.filter(i=>i!==im&&i.prompt===im.prompt&&i.pv===im.pv).map(i=>+String(i.take||'').replace(/\D/g,'')||0);
@@ -100,13 +103,13 @@ function qc(im){const a=im.analysis;if(!a)return null;const b=bench(im.prompt),R
   R.push({layer:SC_,k:'Avoided elements seen',ok:fbn<=b.fb,val:`${fbn}, allowed ${b.fb}, ${b.src.fb} mark`});
   const asked=Array.isArray(a.asked)?a.asked:[],res=Array.isArray(a.checks)?a.checks:[];
   for(const [ln,list] of b.layers)for(const c of list){const i=asked.indexOf(c),r=i>=0?res[i]:null;R.push({layer:ln,k:c,ok:!!(r&&r.pass===true),val:r?String(r.note||''):'not checked yet: check this image again',miss:!r,chk:true})}
-  return{pass:R.every(r=>r.ok),R,miss:R.some(r=>r.miss),own:b.own}}
+  const fail=R.some(r=>!r.ok&&!r.miss),miss=R.some(r=>r.miss);return{pass:R.every(r=>r.ok),fail,pending:!fail&&miss,R,miss,own:b.own}}
 const qcPass=im=>{const q=qc(im);return!!(q&&q.pass)};
 function status(pid){
   const it=st.iter[pid];if(it.approved&&st.images.some(i=>i.id===it.approved))return'approved';
   const c=st.images.filter(i=>i.prompt===pid&&i.pv===it.active);
   if(!c.length)return'needs-images';
-  if(c.some(i=>(!i.analysis&&!i.failed)||(i.analysis&&qc(i).miss)))return'to-check';
+  if(c.some(i=>(!i.analysis&&!i.failed)||(i.analysis&&qc(i).pending)))return'to-check';
   if(c.some(qcPass))return'to-approve';
   return'needs-prompt';
 }
@@ -114,7 +117,7 @@ function visible(p){
   if(F!=='all'&&status(p.id)!==F)return false;if(!Q)return true;
   const q=Q.toLowerCase();return (p.id+' '+p.title).toLowerCase().includes(q)||st.images.some(i=>i.prompt===p.id&&(i.name+' '+(i.orig||'')).toLowerCase().includes(q));
 }
-function shotHtml(im,isBest,pid){const a=im.analysis,ap=pid&&st.iter[pid].approved===im.id;return `<figure class="shot"><button data-open="${esc(im.id)}" class="${busy.has(im.id)?'busy':''}" aria-label="Open ${esc(im.name)}"><img loading="lazy" src="${esc(srcOf(im))}" alt="${esc(im.name)}">${isBest?'<span class="best">Best</span>':''}${ap?'<span class="ok">Reference</span>':''}</button><figcaption>${a?`<span class="pill ${qc(im).miss?'':qcPass(im)?'v-use':'v-reject'}">${score(a)} ${qc(im).miss?'re-check':'QC '+(qcPass(im)?'pass':'fail')}</span>`:im.failed?'<span class="pill v-reject">failed</span>':'<span class="pill">new</span>'}<span>${esc(im.name)}</span></figcaption></figure>`}
+function shotHtml(im,isBest,pid){const a=im.analysis,ap=pid&&st.iter[pid].approved===im.id;return `<figure class="shot"><button data-open="${esc(im.id)}" class="${busy.has(im.id)?'busy':''}" aria-label="Open ${esc(im.name)}"><img loading="lazy" src="${esc(srcOf(im))}" alt="${esc(im.name)}">${isBest?'<span class="best">Best</span>':''}${ap?'<span class="ok">Reference</span>':''}</button><figcaption>${a?`<span class="pill ${qc(im).pending?'':qcPass(im)?'v-use':'v-reject'}">${score(a)} ${qc(im).pending?'re-check':'QC '+(qcPass(im)?'pass':'fail')}</span>`:im.failed?'<span class="pill v-reject">failed</span>':'<span class="pill">new</span>'}<span>${esc(im.name)}</span></figcaption></figure>`}
 function npHtml(p,it,mine){
   if(status(p.id)!=='needs-prompt')return'';
   const c=mine.filter(i=>i.pv===it.active),weak=c.filter(i=>i.failed||(i.analysis&&!qcPass(i))).length;
@@ -123,16 +126,16 @@ function npHtml(p,it,mine){
 function rowHtml(p){
   const it=st.iter[p.id],VV=visV(p.id),vs=vers(p.id).filter(v=>VV.includes(v.v)),av=vs.find(v=>v.v===it.view)||vs[vs.length-1],mine=st.images.filter(i=>i.prompt===p.id);
   const cnt=v=>mine.filter(i=>i.pv===v).length,s=status(p.id);
-  const chips=vs.length>1?`<label class="vsel">Version <select data-vsel="${p.id}">${vs.slice().reverse().map(v=>`<option value="${v.v}"${v.v===av.v?' selected':''}>${fmtV(v.v)}${v.v===it.active?' (latest)':''} · ${cnt(v.v)} image${cnt(v.v)===1?'':'s'}</option>`).join('')}</select></label>`:'';
+  const chips=vs.length?`<label class="vsel">Version <select data-vsel="${p.id}">${vs.slice().reverse().map(v=>`<option value="${v.v}"${v.v===av.v?' selected':''}>${fmtV(v.v)}${v.v===it.active?' (latest)':''} · ${cnt(v.v)} image${cnt(v.v)===1?'':'s'}</option>`).join('')}</select></label>`:'';
   const groups=[av].map(v=>{const g=mine.filter(i=>i.pv===v.v),b=best(g);
-    return `<div class="grp"><p class="gh"><b>${fmtV(v.v)}</b>${v.v===it.active?' · latest iteration':' · earlier iteration'} · ${g.length} image${g.length===1?'':'s'}${b?` · best ${score(b.analysis)}`:''}</p>${g.length?`<div class="shots" tabindex="0" aria-label="${p.id} ${fmtV(v.v)} images">${g.map(i=>shotHtml(i,b===i&&g.length>1,p.id)).join('')}</div>`:`<p class="empty">No images in ${fmtV(v.v)} yet. Run its prompt in Midjourney, then add the images here.</p>`}${(()=>{const ck=g.filter(i=>i.analysis&&!qc(i).miss),ps=ck.filter(qcPass).length,fl=g.filter(i=>i.failed).length;
+    return `<div class="grp"><p class="gh"><b>${fmtV(v.v)}</b>${v.v===it.active?' · latest iteration':' · earlier iteration'} · ${g.length} image${g.length===1?'':'s'}${b?` · best ${score(b.analysis)}`:''}</p>${g.length?`<div class="shots" tabindex="0" aria-label="${p.id} ${fmtV(v.v)} images">${g.map(i=>shotHtml(i,b===i&&g.length>1,p.id)).join('')}</div>`:`<p class="empty">No images in ${fmtV(v.v)} yet. Run its prompt in Midjourney, then add the images here.</p>`}${(()=>{const ck=g.filter(i=>i.analysis&&!qc(i).pending),ps=ck.filter(qcPass).length,fl=g.filter(i=>i.failed).length;
       const res=!g.length?'not used yet':!ck.length&&!fl?'not checked yet':`${ps} of ${ck.length+fl} checked image${ck.length+fl===1?'':'s'} passed QC`+(g.length>ck.length+fl?`, ${g.length-ck.length-fl} still to check`:'');
       return `<div class="used"><p class="gh"><b>Prompt used for ${fmtV(v.v)}</b> · ${res}${v.orig?' · original prompt':v.from?` · written from ${fmtV(v.from)}`:''}</p><pre>${esc(v.text)}</pre>${!v.orig&&v.changes&&v.changes.length?`<p class="gh">What changed from the version before</p><ul class="hist">${v.changes.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}<button class="small" data-copy="${p.id}:${v.v}">Copy prompt</button></div>`})()}</div>`}).join('');
   const hist=st.log.filter(l=>l.pid===p.id).slice(-30).reverse();
   return `<section class="row" id="${p.id.toLowerCase()}"><div class="pcard"><p class="pmeta"><b>EN-01 ${p.id}</b><span class="t ${p.type==='B'?'tB':''}">${p.type} · ${TYPE[p.type].split(':')[0]}</span><span class="sp st-${s}">${SL[s]}</span></p><h3>${esc(p.title)}</h3>
   ${chips}
   <details data-k="pr-${p.id}"><summary>Prompt ${fmtV(av.v)}${av.orig?' (original)':''}</summary><p class="why">${esc(p.why)}</p><pre>${esc(av.text)}</pre>${!av.orig&&av.changes&&av.changes.length?`<ul class="hist">${av.changes.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}<div class="ovbtn"><button class="small" data-copy="${p.id}:${av.v}">Copy prompt</button>${!av.orig&&!cnt(av.v)?`<button class="small" data-vdel="${p.id}:${av.v}">Delete ${fmtV(av.v)}</button>`:''}</div></details>
-  <label class="btn small">Add images to ${fmtV(av.v)}<input type="file" accept="image/*" multiple hidden data-for="${p.id}"></label>${npHtml(p,it,mine)}
+  <label class="btn small">Add images<input type="file" accept="image/*" multiple hidden data-for="${p.id}"></label>${npHtml(p,it,mine)}
   ${bmHtml(p.id)}
   ${hist.length?`<details data-k="hi-${p.id}"><summary>History (${hist.length})</summary><ul class="hist">${hist.map(h=>`<li>${esc(h.at)} · ${esc(h.text)}</li>`).join('')}</ul></details>`:''}</div>
   <div>${groups}</div></section>`;
