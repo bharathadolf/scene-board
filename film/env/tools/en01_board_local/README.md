@@ -26,7 +26,7 @@ It is stage 3 of 5 in the environment pipeline:
 ## Quick start (local)
 
 1. Install Python 3.10 or newer and Ollama. In Ollama, pull a vision model, for example `ollama pull qwen3-vl:8b`.
-2. From this folder, run `python serve.py`. If Ollama is not on the default address, add `--ollama http://host:11434`.
+2. From this folder, run `python serve.py`. If Ollama or ComfyUI are not on the default addresses, add `--ollama http://host:11434` or `--comfy http://host:8188`.
 3. Open http://localhost:8765, then click **Models** and choose **Local model (Ollama)** for context building, image QC or both. Click **Test the Ollama connection**.
 4. Import images, then press **Analyze**.
 

@@ -71,6 +71,23 @@ This matches the rule already in `CLAUDE.md`: HDAs do layout and repetition, and
 
 SAM 3D Objects also predicts each object's pose and the scene layout [github sam-3d-objects]. Use that only as a blocking guide. The real layout comes from the set spec (`EN-01.json` and the `lk::set_sudharma` HDA), because the spec and the story set the 64 × 90 m plan, not the image.
 
+## SAM 3D on the board (local edition)
+
+SAM 3D does the masking and the 3D. The board's job is to hand over the approved image, along with text prompts if your workflow takes them, then collect what SAM 3D makes.
+
+1. In ComfyUI, open your SAM 3D workflow and choose **Workflow → Export (API)**. Save the file somewhere, for example in `workflows/`.
+2. Run the board locally: `python serve.py`. If ComfyUI is not on 127.0.0.1:8188, add `--comfy http://host:8188`.
+3. On a shot with an approved image, press **Open SAM 3D**, then **Load workflow (API JSON)** and choose the exported file. The bar shows where the board puts the image and the prompts.
+   - **Image:** any `LoadImage` node, or any input whose value is `{{IMAGE}}`.
+   - **Prompts:** a text input named prompt or text on a SAM node, or any input containing `{{PROMPT}}` (one run per object) or `{{PROMPTS}}` (all prompts, separated by commas, in one run).
+   - **No prompt input:** the image goes in and your workflow does its own masking.
+4. Press **Test ComfyUI**, then **Run SAM 3D on the image**. If the workflow uses `{{PROMPT}}`, the button runs once for every object. You can also run a single object from its entry in the list.
+5. The board polls ComfyUI and copies every output (masks, previews, `.glb`/`.ply` files) into `data/sam3d/<shot>/`. They appear in the workspace and the run log, and are listed in the pipeline data (`sam3d`).
+
+The object list (**List objects**) is optional. It writes the SAM 3 text prompts from the brief, so masks are named after story objects. Without it, SAM 3D runs on the image the way your workflow is set up.
+
+The hosted board on claude.ai cannot reach ComfyUI on your PC, so SAM 3D runs only from the local edition. The hosted board can still copy the job.
+
 ## Next steps
 
 1. Approve one image each for P01 (key view) and P04 (callout), and run **Break down into objects**.

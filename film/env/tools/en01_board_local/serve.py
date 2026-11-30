@@ -9,10 +9,12 @@ What it does
 - Saves the board: POST /api/save writes index.html (the board's state lives inside it, in
   <script id="state">) and keeps the previous 30 copies in data/backups/.
 - Proxies /ollama/* to Ollama, so the page can call local models without browser cross-origin issues.
+- Proxies /comfy/* to ComfyUI (SAM 3D runs), and POST /api/comfy-save copies a ComfyUI output file into
+  data/sam3d/<shot>/ so results stay with the board.
 
 Only the Python standard library is used.
 """
-import argparse, datetime, json, os, shutil, sys, urllib.error, urllib.request, uuid
+import argparse, datetime, json, os, shutil, sys, urllib.error, urllib.parse, urllib.request, uuid
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -22,6 +24,7 @@ BACKUPS = os.path.join(DATA, 'backups')
 KEEP_BACKUPS = 30
 EXT = {'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp'}
 OLLAMA = 'http://localhost:11434'
+COMFY = 'http://127.0.0.1:8188'
 
 
 def blob_path(blob_id):
@@ -59,6 +62,8 @@ class Handler(SimpleHTTPRequestHandler):
         p = self.path.split('?')[0]
         if p.startswith('/ollama/'):
             return self._proxy('GET')
+        if p.startswith('/comfy/'):
+            return self._proxy('GET', COMFY, '/comfy')
         if p.startswith('/_blob/'):
             f = blob_path(urllib.request.unquote(p[len('/_blob/'):]))
             if not f or not os.path.isfile(f):
@@ -84,6 +89,23 @@ class Handler(SimpleHTTPRequestHandler):
         p = self.path.split('?')[0]
         if p.startswith('/ollama/'):
             return self._proxy('POST')
+        if p.startswith('/comfy/'):
+            return self._proxy('POST', COMFY, '/comfy')
+        if p == '/api/comfy-save':
+            q = json.loads(self._body() or b'{}')
+            name = os.path.basename(str(q.get('filename', '')))
+            shot = ''.join(c for c in str(q.get('shot', 'misc')) if c.isalnum() or c in '-_') or 'misc'
+            if not name:
+                return self._send(400, {'error': 'no filename'})
+            qs = urllib.parse.urlencode({'filename': q.get('filename'), 'subfolder': q.get('subfolder', ''), 'type': q.get('type', 'output')})
+            dest_dir = os.path.join(DATA, 'sam3d', shot)
+            os.makedirs(dest_dir, exist_ok=True)
+            try:
+                with urllib.request.urlopen(COMFY.rstrip('/') + '/view?' + qs, timeout=300) as r, open(os.path.join(dest_dir, name), 'wb') as fh:
+                    shutil.copyfileobj(r, fh)
+            except Exception as e:
+                return self._send(502, {'error': 'could not fetch from ComfyUI: %s' % e})
+            return self._send(200, {'url': '/data/sam3d/%s/%s' % (shot, urllib.parse.quote(name))})
         if p == '/api/upload':
             data = self._body()
             if not data:
@@ -120,30 +142,33 @@ class Handler(SimpleHTTPRequestHandler):
         return self._send(404, {'error': 'unknown endpoint'})
 
     # ---- Ollama proxy
-    def _proxy(self, method):
-        url = OLLAMA.rstrip('/') + self.path[len('/ollama'):]
+    def _proxy(self, method, base=None, prefix='/ollama'):
+        base = base or OLLAMA
+        url = base.rstrip('/') + self.path[len(prefix):]
         req = urllib.request.Request(url, data=self._body() if method == 'POST' else None, method=method,
-                                     headers={'Content-Type': 'application/json'})
+                                     headers={'Content-Type': self.headers.get('Content-Type') or 'application/json'})
         try:
             with urllib.request.urlopen(req, timeout=900) as r:
                 return self._send(r.status, r.read(), r.headers.get('Content-Type', 'application/json'))
         except urllib.error.HTTPError as e:
             return self._send(e.code, e.read(), 'application/json')
         except Exception as e:  # Ollama not running
-            return self._send(502, {'error': 'Ollama is not reachable at %s (%s)' % (OLLAMA, e)})
+            return self._send(502, {'error': '%s is not reachable at %s (%s)' % ('ComfyUI' if prefix == '/comfy' else 'Ollama', base, e)})
 
 
 def main():
-    global OLLAMA
+    global OLLAMA, COMFY
     ap = argparse.ArgumentParser()
     ap.add_argument('--port', type=int, default=8765)
     ap.add_argument('--ollama', default=os.environ.get('OLLAMA_HOST_URL', OLLAMA))
+    ap.add_argument('--comfy', default=os.environ.get('COMFYUI_URL', COMFY))
     a = ap.parse_args()
     OLLAMA = a.ollama
+    COMFY = a.comfy
     for d in (DATA, BLOBS, BACKUPS):
         os.makedirs(d, exist_ok=True)
     srv = ThreadingHTTPServer(('127.0.0.1', a.port), Handler)
-    print('EN-01 reference board (local): http://localhost:%d   Ollama: %s   Ctrl+C to stop' % (a.port, OLLAMA))
+    print('EN-01 reference board (local): http://localhost:%d   Ollama: %s   ComfyUI: %s   Ctrl+C to stop' % (a.port, OLLAMA, COMFY))
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
