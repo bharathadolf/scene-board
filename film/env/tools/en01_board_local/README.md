@@ -26,7 +26,7 @@ It is stage 3 of 5 in the environment pipeline:
 ## Quick start (local)
 
 1. Install Python 3.10 or newer and Ollama. In Ollama, pull a vision model, for example `ollama pull qwen3-vl:8b`.
-2. From this folder, run `python serve.py`. If Ollama or ComfyUI are not on the default addresses, add `--ollama http://host:11434` or `--comfy http://host:8188`.
+2. From this folder, run `python serve.py`. If Ollama or ComfyUI are not on the default addresses, add `--ollama http://host:11434` or `--comfy http://host:8188`. Midjourney downloads are picked up from your Downloads folder; use `--watch "folder"` to pick another.
 3. Open http://localhost:8765, then click **Models** and choose **Local model (Ollama)** for context building, image QC or both. Click **Test the Ollama connection**.
 4. Import images, then press **Analyze**.
 
@@ -42,6 +42,7 @@ It is stage 3 of 5 in the environment pipeline:
 | `docs/BENCHMARK.md` | The QC benchmark in depth |
 | `docs/BENCHMARK_ROADMAP.md` | How to grow the benchmark to every environment in the film |
 | `docs/LOCAL_MODELS.md` | Using Ollama and Qwen, and how to tell a context problem from a Midjourney problem |
+| `docs/AUTOPILOT.md` | Autopilot: generate (ComfyUI, or Midjourney through your downloads folder), import, check, re-version, shot by shot |
 | `docs/BENCHMARK_V2_DIAGNOSIS.md` | Why every image failed QC, and the v2 rules (not visible, severity, allowed fails, manual approval) |
 | `docs/SEGMENTATION_STAGE.md` | Stage 4: object breakdown on the board, SAM 3 in ComfyUI, per-object 3D routes |
 

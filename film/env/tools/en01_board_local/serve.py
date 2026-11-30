@@ -11,6 +11,8 @@ What it does
 - Proxies /ollama/* to Ollama, so the page can call local models without browser cross-origin issues.
 - POST /api/claude calls Claude through the Anthropic API with the key in the ANTHROPIC_API_KEY environment
   variable (the key never reaches the page). GET /api/claude/status says whether a key is set.
+- GET /api/inbox lists new images in the watched downloads folder (--watch, default your Downloads), so
+  Autopilot can pick up Midjourney downloads; GET /api/inbox/file returns one of them.
 - Proxies /comfy/* to ComfyUI (SAM 3D runs), and POST /api/comfy-save copies a ComfyUI output file into
   data/sam3d/<shot>/ so results stay with the board.
 
@@ -27,6 +29,8 @@ KEEP_BACKUPS = 30
 EXT = {'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp'}
 OLLAMA = 'http://localhost:11434'
 COMFY = 'http://127.0.0.1:8188'
+WATCH = os.path.join(os.path.expanduser('~'), 'Downloads')
+IMG_EXT = ('.png', '.jpg', '.jpeg', '.webp')
 ANTHROPIC_URL = os.environ.get('ANTHROPIC_BASE_URL', 'https://api.anthropic.com').rstrip('/') + '/v1/messages'
 CLAUDE_MODELS = {'quick': 'claude-haiku-5-5', 'default': 'claude-sonnet-5-5', 'complex': 'claude-opus-5-5'}
 CLAUDE_ALLOWED = set(CLAUDE_MODELS.values())
@@ -109,6 +113,29 @@ class Handler(SimpleHTTPRequestHandler):
             ctype = {'.png': 'image/png', '.webp': 'image/webp'}.get(ext, 'image/jpeg')
             with open(f, 'rb') as fh:
                 return self._send(200, fh.read(), ctype)
+        if p == '/api/inbox/status':
+            return self._send(200, {'dir': WATCH, 'exists': os.path.isdir(WATCH)})
+        if p == '/api/inbox':
+            q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            since = float((q.get('since') or ['0'])[0]) / 1000.0
+            files = []
+            if os.path.isdir(WATCH):
+                for n in os.listdir(WATCH):
+                    fp = os.path.join(WATCH, n)
+                    if n.lower().endswith(IMG_EXT) and os.path.isfile(fp):
+                        m = os.path.getmtime(fp)
+                        if m > since and os.path.getsize(fp) > 0:
+                            files.append({'name': n, 'mtime': int(m * 1000), 'size': os.path.getsize(fp)})
+            files.sort(key=lambda f: f['mtime'])
+            return self._send(200, {'dir': WATCH, 'files': files})
+        if p == '/api/inbox/file':
+            q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            n = os.path.basename((q.get('name') or [''])[0])
+            fp = os.path.join(WATCH, n)
+            if not n or not n.lower().endswith(IMG_EXT) or not os.path.isfile(fp):
+                return self._send(404, {'error': 'no such image'})
+            with open(fp, 'rb') as fh:
+                return self._send(200, fh.read(), 'image/png' if n.lower().endswith('.png') else 'image/webp' if n.lower().endswith('.webp') else 'image/jpeg')
         if p == '/api/claude/status':
             return self._send(200, {'key': bool(os.environ.get('ANTHROPIC_API_KEY', '').strip()), 'models': CLAUDE_MODELS})
         if p == '/api/assets':
@@ -206,18 +233,20 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 def main():
-    global OLLAMA, COMFY
+    global OLLAMA, COMFY, WATCH
     ap = argparse.ArgumentParser()
     ap.add_argument('--port', type=int, default=8765)
     ap.add_argument('--ollama', default=os.environ.get('OLLAMA_HOST_URL', OLLAMA))
     ap.add_argument('--comfy', default=os.environ.get('COMFYUI_URL', COMFY))
+    ap.add_argument('--watch', default=WATCH, help='folder where Midjourney downloads land (default: your Downloads)')
     a = ap.parse_args()
     OLLAMA = a.ollama
     COMFY = a.comfy
+    WATCH = a.watch
     for d in (DATA, BLOBS, BACKUPS):
         os.makedirs(d, exist_ok=True)
     srv = ThreadingHTTPServer(('127.0.0.1', a.port), Handler)
-    print('EN-01 reference board (local): http://localhost:%d   Ollama: %s   ComfyUI: %s   Claude: %s   Ctrl+C to stop' % (a.port, OLLAMA, COMFY, 'API key set' if os.environ.get('ANTHROPIC_API_KEY', '').strip() else 'no API key (set ANTHROPIC_API_KEY)'))
+    print('EN-01 reference board (local): http://localhost:%d   Ollama: %s   ComfyUI: %s   Watching: %s   Claude: %s   Ctrl+C to stop' % (a.port, OLLAMA, COMFY, WATCH, 'API key set' if os.environ.get('ANTHROPIC_API_KEY', '').strip() else 'no API key (set ANTHROPIC_API_KEY)'))
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
