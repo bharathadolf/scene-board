@@ -9,6 +9,8 @@ What it does
 - Saves the board: POST /api/save writes index.html (the board's state lives inside it, in
   <script id="state">) and keeps the previous 30 copies in data/backups/.
 - Proxies /ollama/* to Ollama, so the page can call local models without browser cross-origin issues.
+- POST /api/claude calls Claude through the Anthropic API with the key in the ANTHROPIC_API_KEY environment
+  variable (the key never reaches the page). GET /api/claude/status says whether a key is set.
 - Proxies /comfy/* to ComfyUI (SAM 3D runs), and POST /api/comfy-save copies a ComfyUI output file into
   data/sam3d/<shot>/ so results stay with the board.
 
@@ -25,6 +27,41 @@ KEEP_BACKUPS = 30
 EXT = {'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp'}
 OLLAMA = 'http://localhost:11434'
 COMFY = 'http://127.0.0.1:8188'
+ANTHROPIC_URL = os.environ.get('ANTHROPIC_BASE_URL', 'https://api.anthropic.com').rstrip('/') + '/v1/messages'
+CLAUDE_MODELS = {'quick': 'claude-haiku-5-5', 'default': 'claude-sonnet-5-5', 'complex': 'claude-opus-5-5'}
+CLAUDE_ALLOWED = set(CLAUDE_MODELS.values())
+
+
+def claude_call(req):
+    key = os.environ.get('ANTHROPIC_API_KEY', '').strip()
+    if not key:
+        return 400, {'error': {'code': 'no_key', 'message': 'Set the ANTHROPIC_API_KEY environment variable and restart serve.py.'}}
+    model = req.get('model') if req.get('model') in CLAUDE_ALLOWED else CLAUDE_MODELS.get(req.get('modelTier') or 'default', CLAUDE_MODELS['default'])
+    content = [{'type': 'image', 'source': {'type': 'base64', 'media_type': im.get('media_type', 'image/jpeg'), 'data': im['data']}} for im in req.get('images') or []]
+    msgs = req.get('messages')
+    if not msgs:
+        msgs = [{'role': 'user', 'content': content + [{'type': 'text', 'text': str(req.get('prompt', ''))}]}]
+    elif content:  # attach images to the last user turn
+        last = msgs[-1]
+        last['content'] = content + [{'type': 'text', 'text': last['content']}] if isinstance(last.get('content'), str) else content + last['content']
+    body = json.dumps({'model': model, 'max_tokens': int(req.get('max_tokens') or 8000), 'messages': msgs}).encode()
+    r = urllib.request.Request(ANTHROPIC_URL, data=body, method='POST', headers={
+        'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01'})
+    try:
+        with urllib.request.urlopen(r, timeout=600) as resp:
+            j = json.loads(resp.read())
+    except urllib.error.HTTPError as e:
+        try:
+            err = json.loads(e.read()).get('error', {})
+        except Exception:
+            err = {}
+        code = {401: 'bad_key', 403: 'not_allowed', 429: 'rate_limited', 529: 'overloaded'}.get(e.code, 'api_error')
+        return e.code, {'error': {'code': code, 'message': err.get('message') or 'Anthropic API error %d' % e.code}}
+    except Exception as e:
+        return 502, {'error': {'code': 'network', 'message': 'Could not reach the Anthropic API (%s)' % e}}
+    text = ''.join(b.get('text', '') for b in j.get('content', []) if b.get('type') == 'text')
+    return 200, {'text': text, 'truncated': j.get('stop_reason') == 'max_tokens', 'model': j.get('model', model),
+                 'usage': j.get('usage', {})}
 
 
 def blob_path(blob_id):
@@ -72,6 +109,8 @@ class Handler(SimpleHTTPRequestHandler):
             ctype = {'.png': 'image/png', '.webp': 'image/webp'}.get(ext, 'image/jpeg')
             with open(f, 'rb') as fh:
                 return self._send(200, fh.read(), ctype)
+        if p == '/api/claude/status':
+            return self._send(200, {'key': bool(os.environ.get('ANTHROPIC_API_KEY', '').strip()), 'models': CLAUDE_MODELS})
         if p == '/api/assets':
             items = [{'id': n, 'url': '/_blob/' + n, 'sizeBytes': os.path.getsize(os.path.join(BLOBS, n))} for n in sorted(os.listdir(BLOBS))]
             return self._send(200, {'assets': items, 'usage': {'count': len(items)}})
@@ -91,6 +130,16 @@ class Handler(SimpleHTTPRequestHandler):
             return self._proxy('POST')
         if p.startswith('/comfy/'):
             return self._proxy('POST', COMFY, '/comfy')
+        if p == '/api/claude':
+            try:
+                req = json.loads(self._body() or b'{}')
+            except Exception:
+                return self._send(400, {'error': {'code': 'bad_request', 'message': 'not JSON'}})
+            code, out = claude_call(req)
+            if code == 200:
+                u = out.get('usage', {})
+                print('  Claude %s: %s in, %s out' % (out.get('model'), u.get('input_tokens'), u.get('output_tokens')))
+            return self._send(code, out)
         if p == '/api/comfy-save':
             q = json.loads(self._body() or b'{}')
             name = os.path.basename(str(q.get('filename', '')))
@@ -168,7 +217,7 @@ def main():
     for d in (DATA, BLOBS, BACKUPS):
         os.makedirs(d, exist_ok=True)
     srv = ThreadingHTTPServer(('127.0.0.1', a.port), Handler)
-    print('EN-01 reference board (local): http://localhost:%d   Ollama: %s   ComfyUI: %s   Ctrl+C to stop' % (a.port, OLLAMA, COMFY))
+    print('EN-01 reference board (local): http://localhost:%d   Ollama: %s   ComfyUI: %s   Claude: %s   Ctrl+C to stop' % (a.port, OLLAMA, COMFY, 'API key set' if os.environ.get('ANTHROPIC_API_KEY', '').strip() else 'no API key (set ANTHROPIC_API_KEY)'))
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

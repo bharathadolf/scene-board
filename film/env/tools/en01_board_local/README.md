@@ -19,7 +19,7 @@ It is stage 3 of 5 in the environment pipeline:
 | Where | claude.ai artifact (`https://claude.ai/artifact/UwZ9wUecuzfmt3GpHQMa2v`) | `python serve.py`, then http://localhost:8765 |
 | Images stored | artifact assets | `data/blobs/` |
 | Board saved | as a new artifact version | `index.html`, with backups in `data/backups/` |
-| Models | Claude | local models through Ollama (Qwen etc.) |
+| Models | Claude | Claude (Anthropic API key on your PC) or local models through Ollama (Qwen etc.) |
 
 `app.js` is the same file in both editions. `claude_shim.js` is what makes it run locally: it supplies image storage and saving through `serve.py`, and the Models pop-up sends model calls to Ollama.
 

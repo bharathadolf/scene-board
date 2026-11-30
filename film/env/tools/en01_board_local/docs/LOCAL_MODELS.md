@@ -11,7 +11,7 @@ In **Models** you pick Claude or a local model for each job separately. Every re
 
 ## Why local models need the local edition
 
-The hosted board runs in a sandbox on claude.ai and cannot reach programs on your PC, so it cannot reach Ollama on `localhost`. The local edition fixes this: `serve.py` passes the page's model calls on to Ollama (`/ollama/*`). Claude is not available in the local edition. The two editions keep separate records. To compare them, copy the pipeline data from each one.
+The hosted board runs in a sandbox on claude.ai and cannot reach programs on your PC, so it cannot reach Ollama on `localhost`. The local edition fixes this: `serve.py` passes the page's model calls on to Ollama (`/ollama/*`). Claude also works in the local edition through the Anthropic API (see below). The two editions keep separate records.
 
 ## Setup
 
@@ -34,6 +34,24 @@ So far 20 images have failed, all made from prompts Claude wrote. Before you cha
   - for callouts, use a tool that can actually draw orthographic views.
 - **Story checks or "Fits the story" fail even when the image matches the prompt.** The prompt is missing story facts. That is context building, and it's where comparing Qwen with Claude is worth doing.
 - **Callout checks fail every time** (orthographic, neutral light). This is a known Midjourney weakness. No prompt model will fix it on its own.
+
+## Claude in the local edition
+
+The local board can call Claude through the Anthropic API. `serve.py` makes the call with your key, so the key never reaches the page or `index.html`.
+
+1. Create an API key in the Anthropic Console (console.anthropic.com → API keys). API use is billed to that Console account, separately from your Claude plan.
+2. Set the key once, in a new terminal:
+   ```
+   setx ANTHROPIC_API_KEY "sk-ant-..."
+   ```
+   Close that terminal and open a new one, because `setx` only takes effect in new windows.
+3. Start the board: `python serve.py`. The start line should say `Claude: API key set`.
+4. In **Models**, choose **Claude** for context building, image QC or both. Then pick the Claude model:
+   - **Haiku 5.5**: fastest and cheapest. Good for re-checks.
+   - **Sonnet 5.5**: balanced. This is the default.
+   - **Opus 5.5**: strongest and slowest. Use it for prompt writing or hard judgements.
+
+The server window prints the input and output tokens of every Claude call, so you can see the cost as you go. You can mix models: for example, Claude writes the prompts and Qwen judges the images, which avoids the self-judging bias described above.
 
 ## A fair test of Qwen against Claude for context building
 
