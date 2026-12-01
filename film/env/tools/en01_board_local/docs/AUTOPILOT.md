@@ -1,5 +1,7 @@
 # Autopilot
 
+> **On hold.** The Autopilot button is hidden while the rest of the board is finished. The code stays in `app.js`; set `const AUTOPILOT_ON=true` there to bring the button back.
+
 Autopilot runs the whole loop for every shot you choose:
 
 ```

@@ -37,7 +37,7 @@ window.claude = {
         const j = await r.json();
         if (!r.ok) throw {code: (j.error && j.error.code) || 'api_error', message: (j.error && j.error.message) || 'Claude call failed'};
         if (opts.onText) opts.onText({text: j.text, delta: j.text});
-        return {text: j.text, truncated: !!j.truncated, modelApplied: j.model};
+        return {text: j.text, truncated: !!j.truncated, modelApplied: j.model, usage: j.usage};
       };
       sample.limits = async () => ({images: true});
       sample.json = async (input, opts) => { const r = await sample(input, opts); const t = r.text; return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); };

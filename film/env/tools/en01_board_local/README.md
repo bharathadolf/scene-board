@@ -42,7 +42,8 @@ It is stage 3 of 5 in the environment pipeline:
 | `docs/BENCHMARK.md` | The QC benchmark in depth |
 | `docs/BENCHMARK_ROADMAP.md` | How to grow the benchmark to every environment in the film |
 | `docs/LOCAL_MODELS.md` | Using Ollama and Qwen, and how to tell a context problem from a Midjourney problem |
-| `docs/AUTOPILOT.md` | Autopilot: generate (ComfyUI, or Midjourney through your downloads folder), import, check, re-version, shot by shot |
+| `docs/AUTOPILOT.md` | Autopilot (on hold: the button is hidden until the board is complete; set `AUTOPILOT_ON` in app.js to bring it back) |
+| `docs/COST_AND_SYNC.md` | Cost meter (tokens, billed spend, budgets) and syncing the online and local boards |
 | `docs/BENCHMARK_V2_DIAGNOSIS.md` | Why every image failed QC, and the v2 rules (not visible, severity, allowed fails, manual approval) |
 | `docs/SEGMENTATION_STAGE.md` | Stage 4: object breakdown on the board, SAM 3 in ComfyUI, per-object 3D routes |
 
